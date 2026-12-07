@@ -48,7 +48,12 @@ jobs:
           set -euo pipefail
           python -m unittest discover -s tests -v
 
-      - name: Crawl one page
+      - name: Independent live smoke test
+        run: |
+          set -euo pipefail
+          python crawler.py --url "https://example.com"
+
+      - name: Crawl one requested page
         env:
           TARGET_URL: ${{ inputs.url }}
         run: |
