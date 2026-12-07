@@ -39,7 +39,7 @@ Each page is limited to 8,000 characters in the result report; no artifact or ex
 
 The crawler rejects non-HTTPS URLs, embedded credentials, non-standard ports, localhost/private/reserved IP destinations, and hosts that do not resolve exclusively to globally routable IP addresses. This is a safety preflight, not a complete network egress firewall. Only submit trusted public URLs. Do not use it for internal systems, login-protected content, or sites that prohibit automated access.
 
-The orchestrator accepts at most 10 URLs and at most three concurrent crawls. It currently has no persistent queue, scheduled execution, authenticated browser sessions, CAPTCHA bypass, or hosted-provider fallback.
+The orchestrator accepts at most 10 URLs and at most three concurrent crawls. It currently has no persistent queue, scheduled execution, authenticated browser sessions, CAPTCHA bypass, or hosted-provider fallback. It is a persistent codebase with manually launched, ephemeral workers—not an always-on daemon.
 
 ## Local tests
 
@@ -53,4 +53,4 @@ Crawl4AI is installed from PyPI at an explicitly pinned version. The project is 
 
 ## Operational status
 
-The original single-page crawler has passed independent public-target acceptance runs. The orchestrator is a new component and must pass its own pull-request tests and live batch crawl before being treated as deployed.
+The original single-page crawler has passed independent public-target acceptance runs. The orchestrator has been merged to `main` in PR #1 and its local unit suite passed 17 tests. A hosted live batch acceptance run remains outstanding; do not treat the orchestrator as fully operational until that hosted run succeeds.
