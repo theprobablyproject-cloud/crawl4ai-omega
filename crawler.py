@@ -7,8 +7,6 @@ import ipaddress
 import socket
 from urllib.parse import urlsplit
 
-from crawl4ai import AsyncWebCrawler, CacheMode, CrawlerRunConfig
-
 
 def validate_public_https_url(url: str) -> str:
     """Return normalized URL or raise ValueError for unsafe destinations."""
@@ -62,6 +60,10 @@ def validate_public_https_url(url: str) -> str:
 
 async def crawl_one(url: str) -> str:
     safe_url = validate_public_https_url(url)
+    # Import at execution time so the URL-safety suite can run without
+    # installing a browser stack.
+    from crawl4ai import AsyncWebCrawler, CacheMode, CrawlerRunConfig
+
     config = CrawlerRunConfig(
         cache_mode=CacheMode.BYPASS,
         page_timeout=15000,
