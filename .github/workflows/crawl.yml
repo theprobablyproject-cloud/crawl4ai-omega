@@ -58,4 +58,9 @@ jobs:
           TARGET_URL: ${{ inputs.url }}
         run: |
           set -euo pipefail
+          case "${TARGET_URL}" in
+            https://*) ;;
+            http://*) echo "Only HTTPS URLs are accepted." >&2; exit 1 ;;
+            *) TARGET_URL="https://${TARGET_URL}" ;;
+          esac
           python crawler.py --url "${TARGET_URL}"
