@@ -1,30 +1,45 @@
 # Crawl4AI Omega
 
-A deliberately small, manually dispatched crawler running on GitHub Actions standard Linux runners.
+A bounded, multi-URL crawler and orchestration layer using Crawl4AI on GitHub Actions standard Linux runners.
 
 ## Cost boundary
 
 - This repository must remain **public**.
-- The workflow uses only GitHub-hosted standard `ubuntu-latest` runners.
-- Workflow trigger is manual only (`workflow_dispatch`); there is no schedule or automatic crawl.
+- Workflows use only GitHub-hosted standard `ubuntu-latest` runners.
+- Orchestration is manual via `workflow_dispatch`; pull-request runs are limited to validating proposed code changes.
 - No larger runners, hosted crawler APIs, paid proxies, external storage, caches, artifacts, package publishing, or deployment.
-- The workflow does not use secrets or private repository data.
+- No secrets or private repository data are used.
 - Do not change the runner label or add paid services without explicit approval.
 
 GitHub documents standard hosted runner use in public repositories as free and unlimited. This does not make unrelated GitHub products or third-party services free. See [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage).
 
-## Privacy boundary
+## Architecture
 
-This is an isolated public repository. Do not add TPP research, unpublished drafts, private correspondence, credentials, permission records, internal workflow definitions, or other non-public information.
+- `crawler.py`: one-page Crawl4AI engine with conservative public-URL preflight checks.
+- `orchestrator.py`: accepts a JSON array of up to 10 URLs, deduplicates and validates targets, runs at most three concurrent crawls, isolates per-URL failures, and emits a structured JSON report.
+- `.github/workflows/orchestrator.yml`: manual batch execution plus pull-request validation.
+- `tests/`: URL-safety and orchestrator input/routing tests.
 
-## Run
+The initial provider policy is **Crawl4AI only**. Tavily, Exa and TinyFish are not called by this workflow. They require separate verified account entitlements and explicitly approved adapter configuration before they can be enabled. No provider credentials belong in this public repository.
 
-1. Open **Actions** → **Crawl4AI manual crawl**.
+## Run a batch
+
+1. Open **Actions** → **Omega crawler orchestrator**.
 2. Choose **Run workflow**.
-3. Supply one HTTPS URL on a public host you are authorized to crawl.
-4. Keep the run small and respectful. The workflow crawls one page only.
+3. Supply `urls_json` as a JSON array, for example:
+   ```json
+   ["https://example.com", "https://www.iana.org/domains/reserved"]
+   ```
+4. Set concurrency between 1 and 3 (default 3).
+5. Submit only public HTTPS pages you are authorized to crawl.
 
-The crawler rejects non-HTTPS URLs, embedded credentials, non-standard ports, localhost/private/reserved IP destinations, and hosts that do not resolve exclusively to globally routable IP addresses. This is a safety preflight, not a complete network egress firewall: only submit trusted public URLs. Do not use it to crawl internal systems, login-protected content, or sites that prohibit automated access.
+Each page is limited to 8,000 characters in the result report; no artifact or external storage is created. The report appears in the workflow log.
+
+## Safety and limits
+
+The crawler rejects non-HTTPS URLs, embedded credentials, non-standard ports, localhost/private/reserved IP destinations, and hosts that do not resolve exclusively to globally routable IP addresses. This is a safety preflight, not a complete network egress firewall. Only submit trusted public URLs. Do not use it for internal systems, login-protected content, or sites that prohibit automated access.
+
+The orchestrator accepts at most 10 URLs and at most three concurrent crawls. It currently has no persistent queue, scheduled execution, authenticated browser sessions, CAPTCHA bypass, or hosted-provider fallback.
 
 ## Local tests
 
@@ -38,4 +53,4 @@ Crawl4AI is installed from PyPI at an explicitly pinned version. The project is 
 
 ## Operational status
 
-The repository is the implementation home. Do not consider the crawler production-ready until the workflow has completed independent tests and the run has been reviewed.
+The original single-page crawler has passed independent public-target acceptance runs. The orchestrator is a new component and must pass its own pull-request tests and live batch crawl before being treated as deployed.
