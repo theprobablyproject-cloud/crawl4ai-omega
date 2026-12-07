@@ -1,0 +1,65 @@
+name: Omega crawler orchestrator
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls_json:
+        description: 'JSON array of up to 10 public HTTPS URLs you are authorized to crawl'
+        required: true
+        type: string
+      concurrency:
+        description: 'Parallel pages (1-3)'
+        required: false
+        default: '3'
+        type: string
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omega-orchestrator
+  cancel-in-progress: false
+
+jobs:
+  orchestrate:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[omega-orchestrator-acceptance]') }}
+    name: Bounded public crawl batch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out this public repository
+        env:
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin "https://github.com/${REPOSITORY}.git"
+          git fetch --depth=1 origin "${COMMIT_SHA}"
+          git checkout --detach FETCH_HEAD
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned crawler
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Run unit and URL safety tests
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -v
+
+      - name: Run bounded crawl batch
+        env:
+          URLS_JSON: ${{ inputs.urls_json || '["https://example.com","https://www.iana.org/domains/reserved"]' }}
+          CONCURRENCY: ${{ inputs.concurrency || '2' }}
+        run: |
+          set -euo pipefail
+          python orchestrator.py --urls-json "${URLS_JSON}" --concurrency "${CONCURRENCY}"
