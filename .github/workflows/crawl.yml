@@ -1,8 +1,6 @@
 name: Crawl4AI manual crawl
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       url:
@@ -19,7 +17,6 @@ concurrency:
 
 jobs:
   crawl:
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[crawl4ai-acceptance]') }}
     name: Single-page public crawl
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -58,7 +55,7 @@ jobs:
 
       - name: Crawl one requested page
         env:
-          TARGET_URL: ${{ inputs.url || 'https://www.iana.org/domains/reserved' }}
+          TARGET_URL: ${{ inputs.url }}
         run: |
           set -euo pipefail
           case "${TARGET_URL}" in
