@@ -14,6 +14,8 @@ on:
         type: string
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -24,7 +26,7 @@ concurrency:
 
 jobs:
   orchestrate:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[omega-orchestrator-acceptance]')) }}
     name: Bounded public crawl batch
     runs-on: ubuntu-latest
     timeout-minutes: 25
