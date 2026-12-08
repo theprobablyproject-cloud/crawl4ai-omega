@@ -10,13 +10,16 @@ on:
       concurrency:
         description: 'Parallel pages (1-3)'
         required: false
-        default: '3'
+        default: '2'
         type: string
+  issues:
+    types: [opened]
   pull_request:
     branches: [main]
 
 permissions:
   contents: read
+  issues: read
 
 concurrency:
   group: omega-orchestrator
@@ -24,7 +27,7 @@ concurrency:
 
 jobs:
   orchestrate:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' }}
+    if: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request') || (github.event_name == 'issues' && github.event.action == 'opened' && github.event.issue.author_association == 'OWNER' && startsWith(github.event.issue.title, '[OMEGA-JOB]')) }}
     name: Bounded public crawl batch
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -56,10 +59,43 @@ jobs:
           set -euo pipefail
           python -m unittest discover -s tests -v
 
+      - name: Validate owner-submitted issue request
+        id: issue_request
+        if: ${{ github.event_name == 'issues' }}
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+
+          try:
+              payload = json.loads(os.environ.get("ISSUE_BODY") or "")
+          except json.JSONDecodeError as exc:
+              raise SystemExit("Issue body must be raw JSON.") from exc
+
+          if not isinstance(payload, dict) or set(payload) != {"urls", "concurrency"}:
+              raise SystemExit('Request must contain exactly "urls" and "concurrency".')
+
+          urls = payload["urls"]
+          concurrency = payload["concurrency"]
+          if not isinstance(urls, list) or not 1 <= len(urls) <= 10:
+              raise SystemExit("urls must be a list containing 1 to 10 URLs.")
+          if any(not isinstance(url, str) for url in urls):
+              raise SystemExit("Every URL must be a string.")
+          if isinstance(concurrency, bool) or not isinstance(concurrency, int) or not 1 <= concurrency <= 3:
+              raise SystemExit("concurrency must be an integer from 1 to 3.")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("urls_json=" + json.dumps(urls, separators=(",", ":")) + "\\n")
+              output.write("concurrency=" + str(concurrency) + "\\n")
+          PY
+
       - name: Run bounded crawl batch
         env:
-          URLS_JSON: ${{ inputs.urls_json || '["https://example.com","https://www.iana.org/domains/reserved"]' }}
-          CONCURRENCY: ${{ inputs.concurrency || '2' }}
+          URLS_JSON: ${{ inputs.urls_json || steps.issue_request.outputs.urls_json || '["https://example.com","https://www.iana.org/domains/reserved"]' }}
+          CONCURRENCY: ${{ inputs.concurrency || steps.issue_request.outputs.concurrency || '2' }}
         run: |
           set -euo pipefail
           python orchestrator.py --urls-json "${URLS_JSON}" --concurrency "${CONCURRENCY}"
