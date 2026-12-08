@@ -10,13 +10,16 @@ on:
       concurrency:
         description: 'Parallel pages (1-3)'
         required: false
-        default: '3'
+        default: '2'
         type: string
+  issues:
+    types: [opened]
   pull_request:
     branches: [main]
 
 permissions:
   contents: read
+  issues: read
 
 concurrency:
   group: omega-orchestrator
@@ -24,7 +27,7 @@ concurrency:
 
 jobs:
   orchestrate:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' }}
+    if: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request') || (github.event_name == 'issues' && github.event.action == 'opened' && github.event.issue.author_association == 'OWNER' && startsWith(github.event.issue.title, '[OMEGA-JOB]')) }}
     name: Bounded public crawl batch
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -56,10 +59,19 @@ jobs:
           set -euo pipefail
           python -m unittest discover -s tests -v
 
+      - name: Validate owner-submitted issue request
+        id: issue_request
+        if: ${{ github.event_name == 'issues' }}
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set -euo pipefail
+          python issue_request.py
+
       - name: Run bounded crawl batch
         env:
-          URLS_JSON: ${{ inputs.urls_json || '["https://example.com","https://www.iana.org/domains/reserved"]' }}
-          CONCURRENCY: ${{ inputs.concurrency || '2' }}
+          URLS_JSON: ${{ inputs.urls_json || steps.issue_request.outputs.urls_json || '["https://example.com","https://www.iana.org/domains/reserved"]' }}
+          CONCURRENCY: ${{ inputs.concurrency || steps.issue_request.outputs.concurrency || '2' }}
         run: |
           set -euo pipefail
           python orchestrator.py --urls-json "${URLS_JSON}" --concurrency "${CONCURRENCY}"
