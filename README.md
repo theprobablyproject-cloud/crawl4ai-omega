@@ -17,6 +17,7 @@ GitHub documents standard hosted runner use in public repositories as free and u
 
 - `crawler.py`: one-page Crawl4AI engine with conservative public-URL preflight checks.
 - `orchestrator.py`: accepts a JSON array of up to 10 URLs, deduplicates and validates targets, runs at most three concurrent crawls, isolates per-URL failures, and emits a structured JSON report.
+- `issue_request.py`: validates the strict owner-authored issue payload before passing it to the existing URL safety checks.
 - `.github/workflows/orchestrator.yml`: owner-gated issue-event dispatch, manual fallback, and pull-request validation.
 - `tests/`: URL-safety and orchestrator input/routing tests.
 
