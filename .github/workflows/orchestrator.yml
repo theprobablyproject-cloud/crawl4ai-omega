@@ -88,8 +88,8 @@ jobs:
               raise SystemExit("concurrency must be an integer from 1 to 3.")
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("urls_json=" + json.dumps(urls, separators=(",", ":")) + "\\n")
-              output.write("concurrency=" + str(concurrency) + "\\n")
+              output.write("urls_json=" + json.dumps(urls, separators=(",", ":")) + chr(10))
+              output.write("concurrency=" + str(concurrency) + chr(10))
           PY
 
       - name: Run bounded crawl batch
