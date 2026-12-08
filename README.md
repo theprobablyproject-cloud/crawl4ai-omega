@@ -6,7 +6,7 @@ A bounded, multi-URL crawler and orchestration layer using Crawl4AI on GitHub Ac
 
 - This repository must remain **public**.
 - Workflows use only GitHub-hosted standard `ubuntu-latest` runners.
-- Orchestration is manual via `workflow_dispatch`; pull-request runs are limited to validating proposed code changes.
+- Orchestration supports owner-gated event dispatch through a specially formatted GitHub issue; `workflow_dispatch` remains available as a manual fallback. Pull-request runs validate proposed code changes.
 - No larger runners, hosted crawler APIs, paid proxies, external storage, caches, artifacts, package publishing, or deployment.
 - No secrets or private repository data are used.
 - Do not change the runner label or add paid services without explicit approval.
@@ -17,20 +17,32 @@ GitHub documents standard hosted runner use in public repositories as free and u
 
 - `crawler.py`: one-page Crawl4AI engine with conservative public-URL preflight checks.
 - `orchestrator.py`: accepts a JSON array of up to 10 URLs, deduplicates and validates targets, runs at most three concurrent crawls, isolates per-URL failures, and emits a structured JSON report.
-- `.github/workflows/orchestrator.yml`: manual batch execution plus pull-request validation.
+- `.github/workflows/orchestrator.yml`: owner-gated issue-event dispatch, manual fallback, and pull-request validation.
 - `tests/`: URL-safety and orchestrator input/routing tests.
 
 The initial provider policy is **Crawl4AI only**. Tavily, Exa and TinyFish are not called by this workflow. They require separate verified account entitlements and explicitly approved adapter configuration before they can be enabled. No provider credentials belong in this public repository.
 
 ## Run a batch
 
+### Event-driven (preferred)
+
+Create an issue in this repository with a title beginning exactly `[OMEGA-JOB]`. The workflow runs only when the issue author is the repository owner (`author_association == OWNER`); other issue events do not start a job. The issue body must be raw JSON with exactly these two keys:
+
+```json
+{
+  "urls": ["https://example.com", "https://www.iana.org/domains/reserved"],
+  "concurrency": 2
+}
+```
+
+The workflow validates the request, runs the existing URL-safety tests and bounded crawler, and prints the structured result in the GitHub Actions log. Issue bodies are public in this public repository: submit only public URLs and never include credentials, private data, or confidential material. Each issue starts one independent batch; there is no persistent queue or automatic retry.
+
+### Manual fallback
+
 1. Open **Actions** → **Omega crawler orchestrator**.
 2. Choose **Run workflow**.
-3. Supply `urls_json` as a JSON array, for example:
-   ```json
-   ["https://example.com", "https://www.iana.org/domains/reserved"]
-   ```
-4. Set concurrency between 1 and 3 (default 3).
+3. Supply `urls_json` as a JSON array, for example `["https://example.com", "https://www.iana.org/domains/reserved"]`.
+4. Set concurrency between 1 and 3 (default 2).
 5. Submit only public HTTPS pages you are authorized to crawl.
 
 Each page is limited to 8,000 characters in the result report; no artifact or external storage is created. The report appears in the workflow log.
@@ -39,7 +51,7 @@ Each page is limited to 8,000 characters in the result report; no artifact or ex
 
 The crawler rejects non-HTTPS URLs, embedded credentials, non-standard ports, localhost/private/reserved IP destinations, and hosts that do not resolve exclusively to globally routable IP addresses. This is a safety preflight, not a complete network egress firewall. Only submit trusted public URLs. Do not use it for internal systems, login-protected content, or sites that prohibit automated access.
 
-The orchestrator accepts at most 10 URLs and at most three concurrent crawls. It currently has no persistent queue, scheduled execution, authenticated browser sessions, CAPTCHA bypass, or hosted-provider fallback. It is a persistent codebase with manually launched, ephemeral workers—not an always-on daemon.
+The orchestrator accepts at most 10 URLs and at most three concurrent crawls. It currently has no persistent queue, scheduled execution, authenticated browser sessions, CAPTCHA bypass, or hosted-provider fallback. It is a persistent codebase with event-triggered, ephemeral workers—not an always-on daemon.
 
 ## Local tests
 
@@ -53,4 +65,4 @@ Crawl4AI is installed from PyPI at an explicitly pinned version. The project is 
 
 ## Operational status
 
-The original single-page crawler has passed independent public-target acceptance runs. The orchestrator has been merged to `main` in PR #1 and its local unit suite passed 17 tests. A hosted live batch acceptance run remains outstanding; do not treat the orchestrator as fully operational until that hosted run succeeds.
+The original single-page crawler has passed independent public-target acceptance runs. The orchestrator has been merged to `main` in PR #1 and its local unit suite passed 17 tests. The event-driven owner-only issue trigger is implemented in a review branch and is not active until merged. A hosted live batch acceptance run remains outstanding; do not treat the orchestrator as fully operational until that hosted run succeeds.
