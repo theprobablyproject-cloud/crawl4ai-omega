@@ -30,3 +30,8 @@ A green live smoke test proves the pinned library installs and its local Chromiu
 runtime starts and stops in CI. It does not prove model reasoning, CAPTCHA
 handling, stealth, or production-grade multi-step task success. Those remain
 unverified until a zero-cost local model integration is separately tested.
+
+## Current CI state
+The runtime is not considered accepted until the PR-only job completes with a
+green local Chromium smoke test. Until then this option remains PREPARED /
+DISABLED and must not be selected by production routing.
