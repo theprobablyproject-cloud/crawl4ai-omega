@@ -163,3 +163,34 @@ jobs:
           ENABLE_OLLAMA: "false"
         run: |
           PYTHONPATH=. python tests/skyvern_live_smoke.py
+
+  stagehand-local-acceptance:
+    if: ${{ github.event_name == 'pull_request' }}
+    name: Optional Stagehand local Chromium acceptance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.18.0"
+
+      - name: Install pinned Stagehand and Playwright
+        run: |
+          npm install --no-audit --no-fund --package-lock=false
+          npx playwright install --with-deps chromium
+
+      - name: Run offline adapter contract tests
+        run: |
+          node --test tests/stagehand_adapter.test.mjs
+
+      - name: Run bounded local Chromium navigation smoke test
+        env:
+          OTEL_SDK_DISABLED: "true"
+          ANONYMIZED_TELEMETRY: "false"
+        run: |
+          CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')" \
+            node tests/stagehand_live_smoke.mjs
