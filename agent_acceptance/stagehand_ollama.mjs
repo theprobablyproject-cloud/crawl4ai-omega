@@ -73,7 +73,7 @@ async function main() {
         heading: z.string().describe("Exact innerText of the first DOM h1 element only; never use paragraph text."),
       }),
     );
-    if (result.data.title !== "Omega Agent Acceptance Fixture" || result.data.heading !== "Omega Agent Acceptance Fixture") {
+    if (result.data.title !== "Omega Agent Acceptance Fixture" || result.data.heading !== "OMEGA FIXTURE H1 - FLIGHT 09.22") {
       throw new Error(`Unexpected Stagehand evidence: ${JSON.stringify(result.data)}`);
     }
     console.log("OMEGA_STAGEHAND_AGENT_TASK_OK");
