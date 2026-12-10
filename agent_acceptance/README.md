@@ -5,7 +5,7 @@ same local Ollama model, inspect one bounded public page, return the same
 structured evidence, and close its browser.
 
 ## Shared task contract
-- Model: `qwen2.5:3b-instruct` served by a local Ollama process.
+- Model: `qwen3:4b-instruct` served by a local Ollama process.
 - Target: `https://example.com` only.
 - Expected evidence: document title and primary H1 are both `Example Domain`.
 - No links, clicks, forms, uploads, downloads, logins, or writes.
