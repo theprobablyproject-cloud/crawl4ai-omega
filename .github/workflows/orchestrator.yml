@@ -178,19 +178,26 @@ jobs:
         with:
           node-version: "22.18.0"
 
-      - name: Install pinned Stagehand and Playwright
+      - name: Set up Google Chrome for Testing
+        uses: browser-actions/setup-chrome@v2.2.0
+        id: setup-chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
+
+      - name: Install pinned Stagehand
         run: |
           npm install --no-audit --no-fund --package-lock=false
-          npx playwright install --with-deps chromium
 
       - name: Run offline adapter contract tests
         run: |
           node --test tests/stagehand_adapter.test.mjs
 
-      - name: Run bounded local Chromium navigation smoke test
+      - name: Run bounded local Chrome navigation smoke test
         env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
           OTEL_SDK_DISABLED: "true"
           ANONYMIZED_TELEMETRY: "false"
         run: |
-          CHROME_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')" \
-            node tests/stagehand_live_smoke.mjs
+          "$CHROME_PATH" --version
+          node tests/stagehand_live_smoke.mjs
