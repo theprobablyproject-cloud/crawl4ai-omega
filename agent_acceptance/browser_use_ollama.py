@@ -49,7 +49,7 @@ async def main() -> None:
     evidence = result.structured_output
     if not result.is_done() or not isinstance(evidence, PageEvidence):
         raise RuntimeError(f"Browser Use did not deliver structured evidence: {result!r}")
-    if evidence.title != "Omega Agent Acceptance Fixture" or evidence.heading != "Omega Agent Acceptance Fixture":
+    if evidence.title != "Omega Agent Acceptance Fixture" or evidence.heading != "OMEGA FIXTURE H1 - FLIGHT 09.22":
         raise RuntimeError(f"Unexpected Browser Use evidence: {evidence.model_dump()}")
     print("OMEGA_BROWSER_USE_AGENT_TASK_OK")
     print(json.dumps(evidence.model_dump(), sort_keys=True))
