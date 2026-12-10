@@ -4,8 +4,5 @@
   "type": "module",
   "dependencies": {
     "@browserbasehq/stagehand": "4.5.0"
-  },
-  "devDependencies": {
-    "playwright": "1.57.0"
   }
 }
