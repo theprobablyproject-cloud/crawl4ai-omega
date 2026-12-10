@@ -163,3 +163,41 @@ jobs:
           ENABLE_OLLAMA: "false"
         run: |
           PYTHONPATH=. python tests/skyvern_live_smoke.py
+
+  stagehand-local-acceptance:
+    if: ${{ github.event_name == 'pull_request' }}
+    name: Optional Stagehand local Chromium acceptance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.18.0"
+
+      - name: Set up Google Chrome for Testing
+        uses: browser-actions/setup-chrome@v2.2.0
+        id: setup-chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
+
+      - name: Install pinned Stagehand
+        run: |
+          npm install --no-audit --no-fund --package-lock=false
+
+      - name: Run offline adapter contract tests
+        run: |
+          node --test tests/stagehand_adapter.test.mjs
+
+      - name: Run bounded local Chrome navigation smoke test
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+          OTEL_SDK_DISABLED: "true"
+          ANONYMIZED_TELEMETRY: "false"
+        run: |
+          "$CHROME_PATH" --version
+          node tests/stagehand_live_smoke.mjs

@@ -1,0 +1,8 @@
+{
+  "name": "omega-stagehand-local-acceptance",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@browserbasehq/stagehand": "4.5.0"
+  }
+}
