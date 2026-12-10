@@ -100,4 +100,4 @@ jobs:
 
       - name: Run one-page public acceptance smoke test
         run: |
-          python tests/crawlee_live_smoke.py
+          PYTHONPATH=. python tests/crawlee_live_smoke.py
