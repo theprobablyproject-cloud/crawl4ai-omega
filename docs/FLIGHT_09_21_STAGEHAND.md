@@ -5,14 +5,14 @@ Stagehand is Option 3: an MIT-licensed browser-agent SDK with local Chromium sup
 
 ## Cost and activation boundary
 - Pin: `@browserbasehq/stagehand==4.5.0`.
-- Local Chromium only via `localBrowser.launch()`.
+- Local Chrome for Testing only via `localBrowser.launch()`.
 - No Browserbase API key, Browserbase Cloud browser, proxy, hosted model, or Model Gateway.
 - No LLM inference in CI. AI primitives such as observe/act/extract require a separately configured model; prefer a local model endpoint to preserve $0.00.
 - Optional dependency only; not added to core production routing.
 - No credentials or API keys stored in the repository.
 
 ## Safety
-- Fresh headless local browser.
+- Fresh headless local Chrome for Testing browser.
 - Smoke adapter rejects all URLs except `https://example.com`.
 - One navigation and title assertion; no login, forms, writes, uploads, downloads, or state-changing actions.
 - Stagehand client and browser are closed in cleanup paths.
