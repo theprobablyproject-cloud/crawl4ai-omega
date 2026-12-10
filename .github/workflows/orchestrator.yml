@@ -201,3 +201,105 @@ jobs:
         run: |
           "$CHROME_PATH" --version
           node tests/stagehand_live_smoke.mjs
+
+  omega-local-model-agent-acceptance:
+    if: ${{ github.event_name == 'pull_request' }}
+    name: OmegaPath local-model agent task acceptance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OMEGA_OLLAMA_MODEL: qwen2.5:3b-instruct
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_NO_CLOUD: "1"
+      ANONYMIZED_TELEMETRY: "false"
+      BH_TELEMETRY: "0"
+      SKYVERN_TELEMETRY: "false"
+      OTEL_SDK_DISABLED: "true"
+      BROWSER_USE_API_KEY: ""
+      BROWSERBASE_API_KEY: ""
+      OPENAI_API_KEY: ""
+      ANTHROPIC_API_KEY: ""
+      GOOGLE_API_KEY: ""
+      GEMINI_API_KEY: ""
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.18.0"
+
+      - name: Install Ollama local runtime
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh | sh
+          nohup ollama serve > /tmp/omega-ollama.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
+
+      - name: Pull one shared local model
+        run: |
+          set -euo pipefail
+          ollama pull "$OMEGA_OLLAMA_MODEL"
+          curl -fsS http://127.0.0.1:11434/api/chat \
+            -H 'Content-Type: application/json' \
+            -d "{\"model\":\"$OMEGA_OLLAMA_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the single word READY.\"}],\"stream\":false}" \
+            | python -c 'import json,sys; d=json.load(sys.stdin); assert "READY" in d["message"]["content"].upper()'
+
+      - name: Install Browser Use in isolated environment
+        run: |
+          set -euo pipefail
+          python -m venv .venv-browser-use
+          . .venv-browser-use/bin/activate
+          python -m pip install --disable-pip-version-check -r requirements-browser-use.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Run Browser Use local-model browser task
+        run: |
+          set -euo pipefail
+          . .venv-browser-use/bin/activate
+          PYTHONPATH=. python agent_acceptance/browser_use_ollama.py
+
+      - name: Install Skyvern in isolated environment
+        run: |
+          set -euo pipefail
+          python -m venv .venv-skyvern
+          . .venv-skyvern/bin/activate
+          python -m pip install --disable-pip-version-check -r requirements-skyvern.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Run Skyvern embedded local-model browser task
+        run: |
+          set -euo pipefail
+          . .venv-skyvern/bin/activate
+          PYTHONPATH=. python agent_acceptance/skyvern_ollama.py
+
+      - name: Set up Google Chrome for Testing
+        uses: browser-actions/setup-chrome@v2.2.0
+        id: setup-chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
+
+      - name: Install Stagehand
+        run: |
+          npm install --no-audit --no-fund --package-lock=false
+
+      - name: Run Stagehand local-model browser task
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: |
+          set -euo pipefail
+          "$CHROME_PATH" --version
+          node agent_acceptance/stagehand_ollama.mjs
