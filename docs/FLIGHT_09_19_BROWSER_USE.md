@@ -33,7 +33,7 @@ unverified until a zero-cost local model integration is separately tested.
 
 ## Acceptance result — 2026-12-10
 
-<badge>LOCAL BROWSER RUNTIME VERIFIED</badge>
+**LOCAL BROWSER RUNTIME VERIFIED**
 
 - GitHub Actions run: https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/48583615655
 - Pinned Browser Use and Playwright packages installed successfully.
