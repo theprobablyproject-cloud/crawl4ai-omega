@@ -23,12 +23,12 @@ async def main() -> None:
     )
     browser = Browser(
         "chromium",
-        allowed_domains=["example.com"],
-        block_ip_addresses=True,
+        allowed_domains=["127.0.0.1"],
+        block_ip_addresses=False,
     )
     agent = Agent(
         task=(
-            "Navigate to https://example.com and extract two exact DOM values. "
+            "Navigate to http://127.0.0.1:8765/ and extract two exact DOM values. "
             "Use Browser Use's js(...) page helper to read document.title and "
             "document.querySelector('h1')?.innerText. The heading MUST come from "
             "the first actual h1 element, not a paragraph, StaticText, body text, "
@@ -49,7 +49,7 @@ async def main() -> None:
     evidence = result.structured_output
     if not result.is_done() or not isinstance(evidence, PageEvidence):
         raise RuntimeError(f"Browser Use did not deliver structured evidence: {result!r}")
-    if evidence.title != "Example Domain" or evidence.heading != "Example Domain":
+    if evidence.title != "Omega Agent Acceptance Fixture" or evidence.heading != "Omega Agent Acceptance Fixture":
         raise RuntimeError(f"Unexpected Browser Use evidence: {evidence.model_dump()}")
     print("OMEGA_BROWSER_USE_AGENT_TASK_OK")
     print(json.dumps(evidence.model_dump(), sort_keys=True))
