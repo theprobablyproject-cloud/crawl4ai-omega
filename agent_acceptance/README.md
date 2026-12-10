@@ -1,13 +1,13 @@
 # OmegaPath local-model agent acceptance
 
 This harness moves beyond browser startup tests. Each runtime must call the
-same local Ollama model, inspect one bounded public page, return the same
+same local Ollama model, inspect one bounded local HTML fixture, return the same
 structured evidence, and close its browser.
 
 ## Shared task contract
 - Model: `qwen3:4b-instruct` served by a local Ollama process.
-- Target: `https://example.com` only.
-- Expected evidence: document title and primary H1 are both `Example Domain`.
+- Target: local fixture at `http://127.0.0.1:8765/` only.
+- Expected evidence: title `Omega Agent Acceptance Fixture`; H1 `OMEGA FIXTURE H1 - FLIGHT 09.22`.
 - No links, clicks, forms, uploads, downloads, logins, or writes.
 - No Browser Use Cloud, Browserbase Cloud, Skyvern Cloud, hosted model, or API key.
 - Ollama telemetry and product telemetry are disabled where supported.
