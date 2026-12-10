@@ -31,7 +31,22 @@ runtime starts and stops in CI. It does not prove model reasoning, CAPTCHA
 handling, stealth, or production-grade multi-step task success. Those remain
 unverified until a zero-cost local model integration is separately tested.
 
-## Current CI state
-The runtime is not considered accepted until the PR-only job completes with a
-green local Chromium smoke test. Until then this option remains PREPARED /
-DISABLED and must not be selected by production routing.
+## Acceptance result — 2026-12-10
+
+<badge>LOCAL BROWSER RUNTIME VERIFIED</badge>
+
+- GitHub Actions run: https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/48583615655
+- Pinned Browser Use and Playwright packages installed successfully.
+- Offline adapter contract tests passed.
+- Real local Chromium start/stop smoke test passed on the Ubuntu 24.04 runner.
+- The existing Crawl4AI bounded public crawl and Crawlee acceptance jobs also passed in the same run.
+
+This verifies the local browser runtime only. It does **not** verify LLM reasoning,
+multi-step autonomous task success, web search, CAPTCHA handling, stealth, or
+production routing. A zero-cost local model integration remains a separate gate.
+
+## Routing state
+Browser Use is now an **accepted optional local runtime**, but remains
+**DISABLED from production routing**. It may be invoked only through an explicit
+operator-approved test or local workflow. No merge, deployment, or automatic
+activation occurred.
