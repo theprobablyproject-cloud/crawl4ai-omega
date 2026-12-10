@@ -41,7 +41,7 @@ async def main() -> None:
         max_context_chars=12000,
         highlight_actions=False,
     )
-    result = await agent.run(max_steps=5, timeout=240)
+    result = await agent.run(max_steps=12, timeout=600)
     evidence = result.structured_output
     if not result.is_done() or not isinstance(evidence, PageEvidence):
         raise RuntimeError(f"Browser Use did not deliver structured evidence: {result!r}")
