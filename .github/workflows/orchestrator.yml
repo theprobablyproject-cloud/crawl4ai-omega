@@ -260,15 +260,25 @@ jobs:
       - name: Start deterministic local HTML fixture
         run: |
           set -euo pipefail
+          cp tests/fixtures/agent_acceptance.html tests/fixtures/index.html
           nohup python -m http.server 8765 --bind 127.0.0.1 --directory tests/fixtures > /tmp/omega-fixture-server.log 2>&1 &
-          echo $! > /tmp/omega-fixture-server.pid
+          SERVER_PID=$!
+          echo "$SERVER_PID" > /tmp/omega-fixture-server.pid
           for attempt in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:8765/ >/tmp/omega-agent-fixture.html; then
               break
             fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              cat /tmp/omega-fixture-server.log
+              exit 1
+            fi
             sleep 1
           done
-          grep -F "Omega Agent Acceptance Fixture" /tmp/omega-agent-fixture.html
+          if ! grep -Fq "Omega Agent Acceptance Fixture" /tmp/omega-agent-fixture.html; then
+            cat /tmp/omega-fixture-server.log
+            cat /tmp/omega-agent-fixture.html
+            exit 1
+          fi
           grep -F "OMEGA FIXTURE H1 - FLIGHT 09.22" /tmp/omega-agent-fixture.html
 
       - name: Install Browser Use in isolated environment
