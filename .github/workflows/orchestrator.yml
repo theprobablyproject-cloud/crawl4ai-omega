@@ -257,6 +257,20 @@ jobs:
             -d "{\"model\":\"$OMEGA_OLLAMA_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the single word READY.\"}],\"stream\":false}" \
             | python -c 'import json,sys; d=json.load(sys.stdin); assert "READY" in d["message"]["content"].upper()'
 
+      - name: Start deterministic local HTML fixture
+        run: |
+          set -euo pipefail
+          nohup python -m http.server 8765 --bind 127.0.0.1 --directory tests/fixtures > /tmp/omega-fixture-server.log 2>&1 &
+          echo $! > /tmp/omega-fixture-server.pid
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/ >/tmp/omega-agent-fixture.html; then
+              break
+            fi
+            sleep 1
+          done
+          grep -F "Omega Agent Acceptance Fixture" /tmp/omega-agent-fixture.html
+          grep -F "OMEGA FIXTURE H1 - FLIGHT 09.22" /tmp/omega-agent-fixture.html
+
       - name: Install Browser Use in isolated environment
         run: |
           set -euo pipefail
