@@ -266,6 +266,8 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Run Browser Use local-model browser task
+        id: browser_use_task
+        continue-on-error: true
         run: |
           set -euo pipefail
           . .venv-browser-use/bin/activate
@@ -280,6 +282,8 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Run Skyvern embedded local-model browser task
+        id: skyvern_task
+        continue-on-error: true
         run: |
           set -euo pipefail
           . .venv-skyvern/bin/activate
@@ -297,9 +301,24 @@ jobs:
           npm install --no-audit --no-fund --package-lock=false
 
       - name: Run Stagehand local-model browser task
+        id: stagehand_task
+        continue-on-error: true
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: |
           set -euo pipefail
           "$CHROME_PATH" --version
           node agent_acceptance/stagehand_ollama.mjs
+
+      - name: Enforce all three local-model agent results
+        if: always()
+        env:
+          BROWSER_USE_OUTCOME: ${{ steps.browser_use_task.outcome }}
+          SKYVERN_OUTCOME: ${{ steps.skyvern_task.outcome }}
+          STAGEHAND_OUTCOME: ${{ steps.stagehand_task.outcome }}
+        run: |
+          set -euo pipefail
+          printf 'Browser Use: %s\nSkyvern: %s\nStagehand: %s\n' "$BROWSER_USE_OUTCOME" "$SKYVERN_OUTCOME" "$STAGEHAND_OUTCOME"
+          test "$BROWSER_USE_OUTCOME" = success
+          test "$SKYVERN_OUTCOME" = success
+          test "$STAGEHAND_OUTCOME" = success
