@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 
 const OLLAMA_URL = "http://127.0.0.1:11434/api/chat";
 const MODEL = process.env.OMEGA_OLLAMA_MODEL || "qwen3:4b-instruct";
-const TARGET = "https://example.com";
+const TARGET = "http://127.0.0.1:8765/";
 
 function toText(content) {
   const blocks = Array.isArray(content) ? content : [content];
@@ -73,7 +73,7 @@ async function main() {
         heading: z.string().describe("Exact innerText of the first DOM h1 element only; never use paragraph text."),
       }),
     );
-    if (result.data.title !== "Example Domain" || result.data.heading !== "Example Domain") {
+    if (result.data.title !== "Omega Agent Acceptance Fixture" || result.data.heading !== "Omega Agent Acceptance Fixture") {
       throw new Error(`Unexpected Stagehand evidence: ${JSON.stringify(result.data)}`);
     }
     console.log("OMEGA_STAGEHAND_AGENT_TASK_OK");
