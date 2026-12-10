@@ -208,7 +208,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      OMEGA_OLLAMA_MODEL: qwen2.5:3b-instruct
+      OMEGA_OLLAMA_MODEL: qwen3:4b-instruct
       OLLAMA_HOST: 127.0.0.1:11434
       OLLAMA_NO_CLOUD: "1"
       ANONYMIZED_TELEMETRY: "false"
