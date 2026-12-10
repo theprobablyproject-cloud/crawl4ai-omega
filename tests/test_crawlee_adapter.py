@@ -12,8 +12,8 @@ import crawlee_adapter
 
 
 class FakeCrawler:
-    def __init__(self, max_requests_per_crawl: int):
-        self.max_requests_per_crawl = max_requests_per_crawl
+    def __init__(self, **kwargs):
+        self.options = kwargs
         self.router = SimpleNamespace(default_handler=self._register)
         self.handler = None
         self.urls = []
@@ -38,15 +38,22 @@ class CrawleeAdapterTests(unittest.TestCase):
     def _install_fake_crawlee(self, crawler_instance):
         package = types.ModuleType("crawlee")
         crawlers = types.ModuleType("crawlee.crawlers")
-        crawlers.BeautifulSoupCrawler = lambda **kwargs: crawler_instance
+        crawlers.BeautifulSoupCrawler = lambda **kwargs: self._factory(
+            crawler_instance, **kwargs
+        )
         package.crawlers = crawlers
         return patch.dict(sys.modules, {
             "crawlee": package,
             "crawlee.crawlers": crawlers,
         })
 
-    def test_single_page_result_and_bound(self):
-        fake = FakeCrawler(max_requests_per_crawl=1)
+    @staticmethod
+    def _factory(instance, **kwargs):
+        instance.options = kwargs
+        return instance
+
+    def test_single_page_result_and_strict_request_bounds(self):
+        fake = FakeCrawler()
         with self._install_fake_crawlee(fake), patch.object(
             crawlee_adapter, "validate_public_https_url",
             return_value="https://example.com/",
@@ -54,7 +61,12 @@ class CrawleeAdapterTests(unittest.TestCase):
             result = asyncio.run(
                 crawlee_adapter.crawl_one_with_crawlee("https://example.com/")
             )
-        self.assertEqual(fake.max_requests_per_crawl, 1)
+        self.assertEqual(fake.options["max_requests_per_crawl"], 1)
+        self.assertEqual(fake.options["max_request_retries"], 0)
+        self.assertEqual(fake.options["max_session_rotations"], 0)
+        self.assertFalse(fake.options["use_session_pool"])
+        self.assertFalse(fake.options["retry_on_blocked"])
+        self.assertTrue(fake.options["respect_robots_txt_file"])
         self.assertEqual(fake.urls, ["https://example.com/"])
         self.assertIn("Example Domain", result)
         self.assertIn("Example page body", result)
