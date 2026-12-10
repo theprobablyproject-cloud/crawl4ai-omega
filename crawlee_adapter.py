@@ -6,6 +6,8 @@ the existing public-HTTPS preflight and does not expand links.
 """
 from __future__ import annotations
 
+from datetime import timedelta
+
 from crawler import validate_public_https_url
 
 
@@ -19,11 +21,19 @@ async def crawl_one_with_crawlee(url: str) -> str:
     except ImportError as exc:
         raise RuntimeError(
             "Crawlee is optional and is not installed; install it explicitly "
-            "with 'python -m pip install crawlee'."
+            "with 'python -m pip install -r requirements-crawlee.txt'."
         ) from exc
 
     extracted: list[str] = []
-    crawler = BeautifulSoupCrawler(max_requests_per_crawl=1)
+    crawler = BeautifulSoupCrawler(
+        max_requests_per_crawl=1,
+        max_request_retries=0,
+        max_session_rotations=0,
+        use_session_pool=False,
+        retry_on_blocked=False,
+        navigation_timeout=timedelta(seconds=15),
+        respect_robots_txt_file=True,
+    )
 
     @crawler.router.default_handler
     async def handle_page(context) -> None:
