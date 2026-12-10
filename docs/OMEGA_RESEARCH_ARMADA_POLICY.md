@@ -1,0 +1,71 @@
+# Omega Research Armada Policy
+Version: 1.0.0
+Flight: 09.17
+Status: proposed; non-production
+
+## Mission and hard boundary
+
+Provide redundant public-web research and crawling capacity while keeping total spend at **$0.00**. This policy is additive to the existing Crawl4AI Omega runner. It does not authorize production deployment, provider calls, paid plans, prepaid credits, top-ups, auto-recharge, or destructive changes.
+
+All provider calls must use only an account entitlement verified from the account's own dashboard or billing/usage records. Public pricing pages establish advertised plan terms, not this account's balance, eligibility, payment state, or remaining quota. Until account-level evidence is captured, a provider is UNKNOWN and disabled for automated routing.
+
+## Routing policy
+
+| Order | Provider | Role | Activation gate | Current policy state |
+|---|---|---|---|---|
+| 1 | Crawl4AI Omega | Primary public-page crawler | Existing bounded URL validation and owner-gated runner | ACTIVE |
+| 2 | Crawlee Python adapter | Independent local/self-hosted crawler fallback | Adapter installed explicitly; unit and live public-target acceptance tests pass; manual enablement | PREPARED / DISABLED |
+| 3 | Tavily | Search and optional extract/crawl enrichment | Account confirms free Researcher plan, free quota remaining, no pay-as-you-go/paid billing, and a per-flight credit cap | UNKNOWN / DISABLED |
+| 4 | Exa | Search/discovery and optional content retrieval | Account confirms Starter free credits available, no paid/prepaid/auto-recharge route, and a per-flight credit cap | UNKNOWN / DISABLED |
+| Emergency only | TinyFish | Exceptional browser/agent fallback | Explicit owner authorization for a single emergency task; verify wallet and metering first | EMERGENCY-ONLY / DISABLED FOR ROUTINE WORK |
+
+Native web search may be used as a separately governed research path. It is not represented as a crawler replacement or guaranteed zero-cost provider entitlement.
+
+## Provider entitlement evidence (checked 2026-12-10)
+
+### Tavily
+
+The current public Tavily pricing page advertises a free Researcher plan with 1,000 API credits per month and no credit card required. Tavily's help article, last updated 2026-11-04, says the free plan will not charge unless pay-as-you-go is enabled; it also documents basic search at 1 credit and advanced search at 2 credits. These are advertised plan terms only. The connected account's plan, payment configuration, free balance, remaining credits, key-level limits, and pay-as-you-go state were not accessible through a read-only account inspection in this flight.
+
+No Tavily search, extract, crawl, map, or research request was sent. Do not infer remaining credits from the advertised monthly allowance.
+
+### Exa
+
+The current public Exa pricing page advertises a free Starter plan with $10 in monthly credits, a $10 onboarding bonus, no payment method required, and access to the listed endpoints. This is an advertised plan, not proof that this account has an available balance. The connected account's plan, balance, payment verification, prepaid balance, auto-recharge state, and remaining credits were not accessible through a read-only account inspection in this flight.
+
+Exa Agent runs have usage-based compute/tool pricing and are explicitly excluded from routine routing. Search and content retrieval must also remain disabled until the account's free balance and billing controls are verified.
+
+### TinyFish
+
+TinyFish is retained as an emergency-only reserve. Do not use for routine research, test calls, health checks, or adapter validation. Do not disconnect, top up, enable auto-reload, or spend. The previously observed wallet balance is historical and must not be treated as a current balance.
+
+## Mandatory routing controls
+
+1. Default route remains crawl4ai; do not implicitly call hosted providers.
+2. Crawlee is a separate, opt-in fallback. It must not silently replace Crawl4AI or trigger a production workflow.
+3. Hosted providers remain disabled unless account-level entitlement evidence is recorded, including plan, free balance/quota, billing mode, and evidence timestamp.
+4. Every hosted-provider run must have a bounded per-flight cap, a stop condition, and a no-overage setting verified before execution.
+5. Never call Exa Agent for routine work. Never use paid/prepaid credits, PAYG, auto-recharge, or a paid tier.
+6. If free balance, billing state, or quota is unavailable/ambiguous, route to local Crawl4AI/Crawlee or mark the task BLOCKED/UNKNOWN.
+7. Do not include API keys, tokens, account IDs, or private data in this public repository.
+
+## Crawlee adapter contract
+
+- Python package; compatible with the existing Python 3.12 runner.
+- Uses Crawlee's BeautifulSoupCrawler for bounded, single-page HTTP crawling.
+- Reuses the existing validate_public_https_url safety preflight.
+- One requested URL per adapter call; max_requests_per_crawl=1; no link expansion.
+- No proxies, hosted storage, third-party API calls, credentials, browser stealth, CAPTCHA bypass, or external billing.
+- Crawlee is not added to the production workflow or required dependency set in this change. Install explicitly for local acceptance with: python -m pip install crawlee.
+- JavaScript rendering is not enabled in this adapter. A future browser adapter requires separate review and explicit opt-in.
+- Unit tests must mock Crawlee; a live public-target acceptance test is a separate, manually authorized step.
+
+## Status vocabulary
+
+- ACTIVE: current behavior is evidenced as operational.
+- PREPARED: additive code exists but has not passed all runtime acceptance gates.
+- DISABLED: not eligible for automatic routing.
+- UNKNOWN: entitlement or operational evidence is missing.
+- BLOCKED: a required prerequisite has failed or cannot be verified.
+
+No status may be upgraded based solely on public marketing/pricing pages or code presence.
