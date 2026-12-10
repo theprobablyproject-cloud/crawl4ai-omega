@@ -22,7 +22,7 @@ permissions:
   issues: read
 
 concurrency:
-  group: omega-orchestrator
+  group: omega-orchestrator-flight-09-22
   cancel-in-progress: false
 
 jobs:
