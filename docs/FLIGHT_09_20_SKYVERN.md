@@ -34,6 +34,22 @@ navigate one bounded public page, read its title, and cleanly close the browser.
 It does not prove autonomous AI reasoning, multi-step workflows, CAPTCHA
 handling, stealth, or production-grade reliability.
 
+## Acceptance result — 2026-12-10
+
+**LOCAL BROWSER RUNTIME VERIFIED**
+
+- GitHub Actions run: https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/48584177327
+- Skyvern local extra installed successfully.
+- Offline adapter contract tests passed.
+- Real local Chromium smoke test passed: navigated to `https://example.com`,
+  read the expected `Example Domain` title, and closed browser/client cleanly.
+- CI ran with telemetry disabled and empty model configuration; no LLM calls.
+
+This verifies the local browser runtime and deterministic page navigation only.
+It does **not** verify autonomous AI reasoning or multi-step tasks. Local Ollama
+model setup and task-level evaluation remain separate gates.
+
 ## Routing state
-Until CI passes, Skyvern remains PREPARED / DISABLED. Even after acceptance,
-it remains excluded from production routing until separately approved.
+Skyvern is an **accepted optional local runtime**, but remains **DISABLED from
+production routing**. It may be invoked only through an explicit operator-approved
+test or local workflow. No merge, deployment, or automatic activation occurred.
