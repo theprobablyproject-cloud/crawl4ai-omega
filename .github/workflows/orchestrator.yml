@@ -52,7 +52,11 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check -r requirements.txt
-          python -m playwright install --with-deps chromium
+          if [ "${GITHUB_EVENT_NAME}" != "pull_request" ]; then
+            python -m playwright install --with-deps chromium
+          else
+            echo "Skipping browser installation for archive-only PR validation."
+          fi
 
       - name: Run unit and URL safety tests
         run: |
