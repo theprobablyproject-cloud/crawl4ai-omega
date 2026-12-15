@@ -34,7 +34,7 @@ Muck Rack's help documentation distinguishes licensed/displayed article count fr
 
 ## Internet Archive CDX discovery and durable checkpoints
 
-- The branch checkpoint and inventory currently contain 2,000 unique capture rows from the domain-2020 capture-time partition. The checkpoint is at job index 0 of 11, has zero completed jobs, retains its continuation key, and currently records a retryable `URLError: Connection refused` for domain-2020.
+- The branch checkpoint and inventory currently contain 3,000 unique capture rows from the domain-2020 capture-time partition. The checkpoint is at job index 0 of 11, has zero completed jobs, retains its continuation key, and currently records a retryable `URLError: Connection refused` for domain-2020.
 - Run 78 and run 80 completed successfully; run 83 also completed successfully with 28 tests and checkpoint persistence. The archive request itself ended with connection refused under `continue-on-error`, so the workflow success does not mean new Wayback captures were recovered in that run.
 - Run 65 previously failed checkpoint write-back because the branch ref advanced during push. Later runs 78, 80 and 83 demonstrate successful persistence after the retry fix.
 - Run 84 is `action_required` with no jobs exposed. No approval or merge action has been taken.
@@ -49,7 +49,7 @@ Muck Rack's help documentation distinguishes licensed/displayed article count fr
 
 ## Independent preservation
 
-- Google Drive's five current snapshot files were downloaded and read back successfully (HTTP 200): the 136-record master portfolio, 136-record evidence manifest, recovery notes, 2,000-row Wayback inventory, and 2,000-row checkpoint. Metadata and content counts were checked.
+- Google Drive's five current snapshot files were downloaded and read back successfully (HTTP 200): the 136-record master portfolio, 136-record evidence manifest, recovery notes, 3,000-row Wayback inventory, and 3,000-row checkpoint. Metadata and content counts were checked.
 - Dropbox Paper's 136-URL master snapshot was re-read at revision 4: 1,669 lines and 137 unique Illuminerdi URLs (136 seed records plus the one unverified Koala Man candidate). The six sections and record batches were present.
 - Google Drive and Dropbox are independent dated snapshots, not live synchronization. GitHub branch checkpoint persistence remains the automated cross-run path; new evidence requires fresh snapshots.
 
@@ -61,7 +61,7 @@ Muck Rack's help documentation distinguishes licensed/displayed article count fr
 - `data/illuminerdi_master_portfolio.json` — consolidated master snapshot, other-publication credits and unverified candidates.
 - `data/illuminerdi_commoncrawl_evidence.json` — Common Crawl query results and Shazam 2 WARC provenance; no article text.
 - `archive_discovery.py` — bounded Wayback CDX discovery engine.
-- `illuminerdi_checkpoint.json` and `illuminerdi_inventory.json` — persisted 2,000-row archive checkpoint and inventory.
+- `illuminerdi_checkpoint.json` and `illuminerdi_inventory.json` — persisted 3,000-row archive checkpoint and inventory.
 
 ## Boundaries
 
