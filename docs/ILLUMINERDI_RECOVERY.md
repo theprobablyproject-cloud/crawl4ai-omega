@@ -13,49 +13,54 @@ Muck Rack's help documentation distinguishes licensed/displayed article count fr
 
 ## Portfolio state — Flight 04
 
-- Expanded seed: 136 unique canonical The Illuminerdi URLs.
-- Year distribution: 2020 (17), 2021 (14), 2022 (79), 2023 (15), 2024 (11).
-- Muck Rack pages 1–4 inspected. Page 5 redirects to login; complete pagination remains blocked.
-- New unique records beyond the original 62-record seed: 74 (page 2: 23; page 3: 10; page 4: 41).
-- Eight records preserve multi-author bylines. Five page-4 records explicitly list Corbin Shanklin with Kevin Fenix, Krishna Manoj and Caitlin Tyrrell.
-- Two new page-3 records (Deadpool 3, Sept. 30, 2022; Hellraiser: Jamie Clayton's Horrific New Look, Sept. 8, 2022) were retrieved from the publisher with explicit Corbin Shanklin byline text. Other new records are marked as Muck Rack listing-level verified where publisher-origin confirmation is unavailable.
-- Agents of Fandom author archive separately lists three 2023 Corbin Shanklin stories. They are stored as other-publication credits and not mixed into the Illuminerdi URL seed: https://agentsoffandom.com/author/corbin-shanklin/
-- LinkedIn About describes two portfolio collections (2020–2023 and 2024), but exact embedded URLs remain unresolved; public profile retrieval is inaccessible and no links were guessed.
-- An Illuminerdi Koala Man interview URL was found linked from an Agents of Fandom article, but the author byline could not be confirmed. It remains an unverified candidate.
-- No defensible The Illuminerdi-only recovery percentage is currently calculable.
+- Expanded seed: 136 distinct exact The Illuminerdi URLs; year distribution 2020 (17), 2021 (14), 2022 (79), 2023 (15), 2024 (11).
+- Expansion from the original 62-record seed: page 2 added 23, page 3 added 10, and page 4 added 41 unique URLs. Muck Rack pages 1–4 have been inspected; page 5+ remains blocked by public login-wall retrieval.
+- All 136 seed records contain title, date and byline fields. Current status labels classify 71 as Muck Rack listing-level byline records, 62 as other indexed byline evidence, and 3 as publisher-page byline verification records. The Halloween record also carries indexed publisher-page byline/body evidence, bringing publisher-page content byline confirmations to 4. These are not all current live-origin confirmations.
+- Eight records preserve co-bylines. Co-authors remain intact.
+- Exact URL duplicates: 0. Host-normalized duplicate groups: 1. The Penguin (2022-11-25) exists under both www and non-www hosts with matching title/date/byline; both source URLs remain preserved pending canonical redirect/tag verification. Host-normalized path groups: 135.
+- Three distinct full article bodies have been retrieved: Shazam 2 (2020), Welcome To Derry (2022), and Halloween (2024). Full article text is not copied into this repository.
+- Common Crawl now provides an independent WARC body recovery for Shazam 2; this is an additional source for an existing body, not a fourth unique article.
+- Three Agents of Fandom credits remain separately classified as other-publication credits. One Koala Man-related Illuminerdi URL remains an unverified candidate and is excluded from the verified seed.
+- LinkedIn About still describes two portfolio collections (2020–2023 and 2024), but exact embedded hrefs remain unresolved.
+- The 347 Muck Rack profile-reported total is not confirmed to be Illuminerdi-only. No publication-specific completion percentage is valid.
 
 ## Original publisher retrieval
 
-- Halloween, March 13, 2024: publisher page retrieved with title/date/byline/body through indexed retrieval.
-- The Last of Us Episode 2, Jan. 29, 2023: publisher page retrieved with explicit "Written By Corbin Shanklin".
-- Deadpool 3, Sept. 30, 2022, and Hellraiser: Jamie Clayton's Horrific New Look, Sept. 8, 2022: publisher pages retrieved with explicit "Written By Corbin Shanklin".
-- Welcome To Derry (Nov. 15, 2022) and Shazam 2 (Aug. 11, 2020): bodies retrieved through indexed page extraction.
-- Many publisher click-throughs return internal errors or cached/indexed content rather than live-origin responses. Listing-level evidence remains separate from publisher-live verification.
+- Publisher-page content byline evidence is recorded for four records: Hellraiser (Sept. 8, 2022), Deadpool 3 (Sept. 30, 2022), The Last of Us Episode 2 (Jan. 29, 2023), and Halloween (Mar. 13, 2024). The first two are recorded as publisher-page content retrievals; the latter two use indexed publisher-page content. Current live-origin availability remains a separate status.
+- Full article bodies retrieved: Shazam 2 (Aug. 11, 2020), Welcome To Derry (Nov. 15, 2022), and Halloween (Mar. 13, 2024). The Last of Us, Deadpool 3 and Hellraiser byline evidence does not by itself establish full-body recovery.
+- Shazam 2 now has a second, independent retrieval route: Common Crawl CC-MAIN-2020-50. Its WARC capture timestamp is 20201129013114; the archived HTTP response is 200 OK; the recovered article body contains the Corbin Shanklin byline and 408 words. The body hash and WARC byte-range provenance are stored in `data/illuminerdi_commoncrawl_evidence.json`.
+- The full body text is not copied into the repository. The evidence file preserves retrieval metadata and a text hash, not the copyrighted article text.
+- Indexed retrieval, archived WARC retrieval, publisher-page content retrieval, and current live-origin verification remain distinct evidence classes.
 
 ## Internet Archive CDX discovery and durable checkpoints
 
-- Standard-library CDX engine partitions by capture year, separately queries author archive paths, uses continuation keys and deduplicates capture rows.
-- Current checkpoint and inventory contain 2,000 unique CDX capture rows from the domain-2020 capture-time partition, with a continuation key retained and no last_error.
-- These are archive URL/capture records, not 2,000 Corbin-authored articles. Some original URLs predate 2020 but were captured during 2020.
-- Run #78 completed successfully: 28 tests passed; the CDX continuation returned another 1,000 unique rows; checkpoint and inventory persisted to the branch; bounded smoke test succeeded.
-- A reset-before-checkout retry fix is in the workflow. It was exercised while the branch advanced during run #78; persistence completed successfully.
-- The workflow now increases each bounded run to three CDX pages, subject to HTTP 503 and timeout behavior.
-- Earlier Wayback continuation attempts returned HTTP 503; the continuation key preserves progress. Browser CDX/timemap routes remain access-blocked.
-- Common Crawl's public collection catalogue is accessible, but its index query endpoint did not return data through the current browser route.
+- The branch checkpoint and inventory currently contain 2,000 unique capture rows from the domain-2020 capture-time partition. The checkpoint is at job index 0 of 11, has zero completed jobs, retains its continuation key, and currently records a retryable `URLError: Connection refused` for domain-2020.
+- Run 78 and run 80 completed successfully; run 83 also completed successfully with 28 tests and checkpoint persistence. The archive request itself ended with connection refused under `continue-on-error`, so the workflow success does not mean new Wayback captures were recovered in that run.
+- Run 65 previously failed checkpoint write-back because the branch ref advanced during push. Later runs 78, 80 and 83 demonstrate successful persistence after the retry fix.
+- Run 84 is `action_required` with no jobs exposed. No approval or merge action has been taken.
+- Internet Archive failures (earlier HTTP 503/DNS errors and the latest connection refusal) are infrastructure outcomes, not proof that captures do not exist.
+
+## Common Crawl — bounded public archive recovery
+
+- The public Common Crawl collection catalogue returned HTTP 200. The index endpoint is free and public; requests were kept sequential and bounded.
+- Exact URL checks for Halloween (2024), Welcome To Derry (2022), and The Last of Us (2023) returned no-capture results or HTTP 504 gateway timeouts in the tested collections. These results are collection-specific and inconclusive.
+- Shazam 2 (Aug. 11, 2020) was found in CC-MAIN-2020-50. A 23,037-byte WARC range was retrieved (HTTP 206); the decompressed record contains an archived publisher response of HTTP 200 OK, title, Corbin Shanklin byline and 408-word article body.
+- This is the first successful Common Crawl body recovery in this project. Full provenance and hash: `data/illuminerdi_commoncrawl_evidence.json`.
 
 ## Independent preservation
 
-- Google Drive contains dated snapshots of the 136-record master portfolio, JSON and CSV index, recovery notes, full 2,000-row Wayback inventory and resumable checkpoint.
-- Dropbox Paper contains the 136-record master snapshot, split into seven record batches, with read-back verification (1,669 lines) and Drive links for the full inventory and checkpoint.
-- These are point-in-time snapshots. Automatic sync of future GitHub checkpoint changes to Drive/Dropbox from Actions is not configured; the GitHub branch checkpoint is the cross-run recovery path.
+- Google Drive's five current snapshot files were downloaded and read back successfully (HTTP 200): the 136-record master portfolio, 136-record evidence manifest, recovery notes, 2,000-row Wayback inventory, and 2,000-row checkpoint. Metadata and content counts were checked.
+- Dropbox Paper's 136-URL master snapshot was re-read at revision 4: 1,669 lines and 137 unique Illuminerdi URLs (136 seed records plus the one unverified Koala Man candidate). The six sections and record batches were present.
+- Google Drive and Dropbox are independent dated snapshots, not live synchronization. GitHub branch checkpoint persistence remains the automated cross-run path; new evidence requires fresh snapshots.
 
 ## Files
 
-- `data/illuminerdi_article_index_seed.json` — 136-record canonical URL seed.
-- `data/illuminerdi_article_index_seed.csv` — tabular seed.
-- `data/illuminerdi_seed_manifest.json` — evidence manifest.
+- `data/illuminerdi_article_index_seed.json` — 136-record canonical URL seed with body-retrieval and byline evidence fields.
+- `data/illuminerdi_article_index_seed.csv` — matching 136-record CSV with aligned evidence columns.
+- `data/illuminerdi_seed_manifest.json` — enumeration and evidence manifest.
 - `data/illuminerdi_master_portfolio.json` — consolidated master snapshot, other-publication credits and unverified candidates.
-- `archive_discovery.py` — bounded CDX discovery engine.
+- `data/illuminerdi_commoncrawl_evidence.json` — Common Crawl query results and Shazam 2 WARC provenance; no article text.
+- `archive_discovery.py` — bounded Wayback CDX discovery engine.
 - `illuminerdi_checkpoint.json` and `illuminerdi_inventory.json` — persisted 2,000-row archive checkpoint and inventory.
 
 ## Boundaries
