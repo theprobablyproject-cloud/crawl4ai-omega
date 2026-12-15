@@ -131,7 +131,7 @@
       "status": "cancelled",
       "jobs_returned": 0
     },
-    "cross_run_checkpoint": "Orchestrator workflow updated to attempt one CDX page on same-repository PR synchronize and commit checkpoint/inventory to the feature branch. First run still pending; not yet verified.",
+    "cross_run_checkpoint": "VERIFIED: run 54 completed successfully and committed illuminerdi_checkpoint.json plus illuminerdi_inventory.json to feature branch commit 3a558eb69e22acd7395898f17fe132685eac4370. First CDX page timed out; job_index 0/11, 0 capture records, last_error TimeoutError. The failure state persisted across the runner.",
     "backups": {
       "google_drive": [
         "https://drive.google.com/file/d/1xflYxoB1PSeyQH69t5zsGeM6cs4Ct6zD/view",
@@ -140,6 +140,46 @@
       ],
       "dropbox_paper": "https://www.dropbox.com/scl/fi/ktxolcbo3ikshf84w9qcm/The-Illuminerdi-Portfolio-Recovery-Master-Snapshot-Flight-04-2026-12-15.paper?rlkey=nxjl2nt3ar94d1bg2q76tb3vt&dl=0",
       "future_external_sync": "Not automated; these are dated snapshots."
+    },
+    "muck_rack_count_semantics": "Muck Rack help distinguishes licensed articles shown on profiles from total articles attributed in its database; total may include non-displayed articles due to licensing. The 347 profile-reported total is not confirmed as an Illuminerdi-only denominator. See https://help.muckrack.com/en/articles/8233204-manage-a-journalist-profile.",
+    "enumeration_ratio_interpretation": "62/347 = 17.87% arithmetic comparison only; not a completeness percentage for Illuminerdi because the 347 denominator is not confirmed as publication-specific.",
+    "validation_runs": {
+      "run_46": {
+        "id": 49623143353,
+        "status": "success",
+        "tests_passed": 28,
+        "smoke_test": "two-URL default smoke test passed"
+      },
+      "run_49": {
+        "id": 49623454894,
+        "status": "success"
+      },
+      "run_53": {
+        "id": 49623743408,
+        "status": "failure",
+        "reason": "24 tests passed; bounded crawl rejected because hostname could not be resolved for the sample publisher URLs"
+      },
+      "run_54": {
+        "id": 49624762089,
+        "status": "success",
+        "tests_passed": "unit and URL safety tests passed",
+        "archive_step": "completed with continue-on-error; checkpoint committed"
+      },
+      "run_58": {
+        "id": 49624973935,
+        "status": "in_progress"
+      },
+      "run_59": {
+        "id": 49625144808,
+        "status": "action_required",
+        "jobs_started": 0
+      },
+      "cancelled_runs": [
+        52,
+        55,
+        56,
+        57
+      ]
     }
   }
 }
