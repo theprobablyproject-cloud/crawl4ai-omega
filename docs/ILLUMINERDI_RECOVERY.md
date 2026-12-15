@@ -1,71 +1,66 @@
 # The Illuminerdi Historical Recovery Engine
 
-This additive, standard-library-only recovery layer targets theilluminerdi.com and the author identity Corbin Shanklin.
+This additive recovery layer targets theilluminerdi.com and author identity Corbin Shanklin. No paid crawler or provider has been used.
 
 ## Discovery sources and scope
 
-Muck Rack's public author profile identifies Corbin Shanklin as a Freelance Reporter for The Illuminerdi and reports a total of 347 articles:
+Muck Rack's public author profile identifies Corbin Shanklin as a Freelance Reporter for The Illuminerdi and displays a profile-reported total of 347 articles:
 
 - https://muckrack.com/corbin-shanklin
 - https://muckrack.com/corbin-shanklin/articles
 
-Important denominator qualification: Muck Rack's 347 is a profile-reported total, not confirmed as a The Illuminerdi-only count. Muck Rack's help documentation distinguishes licensed/displayed articles from total articles attributed in its database; not all articles may be displayed. Do not use 347 as the denominator for a The Illuminerdi-only completion percentage.
-
-The first three public Muck Rack article-index pages have now been inspected in the current retrieval session. Page 2 yielded 23 additional unique The Illuminerdi records beyond the initial 62-record seed. Page 5+ previously redirected to a login wall; full pagination remains incomplete.
+Muck Rack's help documentation clarifies that the profile displays separate licensed and total article counts; the total is the full number of articles attributed to the profile, including items that cannot be displayed due to licensing. Therefore, 347 is not confirmed as a The Illuminerdi-only count and is not a valid denominator for a The Illuminerdi-only recovery percentage.
 
 ## Portfolio state — Flight 04
 
-- Current expanded seed: 85 distinct canonical The Illuminerdi URLs.
-- Deduplication key: normalized canonical URL.
-- Year distribution: 2020 (17), 2021 (14), 2022 (28), 2023 (15), 2024 (11).
-- No valid The Illuminerdi-only completion percentage is calculated because the 347 profile total is not confirmed to be publication-specific.
-- Page 2 addition: 23 unique records. Muck Rack page listing provides title/date/byline; click-through resolves the canonical publisher URL. One new article, The Last of Us Episode 2 (Jan. 29, 2023), was also retrieved with the publisher's explicit "Written By Corbin Shanklin" byline.
-- Co-bylines remain preserved from Muck Rack listings, including Texas Chainsaw Massacre (Kim Henkel), White Tiger (Aaron Moorhead; Justin Benson), Daredevil: Born Again / Bullseye vs. Punisher (Aaron Moorhead; Justin Benson), and other existing seed records where listed.
-- Agents of Fandom author archive separately lists three Corbin Shanklin stories (2023); those are other-publication portfolio credits and are not mixed into the The Illuminerdi URL seed. Author archive: https://agentsoffandom.com/author/corbin-shanklin/
-- LinkedIn About describes two portfolio collections (2020–2023 and 2024), but the exact embedded destination URLs remain unresolved. Public retrieval of the LinkedIn profile was inaccessible; no links guessed.
-- Full Muck Rack credit enumeration remains open.
+- Expanded canonical The Illuminerdi seed: 95 unique URLs.
+- Year distribution: 2020 (17), 2021 (14), 2022 (38), 2023 (15), 2024 (11).
+- Muck Rack pages 1–3 inspected in the current retrieval session.
+- Page 2 added 23 unique URLs; page 3 added 10 unique URLs.
+- Most new entries are verified against Muck Rack listing title/date/byline and resolved publisher click-through URL. Two page-3 entries (Deadpool 3, Sept. 30, 2022; Hellraiser: Jamie Clayton’s Horrific New Look, Sept. 8, 2022) were retrieved with explicit original-publisher "Written By Corbin Shanklin" text.
+- Page 5+ pagination has previously redirected to a login wall; the 347 total is not fully enumerated.
+- Co-bylines are preserved in the source records where displayed, including Kim Henkel; Aaron Moorhead and Justin Benson; Takuto Yamada and Hijiri Kuwano; and others.
+- Agents of Fandom author archive separately lists three 2023 Corbin Shanklin stories; these are stored as other-publication credits and are not mixed into the Illuminerdi URL seed: https://agentsoffandom.com/author/corbin-shanklin/
+- LinkedIn About describes two portfolio collections (2020–2023 and 2024), but the exact embedded destination URLs remain unresolved because the public profile is inaccessible through current retrieval routes. No links guessed.
+- One unresolved candidate The Illuminerdi Koala Man interview URL was discovered via a third-party article link; it is not included in the verified seed because its byline could not be confirmed.
+- No defensible The Illuminerdi-only recovery percentage is currently calculable.
 
-## Original publisher and article retrieval
+## Original publisher retrieval
 
 - Halloween, March 13, 2024: original publisher page retrieved with title/date/byline/body through indexed retrieval.
 - The Last of Us Episode 2, Jan. 29, 2023: publisher page retrieved and explicitly displays "Written By Corbin Shanklin".
-- Welcome To Derry, Nov. 15, 2022, and Shazam 2, Aug. 11, 2020: bodies retrieved through indexed page extraction.
-- Many Muck Rack click-through publisher pages return internal errors or cached/indexed content rather than a live-origin response. Listing-level byline/date evidence is kept distinct from publisher-live verification.
+- Deadpool 3, Sept. 30, 2022, and Hellraiser: Jamie Clayton's Horrific New Look, Sept. 8, 2022: publisher pages retrieved with explicit "Written By Corbin Shanklin".
+- Welcome To Derry (Nov. 15, 2022) and Shazam 2 (Aug. 11, 2020): bodies retrieved through indexed page extraction.
+- Many publisher click-throughs return internal errors or cached/indexed content rather than a live-origin response. Listing-level evidence is kept separate from publisher-live verification.
 
-## CDX discovery engine and cross-run checkpoint persistence
+## CDX discovery and cross-run persistence
 
-- Partitions domain discovery by calendar year and separately queries generic author archives and the /author/corbin-shanklin/ path on both root and www hostnames.
-- Uses CDX continuation keys, deduplication, atomic checkpoint/inventory writes, and a bounded page limit.
-- Uses only Python's standard library; no paid provider or API key.
-- Cross-run persistence is verified by GitHub Actions runs 54 and 60: checkpoint and inventory were committed to the feature branch after the archive query step, including failure state.
-- Latest checkpoint: job_index 0/11, zero captures, last error HTTP 503 Service Unavailable. Persistence is working; Internet Archive retrieval is not.
+- The standard-library CDX engine partitions by calendar year, separately queries author archives, uses continuation keys and deduplicates captures.
+- Checkpoint and inventory writes are atomic and bounded per run.
+- Cross-run checkpoint persistence is verified by GitHub Actions runs 54 and 60: checkpoint and inventory were committed to the feature branch after the archive step.
+- Latest persisted checkpoint: job_index 0/11, zero captures, last error HTTP 503 Service Unavailable. Persistence works; Wayback retrieval has not succeeded.
+- Direct browser access to Wayback CDX and timemap endpoints returned access errors. This is not evidence that no captures exist.
+- Common Crawl's public collection catalogue is accessible, but its index query endpoint did not return data through the current browser retrieval route. It remains a free fallback for a later runner-side test.
 
-## Internet Archive status and free alternatives
+## Independent preservation
 
-- Earlier requests failed at DNS preflight or timed out. The latest runner request reached an HTTP 503 from web.archive.org.
-- Browser access to CDX also returned an access error. These failures do not establish that no captures exist.
-- Next free fallback is alternate public archive/index retrieval (including Common Crawl indexes) while preserving the Wayback failure as an infrastructure limitation. No paid crawler provider has been invoked.
-
-## Independent preservation snapshots
-
-- Google Drive dated snapshots exist in the Project Omega OS archive (expanded master JSON, 85-record JSON and CSV, recovery notes).
-- Dropbox Paper contains the expanded 85-record JSON seed, CSV, master portfolio, and manifest. It was re-read after insertion and revision 1 verified.
-- These are point-in-time snapshots. Automatic sync of future GitHub checkpoint changes to Drive/Dropbox from Actions is not configured. The branch-committed checkpoint is the automatic cross-run recovery path.
+- Google Drive has dated snapshots of the master portfolio, article index JSON/CSV, evidence manifest and recovery notes in the existing Project Omega OS archive.
+- Dropbox Paper has a dated full portfolio snapshot and manifest; read-back verification confirmed the document and its revision.
+- These are point-in-time backups. Automatic future GitHub checkpoint changes are not synchronized to Drive/Dropbox from Actions; the GitHub branch checkpoint is the automatic cross-run recovery mechanism.
 
 ## Files
 
-- `data/illuminerdi_article_index_seed.json` — 85-record canonical URL seed.
+- `data/illuminerdi_article_index_seed.json` — 95-record canonical URL seed.
 - `data/illuminerdi_article_index_seed.csv` — tabular seed.
-- `data/illuminerdi_seed_manifest.json` — source/evidence manifest.
-- `data/illuminerdi_master_portfolio.json` — consolidated master snapshot with status and other-publication credits.
+- `data/illuminerdi_seed_manifest.json` — evidence manifest.
+- `data/illuminerdi_master_portfolio.json` — consolidated master snapshot with other-publication credits and unresolved candidates.
 - `archive_discovery.py` — bounded CDX discovery engine.
-- `illuminerdi_checkpoint.json` — cross-run checkpoint committed by the workflow.
-- `illuminerdi_inventory.json` — deduplicated CDX capture inventory.
+- `illuminerdi_checkpoint.json` and `illuminerdi_inventory.json` — persisted archive checkpoint and inventory.
 
 ## Boundaries
 
-- Read-only requests to Internet Archive CDX and public indexes.
+- Public, read-only retrieval only.
 - No writes to The Illuminerdi.
 - No paid crawler providers or API keys.
-- No merge, deployment, or production workflow changes.
+- No merge, deployment, or production changes.
 - Preserve uncertainty explicitly; discovery records are not equivalent to complete article-body recovery or final byline verification.
