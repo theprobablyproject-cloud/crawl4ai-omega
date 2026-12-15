@@ -8,7 +8,8 @@ from __future__ import annotations
 import argparse, base64, gzip, hashlib, json, os, re, time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit\nfrom html.parser import HTMLParser
+from urllib.parse import urlencode, urlsplit
+from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 
 from cryptography.hazmat.primitives import hashes, serialization
@@ -16,6 +17,60 @@ from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from shazam_warc_recovery import parse_warc_record, extract_html
+
+class VisibleBylineParser(HTMLParser):
+    """Collect human-visible author/byline element text; ignore meta/social metadata."""
+    MARKERS = {"author", "byline", "post-author", "entry-author", "author-name", "post-meta-author"}
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.capture_tag = None
+        self.capture_parts = []
+        self.values = []
+        self.nested = []
+    def handle_starttag(self, tag, attrs):
+        a = {k.lower(): (v or "") for k, v in attrs}
+        classes = set(a.get("class", "").lower().split())
+        rel = set(a.get("rel", "").lower().split())
+        itemprop = set(a.get("itemprop", "").lower().split())
+        candidate = ("author" in rel or "author" in itemprop or bool(classes & self.MARKERS))
+        if self.capture_tag is None and candidate and tag != "meta":
+            self.capture_tag = tag
+            self.capture_parts = []
+            self.nested = []
+        elif self.capture_tag is not None and tag not in self.VOID:
+            self.nested.append(tag)
+    def handle_endtag(self, tag):
+        if self.capture_tag is None:
+            return
+        if self.nested:
+            for i in range(len(self.nested)-1, -1, -1):
+                if self.nested[i] == tag:
+                    del self.nested[i:]
+                    return
+        if tag == self.capture_tag:
+            value = re.sub(r"\s+", " ", " ".join(self.capture_parts)).strip()
+            if value:
+                self.values.append(value)
+            self.capture_tag = None
+            self.capture_parts = []
+            self.nested = []
+    def handle_data(self, data):
+        if self.capture_tag is not None and data.strip():
+            self.capture_parts.append(data.strip())
+
+def visible_byline_candidates(html):
+    parser = VisibleBylineParser()
+    parser.feed(html.decode("utf-8", "replace"))
+    parser.close()
+    return sorted(set(parser.values))
+
+def canonical_target_match(expected, archived):
+    a = urlsplit(expected)
+    b = urlsplit(archived)
+    return (a.path.rstrip("/") == b.path.rstrip("/")
+            and (a.hostname or "").removeprefix("www.") == (b.hostname or "").removeprefix("www."))
+
 
 TARGETS = [
   {
@@ -87,7 +142,8 @@ def recover(target,public_b64,outdir):
     body=extracted["article_text"]
     title_source=(extracted["page_title"]+" "+extracted["h1"]).casefold()
     title_ok=target["title"].casefold() in title_source
-    visible_byline=visible_byline_candidates(parsed["html"])\n    byline_ok=any(re.sub(r"\\s+"," ",v).strip().casefold()=="corbin shanklin" for v in visible_byline)
+    visible_byline=visible_byline_candidates(parsed["html"])
+    byline_ok=any(re.sub(r"\s+"," ",v).strip().casefold()=="corbin shanklin" for v in visible_byline)
     warc_headers=parsed["warc_headers"]
     target_ok=canonical_target_match(target["url"],warc_headers.get("warc-target-uri",""))
     complete=all([warc_headers.get("warc-type","").lower()=="response",parsed["http_status"]==200,not warc_headers.get("warc-truncated"),parsed["http_length_matches"],title_ok,byline_ok,target_ok,extracted["article_container_seen"],len(body.split())>=100])
