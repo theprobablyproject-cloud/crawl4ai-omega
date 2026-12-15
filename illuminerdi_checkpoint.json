@@ -1,0 +1,96 @@
+{
+  "author_identity": "Corbin Shanklin",
+  "completed_jobs": [],
+  "end_year": 2026,
+  "job_index": 0,
+  "jobs": [
+    {
+      "from": "20200101",
+      "label": "domain-2020",
+      "matchType": "domain",
+      "to": "20201231",
+      "url": "theilluminerdi.com"
+    },
+    {
+      "from": "20210101",
+      "label": "domain-2021",
+      "matchType": "domain",
+      "to": "20211231",
+      "url": "theilluminerdi.com"
+    },
+    {
+      "from": "20220101",
+      "label": "domain-2022",
+      "matchType": "domain",
+      "to": "20221231",
+      "url": "theilluminerdi.com"
+    },
+    {
+      "from": "20230101",
+      "label": "domain-2023",
+      "matchType": "domain",
+      "to": "20231231",
+      "url": "theilluminerdi.com"
+    },
+    {
+      "from": "20240101",
+      "label": "domain-2024",
+      "matchType": "domain",
+      "to": "20241231",
+      "url": "theilluminerdi.com"
+    },
+    {
+      "from": "20250101",
+      "label": "domain-2025",
+      "matchType": "domain",
+      "to": "20251231",
+      "url": "theilluminerdi.com"
+    },
+    {
+      "from": "20260101",
+      "label": "domain-2026",
+      "matchType": "domain",
+      "to": "20261231",
+      "url": "theilluminerdi.com"
+    },
+    {
+      "from": "20200101",
+      "label": "author-all-authors-theilluminerdi.com",
+      "matchType": "prefix",
+      "to": "20261231",
+      "url": "theilluminerdi.com/author/"
+    },
+    {
+      "from": "20200101",
+      "label": "author-corbin-shanklin-theilluminerdi.com",
+      "matchType": "prefix",
+      "to": "20261231",
+      "url": "theilluminerdi.com/author/corbin-shanklin/"
+    },
+    {
+      "from": "20200101",
+      "label": "author-all-authors-www.theilluminerdi.com",
+      "matchType": "prefix",
+      "to": "20261231",
+      "url": "www.theilluminerdi.com/author/"
+    },
+    {
+      "from": "20200101",
+      "label": "author-corbin-shanklin-www.theilluminerdi.com",
+      "matchType": "prefix",
+      "to": "20261231",
+      "url": "www.theilluminerdi.com/author/corbin-shanklin/"
+    }
+  ],
+  "last_error": {
+    "job": "domain-2020",
+    "message": "The read operation timed out",
+    "type": "TimeoutError"
+  },
+  "records": [],
+  "resume_key": null,
+  "schema_version": 1,
+  "seen_capture_keys": [],
+  "start_year": 2020,
+  "target_domain": "theilluminerdi.com"
+}
