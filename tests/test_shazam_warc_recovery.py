@@ -69,12 +69,12 @@ class ShazamWarcRecoveryTests(unittest.TestCase):
         self.length = recovery.WARC_LENGTH
 
     def fake_open(self, request, timeout=30):
-        self.assertEqual(request.get_header("Range"), f"bytes={self.offset}-{self.offset + self.length - 1}")
+        self.assertEqual(request.get_header("Range"), f"bytes={self.offset}-{self.offset + len(self.compressed) - 1}")
         self.assertEqual(request.get_header("Accept-encoding"), "identity")
         return FakeResponse(
             self.compressed,
             206,
-            {"Content-Range": f"bytes {self.offset}-{self.offset + self.length - 1}/999999999"},
+            {"Content-Range": f"bytes {self.offset}-{self.offset + len(self.compressed) - 1}/999999999"},
         )
 
     def decrypt_envelope(self, encrypted: bytes) -> dict:
@@ -94,7 +94,7 @@ class ShazamWarcRecoveryTests(unittest.TestCase):
 
     def test_fetches_exact_range_and_writes_only_encrypted_payload(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(recovery, "urlopen", self.fake_open):
-            manifest = recovery.recover(Path(tmp), self.public_b64)
+            manifest = recovery.recover(Path(tmp), self.public_b64, offset=self.offset, length=len(self.compressed))
             encrypted = (Path(tmp) / "shazam2-recovery.omega.enc").read_bytes()
             metadata = json.loads((Path(tmp) / "recovery-manifest.json").read_text())
             payload = self.decrypt_envelope(encrypted)
