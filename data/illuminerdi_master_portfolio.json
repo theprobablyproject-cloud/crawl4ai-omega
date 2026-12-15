@@ -8,7 +8,7 @@
   "enumerated_seed_records": 95,
   "unique_canonical_urls": 95,
   "enumeration_progress_percent": null,
-  "interpretation": "Muck Rack's 347 profile-reported total is not confirmed as The Illuminerdi-only; no valid publication-specific completion percentage can be calculated.",
+  "interpretation": "Muck Rack's 347 profile-reported total is not confirmed as The Illuminerdi-only; no publication-specific completion percentage can be calculated.",
   "year_distribution": {
     "2020": 17,
     "2021": 14,
@@ -1252,11 +1252,11 @@
     "article_index_seed_count": 62,
     "article_index_seed_path": "data/illuminerdi_article_index_seed.json",
     "article_index_seed_csv": "data/illuminerdi_article_index_seed.csv",
-    "completeness": "85 unique canonical The Illuminerdi URLs in the expanded seed. Muck Rack pages 1–3 inspected; page 2 supplied 23 new unique records. Muck Rack's 347 profile total is not confirmed as publication-specific, so no valid The Illuminerdi-only completion percentage can be calculated.",
+    "completeness": "95 distinct canonical The Illuminerdi URLs; Muck Rack pages 1–3 inspected, with 23 page-2 and 10 page-3 additions. Full enumeration remains incomplete.",
     "flight_04_status": {
       "snapshot_date": "2026-12-15",
-      "seed_records": 85,
-      "unique_canonical_urls": 85,
+      "seed_records": 95,
+      "unique_canonical_urls": 95,
       "enumeration_progress_vs_profile_reported_total_percent": null,
       "linked_in_embedded_portfolio_links": "UNRESOLVED — two collections are described (2020–2023 and 2024), but exact destination hrefs were not exposed by public retrieval.",
       "latest_observed_validation_run": {
@@ -1326,7 +1326,7 @@
           57
         ]
       },
-      "enumeration_note": "Muck Rack's 347 profile-reported total is not confirmed as The Illuminerdi-only. Do not calculate a publication-specific percentage.",
+      "enumeration_note": "Muck Rack's 347 profile-reported total is a total attributed to the journalist profile, not confirmed as The Illuminerdi-only. No valid publication-specific completion percentage can be calculated.",
       "muckrack_pages_inspected": [
         1,
         2,
@@ -1341,14 +1341,22 @@
         "tests": "passed",
         "archive_step": "completed",
         "checkpoint_persistence_step": "completed"
-      }
+      },
+      "year_distribution": {
+        "2020": 17,
+        "2021": 14,
+        "2022": 38,
+        "2023": 15,
+        "2024": 11
+      },
+      "page3_records_added": 10
     },
-    "records_in_seed": 85,
-    "unique_canonical_urls": 85,
+    "records_in_seed": 95,
+    "unique_canonical_urls": 95,
     "year_distribution": {
       "2020": 17,
       "2021": 14,
-      "2022": 28,
+      "2022": 38,
       "2023": 15,
       "2024": 11
     },
@@ -1358,6 +1366,11 @@
       "listing_page": "Page 2",
       "records_with_publisher_live_content_verified": 1,
       "records_with_listing_byline_date_and_clickthrough_url_verified": 22
+    },
+    "muckrack_page3_expansion": {
+      "records_added": 10,
+      "source": "https://muckrack.com/corbin-shanklin/articles?page=3",
+      "publisher_pages_with_explicit_byline_retrieved": 2
     }
   },
   "muck_rack_count_semantics": "Muck Rack help distinguishes licensed articles shown on profiles from total articles attributed in its database; total may include non-displayed articles due to licensing. The 347 profile-reported total is not confirmed as an Illuminerdi-only denominator. See https://help.muckrack.com/en/articles/8233204-manage-a-journalist-profile.",
