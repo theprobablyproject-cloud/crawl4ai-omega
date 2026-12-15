@@ -273,8 +273,9 @@ def fetch_range(url: str, offset: int, length: int, timeout: int = 30) -> tuple[
 def recover(output_dir: Path, recipient_public_key_b64: str,
             url: str = "https://data.commoncrawl.org/" + WARC_PATH,
             offset: int = WARC_OFFSET, length: int = WARC_LENGTH,
-            expected_title: str = EXPECTED_TITLE, expected_author: str = EXPECTED_AUTHOR) -> dict[str, Any]:
-    compressed, range_headers = fetch_range(url, offset, length)
+            expected_title: str = EXPECTED_TITLE, expected_author: str = EXPECTED_AUTHOR,
+            timeout: int = 30) -> dict[str, Any]:
+    compressed, range_headers = fetch_range(url, offset, length, timeout)
     parsed = parse_warc_record(compressed)
     extracted = extract_html(parsed["html"], parsed["http_headers"].get("content-type", ""))
     article_text = extracted["article_text"]
@@ -359,7 +360,7 @@ def main() -> int:
     args = parser.parse_args()
     public_key = Path(args.recipient_public_key).read_text(encoding="ascii")
     try:
-        manifest = recover(Path(args.output_dir), public_key)
+        manifest = recover(Path(args.output_dir), public_key, timeout=args.timeout)
     except Exception as exc:
         print(json.dumps({
             "record_id": "ILLUM-2020-08-11-SHAZAM2",
