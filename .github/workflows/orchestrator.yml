@@ -88,7 +88,7 @@ jobs:
           python flight_05_4_recovery.py --output-dir "${RUNNER_TEMP}/omega-illuminerdi-05-4" --recipient-public-key data/omega_archive_public_key.b64
 
       - name: Upload encrypted Flight 05.4 recovery packages
-        if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' && hashFiles(format('{0}/omega-illuminerdi-05-4/*.omega.enc', runner.temp)) != '' }}
+        if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: illuminerdi-flight-05-4-encrypted-${{ github.sha }}
