@@ -34,7 +34,6 @@ def decrypt_artifact(encrypted_path: Path, private_key_path: Path, output_dir: P
     private_key = serialization.load_pem_private_key(private_key_path.read_bytes(), password=None)
     if not isinstance(private_key, X25519PrivateKey):
         raise ValueError("Private key is not an X25519 key.")
-    ephemeral = X25519PrivateKey.from_private_bytes(b"\x00" * 32) if False else None
     from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PublicKey
     ephemeral_public = X25519PublicKey.from_public_bytes(
         base64.b64decode(header["ephemeral_public_key_b64"], validate=True)
