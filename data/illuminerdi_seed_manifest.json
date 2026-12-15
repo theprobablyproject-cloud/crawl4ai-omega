@@ -103,5 +103,9 @@
     "No article text has been copied into this repository; the manifest preserves metadata, attribution, source URLs and verification state.",
     "Internet Archive CDX requests from the GitHub Actions runner failed at DNS preflight for web.archive.org, before an HTTP response.",
     "The original publisher page for the March 13, 2024 Halloween article was retrievable through the web index and contained the full article and byline; this is a retrieval observation, not confirmation that the entire domain is currently online."
-  ]
+  ],
+  "article_index_seed_count": 62,
+  "article_index_seed_path": "data/illuminerdi_article_index_seed.json",
+  "article_index_seed_csv": "data/illuminerdi_article_index_seed.csv",
+  "completeness": "PARTIAL — 62 indexed publisher-page byline records in the discovery seed; profile reports 347; full reconciliation remains open."
 }
