@@ -74,9 +74,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          mkdir -p /tmp/omega-illuminerdi-state
+          for file in illuminerdi_checkpoint.json illuminerdi_inventory.json; do
+            if [ -f "${file}" ]; then cp -f "${file}" "/tmp/omega-illuminerdi-state/${file}"; fi
+          done
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git"
           git fetch origin "refs/heads/${HEAD_REF}:refs/remotes/origin/${HEAD_REF}"
           git checkout -B "${HEAD_REF}" "refs/remotes/origin/${HEAD_REF}"
+          for file in illuminerdi_checkpoint.json illuminerdi_inventory.json; do
+            if [ -f "/tmp/omega-illuminerdi-state/${file}" ]; then cp -f "/tmp/omega-illuminerdi-state/${file}" "${file}"; fi
+          done
           git add -f illuminerdi_checkpoint.json illuminerdi_inventory.json || true
           if git diff --cached --quiet; then
             echo "No checkpoint changes to persist."
