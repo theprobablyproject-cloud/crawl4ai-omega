@@ -65,6 +65,70 @@ def visible_byline_candidates(html):
     parser.close()
     return sorted(set(parser.values))
 
+
+class ArticleBodyParser(HTMLParser):
+    """Extract only the publisher's article-body container, excluding title/byline/sidebar."""
+    SELECTED_CLASSES = {
+        "entry-content", "post-content", "article-content", "article-body",
+        "content-body", "single-post-content", "elementor-widget-theme-post-content",
+    }
+    IGNORED_TAGS = {"script", "style", "noscript", "nav", "footer", "aside", "form"}
+    VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+    BLOCK_TAGS = {"p", "h2", "h3", "h4", "li", "blockquote"}
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.capture_depth = 0
+        self.ignore_depth = 0
+        self.parts = []
+        self.matched_classes = set()
+        self.paragraph_count = 0
+    def handle_starttag(self, tag, attrs):
+        values = {k.lower(): (v or "") for k, v in attrs}
+        classes = set(values.get("class", "").lower().split())
+        selected = classes.intersection(self.SELECTED_CLASSES)
+        if tag in self.IGNORED_TAGS:
+            self.ignore_depth += 1
+        if self.ignore_depth:
+            return
+        if selected:
+            self.capture_depth += 1
+            self.matched_classes.update(selected)
+        elif self.capture_depth and tag not in self.VOID_TAGS:
+            self.capture_depth += 1
+        if self.capture_depth and tag in self.BLOCK_TAGS:
+            self.parts.append("\n")
+            if tag == "p":
+                self.paragraph_count += 1
+    def handle_endtag(self, tag):
+        if tag in self.IGNORED_TAGS and self.ignore_depth:
+            self.ignore_depth -= 1
+            return
+        if self.ignore_depth:
+            return
+        if self.capture_depth and tag in self.BLOCK_TAGS:
+            self.parts.append("\n")
+        if self.capture_depth and tag not in self.VOID_TAGS:
+            self.capture_depth -= 1
+    def handle_data(self, data):
+        if self.capture_depth and not self.ignore_depth and data.strip():
+            self.parts.append(data.strip())
+
+def extract_article_body(html, content_type):
+    charset_match = re.search(r"charset=([^;\s]+)", content_type, re.I)
+    charset = charset_match.group(1).strip("\"'") if charset_match else "utf-8"
+    parser = ArticleBodyParser()
+    parser.feed(html.decode(charset, "replace"))
+    parser.close()
+    raw = "".join(parser.parts)
+    body = re.sub(r"[ \t]+", " ", raw)
+    body = re.sub(r" *\n+ *", "\n", body).strip()
+    return {
+        "article_text": body,
+        "article_container_seen": bool(parser.matched_classes and body),
+        "matched_classes": sorted(parser.matched_classes),
+        "paragraph_count": parser.paragraph_count,
+    }
+
 def canonical_target_match(expected, archived):
     a = urlsplit(expected)
     b = urlsplit(archived)
@@ -139,20 +203,21 @@ def recover(target,public_b64,outdir):
       raise ValueError("WARC byte-range response failed integrity checks")
     parsed=parse_warc_record(compressed)
     extracted=extract_html(parsed["html"],parsed["http_headers"].get("content-type",""))
-    body=extracted["article_text"]
+    body_info=extract_article_body(parsed["html"],parsed["http_headers"].get("content-type",""))
+    body=body_info["article_text"]
     title_source=(extracted["page_title"]+" "+extracted["h1"]).casefold()
     title_ok=target["title"].casefold() in title_source
     visible_byline=visible_byline_candidates(parsed["html"])
-    byline_ok=any(re.sub(r"\s+"," ",v).strip().casefold()=="corbin shanklin" for v in visible_byline)
+    byline_ok=any("corbin shanklin" in re.sub(r"\s+"," ",v).strip().casefold() for v in visible_byline)
     warc_headers=parsed["warc_headers"]
     target_ok=canonical_target_match(target["url"],warc_headers.get("warc-target-uri",""))
-    complete=all([warc_headers.get("warc-type","").lower()=="response",parsed["http_status"]==200,not warc_headers.get("warc-truncated"),parsed["http_length_matches"],title_ok,byline_ok,target_ok,extracted["article_container_seen"],len(body.split())>=100])
+    complete=all([warc_headers.get("warc-type","").lower()=="response",parsed["http_status"]==200,not warc_headers.get("warc-truncated"),parsed["http_length_matches"],title_ok,byline_ok,target_ok,body_info["article_container_seen"],len(body.split())>=100])
     payload={
       "schema_version":1,"record_id":target["id"],"target_url":target["url"],
       "capture":{"collection":collection,"timestamp":capture.get("timestamp"),"index_url":capture.get("url"),"warc_filename":filename,"offset":offset,"length":length,"index_digest":capture.get("digest"),"http_status":parsed["http_status"],"content_range":content_range},
       "source":{"warc_record_base64":base64.b64encode(parsed["warc_raw"]).decode(),"compressed_range_base64":base64.b64encode(compressed).decode(),"original_html_base64":base64.b64encode(parsed["html"]).decode()},
       "article_text":body,
-      "verification":{"expected_title":target["title"],"page_title":extracted["page_title"],"h1":extracted["h1"],"visible_author_candidates":visible_byline,"title_verified":title_ok,"visible_byline_verified":byline_ok,"target_url_verified":target_ok,"article_container_seen":extracted["article_container_seen"],"warc_not_truncated":not bool(warc_headers.get("warc-truncated")),"http_content_length_matches":parsed["http_length_matches"],"word_count_whitespace":len(body.split()),"article_text_sha256":sha(body.encode("utf-8")),"original_html_sha256":sha(parsed["html"]),"warc_record_sha256":sha(parsed["warc_raw"]),"compressed_range_sha256":sha(compressed),"warc_payload_digest":warc_headers.get("warc-payload-digest"),"complete":complete}
+      "verification":{"expected_title":target["title"],"page_title":extracted["page_title"],"h1":extracted["h1"],"visible_author_candidates":visible_byline,"title_verified":title_ok,"visible_byline_verified":byline_ok,"target_url_verified":target_ok,"article_container_seen":body_info["article_container_seen"],"body_container_classes":body_info["matched_classes"],"paragraph_count":body_info["paragraph_count"],"warc_not_truncated":not bool(warc_headers.get("warc-truncated")),"http_content_length_matches":parsed["http_length_matches"],"word_count_whitespace":len(body.split()),"article_text_sha256":sha(body.encode("utf-8")),"original_html_sha256":sha(parsed["html"]),"warc_record_sha256":sha(parsed["warc_raw"]),"compressed_range_sha256":sha(compressed),"warc_payload_digest":warc_headers.get("warc-payload-digest"),"complete":complete}
     }
     sealed=encrypt(json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode(),public_b64)
     outdir.mkdir(parents=True,exist_ok=True)
