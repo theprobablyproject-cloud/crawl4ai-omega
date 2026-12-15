@@ -5,14 +5,14 @@
   "author": "Corbin Shanklin",
   "snapshot_date": "2026-12-15",
   "profile_reported_credits": 347,
-  "enumerated_seed_records": 85,
-  "unique_canonical_urls": 85,
+  "enumerated_seed_records": 95,
+  "unique_canonical_urls": 95,
   "enumeration_progress_percent": null,
-  "interpretation": "Muck Rack's 347 profile-reported total is not confirmed as The Illuminerdi-only; 85/347 is not a valid publication-specific completion percentage.",
+  "interpretation": "Muck Rack's 347 profile-reported total is not confirmed as The Illuminerdi-only; no valid publication-specific completion percentage can be calculated.",
   "year_distribution": {
     "2020": 17,
     "2021": 14,
-    "2022": 28,
+    "2022": 38,
     "2023": 15,
     "2024": 11
   },
@@ -73,8 +73,8 @@
     "domain": "theilluminerdi.com",
     "author": "Corbin Shanklin",
     "profile_reported_total": 347,
-    "records_in_this_seed": 85,
-    "completeness": "PARTIAL — expanded from 62 to 85 distinct canonical URLs. Muck Rack pages 1–3 were accessible for inspection; page 2 yielded 23 additional unique The Illuminerdi records. This is not a complete enumeration of the profile-reported 347 credits.",
+    "records_in_this_seed": 95,
+    "completeness": "PARTIAL — expanded to 95 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–3 inspected; page 2 added 23 and page 3 added 10 unique records. Full profile enumeration remains incomplete.",
     "deduplication_key": "canonical_url",
     "records": [
       {
@@ -497,6 +497,83 @@
         "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
       },
       {
+        "date": "2022-08-19",
+        "title": "Director Kevin Greutert & October 2023 Release Date Confirmed",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/08/19/saw-10-director-release-date/",
+        "discovery_source": "Muck Rack author article index page 3; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-08-26",
+        "title": "Orphan First Kill Review: Esther Is Crowned Queen Of The Slasher",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/08/26/orphan-first-kill-review-esther/",
+        "discovery_source": "Muck Rack author article index page 3; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-09-08",
+        "title": "Hellraiser (2022): Jamie Clayton’s Horrific New Look As Pinhead Revealed",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/09/08/hellraiser-2022-jamie-clayton/",
+        "discovery_source": "Muck Rack author article index page 3; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "PUBLISHER_BYLINE_VERIFIED; original publisher page displays Written By Corbin Shanklin"
+      },
+      {
+        "date": "2022-09-12",
+        "title": "Avengers Campus: Disney Announces King Thanos Multiversal Ride In Development At D23",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/09/12/avengers-campus-king-thanos/",
+        "discovery_source": "Muck Rack author article index page 3; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-09-24",
+        "title": "Hellraiser (2022): Cast & Crew Discuss Eternal Suffering, Love For the Franchise, & Hope For Sequels",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/09/24/hellraiser-2022-cast-and-crew/",
+        "discovery_source": "Muck Rack author article index page 3; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-09-24",
+        "title": "Hellraiser (2022): Jamie Clayton On Her Sexy, Surreal, Spine-Chilling New Version Of Pinhead",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/09/24/hellraiser-2022-jamie-clayton-2/",
+        "discovery_source": "Muck Rack author article index page 3; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-09-30",
+        "title": "Deadpool 3 Featuring Wolverine Means A Violent Rematch 15 Years In The Making Is On The Way",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/09/30/deadpool-3-wolverine-rematch/",
+        "discovery_source": "Muck Rack author article index page 3; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "PUBLISHER_BYLINE_VERIFIED; original publisher page displays Written By Corbin Shanklin"
+      },
+      {
         "date": "2022-09-30",
         "title": "Harley Quinn & Batman: Gotham’s Craziest New Romance Is Shocking & Sweet",
         "bylines": [
@@ -506,6 +583,39 @@
         "canonical_url": "https://theilluminerdi.com/2022/09/30/harley-quinn-batman-new-romance/",
         "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
         "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-09-30",
+        "title": "Red Hood & Robin: Meet Gotham's Incredible New Dynamic Duo",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/09/30/red-hood-new-robin/",
+        "discovery_source": "Muck Rack author article index page 3; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-10-01",
+        "title": "Could It Feature Mutants & Crossover With X-Men '97?",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/10/01/spider-man-freshman-year-xmen-97/",
+        "discovery_source": "Muck Rack author article index page 3; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-10-01",
+        "title": "Titans Season 4 Will Cement The Legacy Of The DCTV Series",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/10/01/titans-season-4-legacy/",
+        "discovery_source": "Muck Rack author article index page 3; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
       },
       {
         "date": "2022-10-10",
@@ -1029,7 +1139,8 @@
       "Co-byline metadata should be reconciled against the Muck Rack listing and publisher page before final verification.",
       "Muck Rack profile total of 347 is not confirmed to be publication-specific; do not treat 347 as a denominator for The Illuminerdi-only completeness.",
       "Current Muck Rack pages 1–3 include many listings not present in the initial 62-record seed. Page 2 expansion added 23 unique canonical URLs. Muck Rack page 5+ access remains limited by login wall.",
-      "Most newly added records have Muck Rack listing-level byline/date verification; direct publisher-origin availability remains unconfirmed where noted."
+      "Most newly added records have Muck Rack listing-level byline/date verification; direct publisher-origin availability remains unconfirmed where noted.",
+      "Muck Rack's profile-reported 347 is a total profile article count, not a confirmed The Illuminerdi-only denominator. Licensed/displayed articles may differ from total profile credits due to copyright/licensing."
     ]
   },
   "source_manifest": {
