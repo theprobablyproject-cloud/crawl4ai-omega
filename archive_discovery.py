@@ -38,13 +38,14 @@ def build_jobs(start_year: int, end_year: int) -> list[dict[str, str]]:
     # Target author archives separately in case they are sparse or omitted
     # by broad indexes. These are discovery paths, not proof of authorship.
     for host in (DOMAIN, f"www.{DOMAIN}"):
-        jobs.append({
-            "label": f"author-archive-{host}",
-            "url": f"{host}/author/",
-            "matchType": "prefix",
-            "from": f"{start_year}0101",
-            "to": f"{end_year}1231",
-        })
+        for path, label in (("/author/", "all-authors"), ("/author/corbin-shanklin/", "corbin-shanklin")):
+            jobs.append({
+                "label": f"author-{label}-{host}",
+                "url": f"{host}{path}",
+                "matchType": "prefix",
+                "from": f"{start_year}0101",
+                "to": f"{end_year}1231",
+            })
     return jobs
 
 
@@ -133,6 +134,8 @@ def new_state(start_year: int, end_year: int) -> dict[str, Any]:
 
 def run(checkpoint: Path, inventory: Path, start_year: int, end_year: int,
         timeout: int = 30, max_pages: int = 10) -> dict[str, Any]:
+    if max_pages < 1:
+        raise ValueError("max_pages must be at least 1.")
     if checkpoint.exists():
         state = json.loads(checkpoint.read_text(encoding="utf-8"))
         if state.get("target_domain") != DOMAIN or state.get("schema_version") != 1:
@@ -144,7 +147,7 @@ def run(checkpoint: Path, inventory: Path, start_year: int, end_year: int,
     seen = set(state.get("seen_capture_keys", []))
     while state["job_index"] < len(state["jobs"]) and pages < max_pages:
         job = state["jobs"][state["job_index"]]
-        params = dict(job)
+        params = {key: value for key, value in job.items() if key != "label"}
         if state.get("resume_key"):
             params["resumeKey"] = state["resume_key"]
         try:
@@ -191,8 +194,8 @@ def run(checkpoint: Path, inventory: Path, start_year: int, end_year: int,
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkpoint", default="illuminerdy_checkpoint.json")
-    parser.add_argument("--inventory", default="illuminerdy_inventory.json")
+    parser.add_argument("--checkpoint", default="illuminerdi_checkpoint.json")
+    parser.add_argument("--inventory", default="illuminerdi_inventory.json")
     parser.add_argument("--start-year", type=int, default=2020)
     parser.add_argument("--end-year", type=int, default=2026)
     parser.add_argument("--timeout", type=int, default=30)
