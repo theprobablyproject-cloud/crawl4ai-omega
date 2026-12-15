@@ -29,57 +29,38 @@
   },
   "archive_status": "Internet Archive CDX DNS preflight failed for web.archive.org; archive availability remains unknown.",
   "validation": {
-    "last_known_successful_run": {
-      "run_number": 54,
-      "run_id": 49624762089,
-      "tests_passed": 28,
-      "checkpoint_commit": "3a558eb69e22acd7395898f17fe132685eac4370"
-    },
-    "successful_tests": 28,
-    "smoke_test": "two URL default smoke test succeeded",
-    "latest_observed_run": {
-      "run_number": 65,
-      "run_id": 49626156931,
-      "status": "pending"
-    },
-    "status": "cancelled",
-    "jobs_returned": 0,
-    "run_53_failure": "24 tests passed; crawl rejected due hostname resolution failure",
-    "run_58": {
-      "run_id": 49624973935,
-      "status": "in_progress"
-    },
-    "last_completed_validation_run": {
-      "run_number": 60,
-      "run_id": 49625389955,
+    "last_completed_success": {
+      "run_number": 78,
+      "run_id": 49627954247,
       "status": "success",
       "tests_passed": 28,
-      "archive_step": "completed",
-      "checkpoint_persistence_step": "completed"
+      "checkpoint_persistence": "success",
+      "archive_step": "success"
+    },
+    "latest_observed_run": {
+      "run_number": 80,
+      "run_id": 49628410360,
+      "status": "in_progress"
     },
     "current_checkpoint": {
       "job_index": 0,
       "jobs_total": 11,
       "completed_jobs": 0,
-      "capture_records": 1000,
-      "unique_capture_urls": 1000,
+      "capture_records": 2000,
+      "unique_capture_urls": 2000,
       "resume_key_present": true,
-      "last_error": {
-        "job": "domain-2020",
-        "message": "HTTP Error 503: Service Unavailable",
-        "type": "HTTPError"
-      }
+      "last_error": null
     }
   },
   "backups": {
     "google_drive": [
-      "https://drive.google.com/file/d/1NsBK3NDPo0T6JaWielGChQI265DLGbDF/view",
-      "https://drive.google.com/file/d/1RRFdqh0em-2iJAXYKz9vdlRJhm23-fOY/view",
-      "https://drive.google.com/file/d/1uh8F8ck7Sn_fEDkZ0s6IDO0Tnd8Ch656/view",
-      "https://drive.google.com/file/d/1UtGaQ5msv1GhA362UYb9OIH-0TmsBOEd/view",
-      "https://drive.google.com/file/d/18-B1wI6HqNOUj8J2hxxqXOtjvMSFkZ3G/view"
+      "https://drive.google.com/file/d/14YzXnWAZ6rpdDhPMM7ad_1SSmpKwu9Dl/view",
+      "https://drive.google.com/file/d/1WXR5NG9TV3Kfzzbf0CqVmfeu8yEYDUWz/view",
+      "https://drive.google.com/file/d/1doyqv7cbG2NQMx2MHC4WQN3fAWvsFuJf/view",
+      "https://drive.google.com/file/d/1UkMpPPG5N4P6w29uPwVLjeGlBZHQK6QE/view",
+      "https://drive.google.com/file/d/1ljtrTYaWeQ_KspWQK9O-l91dE9b0BSdr/view"
     ],
-    "dropbox_paper": "https://www.dropbox.com/scl/fi/cepn7y435mqokcorjkvty/The-Illuminerdi-Expanded-Portfolio-Master-Snapshot-95-Records-Flight-04-2026-12-15.paper?dl=0",
+    "dropbox_paper": "https://www.dropbox.com/scl/fi/f7kxfbi3n1f2mthqwg7h9/The-Illuminerdi-Portfolio-Master-Snapshot-136-URLs-Flight-04-2026-12-15.paper?rlkey=mp6f7t8286ga2yiko1u778ib2&dl=0",
     "future_cloud_sync": "Not automated from GitHub Actions; branch-committed checkpoint is the automatic cross-run path."
   },
   "source_seed": {
@@ -1734,7 +1715,7 @@
     "article_index_seed_count": 62,
     "article_index_seed_path": "data/illuminerdi_article_index_seed.json",
     "article_index_seed_csv": "data/illuminerdi_article_index_seed.csv",
-    "completeness": "PARTIAL — 136 unique canonical The Illuminerdi URLs, discovered through Muck Rack pages 1–4. Page 5 redirects to login; profile total 347 is not publication-specific.",
+    "completeness": "PARTIAL — 136 unique canonical The Illuminerdi URLs. Muck Rack pages 1–4 inspected; page 5 redirects to login. The 347 profile-wide total is not a publication-specific denominator.",
     "flight_04_status": {
       "snapshot_date": "2026-12-15",
       "seed_records": 136,
@@ -1761,13 +1742,13 @@
       "cross_run_checkpoint": "VERIFIED by runs 54 and 60: checkpoint and inventory persisted to the feature branch after each bounded CDX attempt. Current checkpoint: job_index 0/11, zero captures, last error HTTP 503 Service Unavailable. Persistence is working; archive retrieval is not yet succeeding.",
       "backups": {
         "google_drive": [
-          "https://drive.google.com/file/d/1NsBK3NDPo0T6JaWielGChQI265DLGbDF/view",
-          "https://drive.google.com/file/d/1RRFdqh0em-2iJAXYKz9vdlRJhm23-fOY/view",
-          "https://drive.google.com/file/d/1uh8F8ck7Sn_fEDkZ0s6IDO0Tnd8Ch656/view",
-          "https://drive.google.com/file/d/1UtGaQ5msv1GhA362UYb9OIH-0TmsBOEd/view",
-          "https://drive.google.com/file/d/18-B1wI6HqNOUj8J2hxxqXOtjvMSFkZ3G/view"
+          "https://drive.google.com/file/d/14YzXnWAZ6rpdDhPMM7ad_1SSmpKwu9Dl/view",
+          "https://drive.google.com/file/d/1WXR5NG9TV3Kfzzbf0CqVmfeu8yEYDUWz/view",
+          "https://drive.google.com/file/d/1doyqv7cbG2NQMx2MHC4WQN3fAWvsFuJf/view",
+          "https://drive.google.com/file/d/1UkMpPPG5N4P6w29uPwVLjeGlBZHQK6QE/view",
+          "https://drive.google.com/file/d/1ljtrTYaWeQ_KspWQK9O-l91dE9b0BSdr/view"
         ],
-        "dropbox_paper": "https://www.dropbox.com/scl/fi/cepn7y435mqokcorjkvty/The-Illuminerdi-Expanded-Portfolio-Master-Snapshot-95-Records-Flight-04-2026-12-15.paper?dl=0",
+        "dropbox_paper": "https://www.dropbox.com/scl/fi/f7kxfbi3n1f2mthqwg7h9/The-Illuminerdi-Portfolio-Master-Snapshot-136-URLs-Flight-04-2026-12-15.paper?rlkey=mp6f7t8286ga2yiko1u778ib2&dl=0",
         "future_external_sync": "Not automated; these are dated snapshots."
       },
       "muck_rack_count_semantics": "Muck Rack help distinguishes licensed articles shown on profiles from total articles attributed in its database; total may include non-displayed articles due to licensing. The 347 profile-reported total is not confirmed as an Illuminerdi-only denominator. See https://help.muckrack.com/en/articles/8233204-manage-a-journalist-profile.",
@@ -1839,36 +1820,29 @@
         "job_index": 0,
         "jobs_total": 11,
         "completed_jobs": 0,
-        "capture_records": 1000,
-        "unique_capture_urls": 1000,
+        "capture_records": 2000,
+        "unique_capture_urls": 2000,
         "resume_key_present": true,
-        "last_error": {
-          "job": "domain-2020",
-          "message": "HTTP Error 503: Service Unavailable",
-          "type": "HTTPError"
-        }
+        "last_error": null
       },
       "page4_records_added": 41,
       "co_byline_records": 8,
-      "wayback_result": "1,000 unique CDX capture rows successfully retrieved and persisted for the domain-2020 capture-time partition. The subsequent continuation attempt returned HTTP 503; resume key remains preserved. These are capture records, not 1,000 authored articles.",
+      "wayback_result": "2,000 unique CDX capture rows successfully retrieved and persisted for the domain-2020 capture-time partition. Continuation key is retained; no last_error is recorded. These are capture records, not authored articles.",
       "validation": {
-        "last_known_full_success": {
-          "run_number": 69,
-          "run_id": 49626896384,
-          "status": "success"
-        },
-        "latest_completed_archive_run": {
-          "run_number": 75,
-          "run_id": 49627771451,
-          "archive_step": "completed",
-          "checkpoint_persistence_step": "success",
-          "CDX": "HTTP 503 on continuation; persisted 1,000 rows"
-        },
-        "retry_reset_fix_run": {
+        "last_completed_success": {
           "run_number": 78,
           "run_id": 49627954247,
+          "status": "success",
+          "tests_passed": 28,
+          "checkpoint_persistence": "success",
+          "archive_step": "success"
+        },
+        "latest_observed_run": {
+          "run_number": 80,
+          "run_id": 49628410360,
           "status": "in_progress"
-        }
+        },
+        "next_archive_batch_pages": 3
       }
     },
     "records_in_seed": 136,
