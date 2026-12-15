@@ -35,8 +35,8 @@ Muck Rack's help documentation distinguishes licensed/displayed article count fr
 ## Internet Archive CDX discovery and durable checkpoints
 
 - The branch checkpoint and inventory currently contain 3,000 unique capture rows from the domain-2020 capture-time partition. The checkpoint is at job index 0 of 11, has zero completed jobs, retains its continuation key, and currently records a retryable `URLError: Connection refused` for domain-2020.
-- Run 78 and run 80 completed successfully; run 83 also completed successfully with 28 tests and checkpoint persistence. The archive request itself ended with connection refused under `continue-on-error`, so the workflow success does not mean new Wayback captures were recovered in that run.
-- Run 65 previously failed checkpoint write-back because the branch ref advanced during push. Later runs 78, 80 and 83 demonstrate successful persistence after the retry fix.
+- Run 78 and run 80 completed successfully; run 83 completed with 28 tests and checkpoint persistence, while its archive request ended with connection refused under `continue-on-error`. Run 85 completed overall with 28 tests and checkpoint persistence and added 1,000 capture rows, but `archive_discovery.py` then exited 1 with `URLError: Connection refused`; the step is marked `continue-on-error`, so the workflow conclusion is success even though archive discovery itself was partial.
+- Run 65 previously failed checkpoint write-back because the branch ref advanced during push. Later runs 78, 80, 83 and 85 demonstrate successful persistence after the retry fix.
 - Run 84 is `action_required` with no jobs exposed. No approval or merge action has been taken.
 - Internet Archive failures (earlier HTTP 503/DNS errors and the latest connection refusal) are infrastructure outcomes, not proof that captures do not exist.
 
