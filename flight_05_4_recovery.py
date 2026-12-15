@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse, base64, gzip, hashlib, json, os, re, time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit\nfrom html.parser import HTMLParser
 from urllib.request import Request, urlopen
 
 from cryptography.hazmat.primitives import hashes, serialization
@@ -87,16 +87,16 @@ def recover(target,public_b64,outdir):
     body=extracted["article_text"]
     title_source=(extracted["page_title"]+" "+extracted["h1"]).casefold()
     title_ok=target["title"].casefold() in title_source
-    byline_ok=any(v.strip().casefold()=="corbin shanklin" for v in extracted["authors"])
+    visible_byline=visible_byline_candidates(parsed["html"])\n    byline_ok=any(re.sub(r"\\s+"," ",v).strip().casefold()=="corbin shanklin" for v in visible_byline)
     warc_headers=parsed["warc_headers"]
-    target_ok=target["url"].rstrip("/") in warc_headers.get("warc-target-uri","").rstrip("/")
+    target_ok=canonical_target_match(target["url"],warc_headers.get("warc-target-uri",""))
     complete=all([warc_headers.get("warc-type","").lower()=="response",parsed["http_status"]==200,not warc_headers.get("warc-truncated"),parsed["http_length_matches"],title_ok,byline_ok,target_ok,extracted["article_container_seen"],len(body.split())>=100])
     payload={
       "schema_version":1,"record_id":target["id"],"target_url":target["url"],
       "capture":{"collection":collection,"timestamp":capture.get("timestamp"),"index_url":capture.get("url"),"warc_filename":filename,"offset":offset,"length":length,"index_digest":capture.get("digest"),"http_status":parsed["http_status"],"content_range":content_range},
       "source":{"warc_record_base64":base64.b64encode(parsed["warc_raw"]).decode(),"compressed_range_base64":base64.b64encode(compressed).decode(),"original_html_base64":base64.b64encode(parsed["html"]).decode()},
       "article_text":body,
-      "verification":{"expected_title":target["title"],"page_title":extracted["page_title"],"h1":extracted["h1"],"visible_author_candidates":extracted["authors"],"title_verified":title_ok,"visible_byline_verified":byline_ok,"target_url_verified":target_ok,"article_container_seen":extracted["article_container_seen"],"warc_not_truncated":not bool(warc_headers.get("warc-truncated")),"http_content_length_matches":parsed["http_length_matches"],"word_count_whitespace":len(body.split()),"article_text_sha256":sha(body.encode("utf-8")),"original_html_sha256":sha(parsed["html"]),"warc_record_sha256":sha(parsed["warc_raw"]),"compressed_range_sha256":sha(compressed),"warc_payload_digest":warc_headers.get("warc-payload-digest"),"complete":complete}
+      "verification":{"expected_title":target["title"],"page_title":extracted["page_title"],"h1":extracted["h1"],"visible_author_candidates":visible_byline,"title_verified":title_ok,"visible_byline_verified":byline_ok,"target_url_verified":target_ok,"article_container_seen":extracted["article_container_seen"],"warc_not_truncated":not bool(warc_headers.get("warc-truncated")),"http_content_length_matches":parsed["http_length_matches"],"word_count_whitespace":len(body.split()),"article_text_sha256":sha(body.encode("utf-8")),"original_html_sha256":sha(parsed["html"]),"warc_record_sha256":sha(parsed["warc_raw"]),"compressed_range_sha256":sha(compressed),"warc_payload_digest":warc_headers.get("warc-payload-digest"),"complete":complete}
     }
     sealed=encrypt(json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode(),public_b64)
     outdir.mkdir(parents=True,exist_ok=True)
