@@ -27,7 +27,7 @@
     ],
     "exact_destination_urls": "UNRESOLVED — public LinkedIn retrieval did not expose hrefs; no guessed links inserted."
   },
-  "archive_status": "Wayback: 3,000 unique capture rows persisted for domain-2020 after run 85 added 1,000 rows; job 0/11, zero completed jobs, continuation key retained; latest request error is connection refused. Common Crawl: one Shazam 2 capture in CC-MAIN-2020-50 yielded a recovered WARC body and byline; other bounded spot checks were no-capture or 504 and remain inconclusive.",
+  "archive_status": "Wayback: 3,000 unique capture rows persisted for domain-2020 after run 85 added 1,000 rows. Job 0/11, zero completed jobs, continuation key retained. Run 85 overall workflow succeeded (28 tests and checkpoint persistence), but archive_discovery.py exited 1 with URLError connection refused under continue-on-error. Common Crawl: one Shazam 2 capture in CC-MAIN-2020-50 yielded a recovered WARC body and byline; other bounded spot checks were no-capture or 504 and remain inconclusive.",
   "validation": {
     "last_completed_success": {
       "run_number": 85,
@@ -35,7 +35,7 @@
       "status": "success",
       "tests_passed": 28,
       "checkpoint_persistence": "success",
-      "archive_step": "success; 1,000 new capture rows persisted; next request returned connection refused"
+      "archive_step": "partial_failure; 1,000 new capture rows persisted, then archive_discovery.py exited 1 with URLError connection refused; continue-on-error allowed the workflow to finish and checkpoint persistence succeeded."
     },
     "latest_observed_run": {
       "run_number": 85,
@@ -1874,7 +1874,8 @@
       "Common Crawl exact-URL lookup recovered the Shazam 2 article body from CC-MAIN-2020-50 WARC; provenance and body hash are in data/illuminerdi_commoncrawl_evidence.json. Full text is not stored in this repository.",
       "Common Crawl spot checks for other years returned no-capture results or HTTP 504 timeouts; these outcomes do not establish that no captures exist.",
       "One host-normalized Penguin URL duplicate group is preserved unresolved pending canonical redirect/tag evidence.",
-      "Run 85 completed successfully and advanced the persisted Wayback checkpoint and inventory from 2,000 to 3,000 unique capture rows. The continuation key remains; the latest recorded connection-refused error applies to the next request."
+      "Run 85 completed successfully and advanced the persisted Wayback checkpoint and inventory from 2,000 to 3,000 unique capture rows. The continuation key remains; the latest recorded connection-refused error applies to the next request.",
+      "Run 85's overall workflow conclusion was success (28 tests and checkpoint persistence), but the archive-discovery step exited 1 after adding 1,000 rows because the next request returned URLError connection refused. The step is continue-on-error; do not label archive discovery itself successful."
     ],
     "article_index_seed_count": 136,
     "article_index_seed_path": "data/illuminerdi_article_index_seed.json",
@@ -1900,7 +1901,7 @@
         "status": "success",
         "tests_passed": 28,
         "checkpoint_persistence": "success",
-        "archive_page": "success; 1,000 new capture rows persisted; latest retryable error remains connection refused"
+        "archive_step": "partial_failure; 1,000 new capture rows persisted, then archive_discovery.py exited 1 with URLError connection refused; continue-on-error allowed the workflow to finish and checkpoint persistence succeeded."
       },
       "latest_prior_run": {
         "run_number": 52,
@@ -1988,7 +1989,7 @@
           "tests_passed": 28,
           "checkpoint_persistence": "success",
           "new_capture_rows": 1000,
-          "archive_error": "connection refused on next request"
+          "archive_page": "partial_failure; 1,000 new capture rows persisted, then archive_discovery.py exited 1 with URLError connection refused; continue-on-error allowed the workflow to finish and checkpoint persistence succeeded."
         }
       },
       "enumeration_note": "Muck Rack's 347 is a profile-wide total, not confirmed as The Illuminerdi-only. No valid publication-specific completion percentage can be calculated.",
@@ -2006,7 +2007,7 @@
         "status": "success",
         "tests_passed": 28,
         "checkpoint_persistence": "success",
-        "archive_page": "success; 1,000 new capture rows persisted; latest retryable error remains connection refused"
+        "archive_step": "partial_failure; 1,000 new capture rows persisted, then archive_discovery.py exited 1 with URLError connection refused; continue-on-error allowed the workflow to finish and checkpoint persistence succeeded."
       },
       "year_distribution": {
         "2020": 17,
@@ -2031,7 +2032,7 @@
       },
       "page4_records_added": 41,
       "co_byline_records": 8,
-      "wayback_result": "3,000 unique CDX capture rows are persisted for the domain-2020 capture-time partition after run 85 added 1,000 rows. Zero jobs are complete; continuation key is retained. The latest request error is connection refused; this is retryable and does not imply no captures.",
+      "wayback_result": "3,000 unique CDX capture rows are persisted for domain-2020 after run 85 added 1,000 rows. Job index remains 0/11 with zero completed jobs and a continuation key. The archive-discovery script then exited 1 with URLError connection refused; continue-on-error let the workflow finish, and checkpoint persistence succeeded.",
       "validation": {
         "last_completed_success": {
           "run_number": 78,
