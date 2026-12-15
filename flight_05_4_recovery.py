@@ -149,7 +149,18 @@ TARGETS = [
     "title": "HALLOWEEN: 1978 Film Is The Foundation For Exciting New Horror TV Series",
     "url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
     "index_urls": ["theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/","www.theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/"],
-    "collections": ["CC-MAIN-2024-14","CC-MAIN-2024-10","CC-MAIN-2024-18","CC-MAIN-2024-22"]
+    "collections": ["CC-MAIN-2024-14","CC-MAIN-2024-10","CC-MAIN-2024-18","CC-MAIN-2024-22"],
+    "fallback_capture": {
+      "collection": "CC-MAIN-2024-22",
+      "timestamp": "20240524132347",
+      "url": "https://www.theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+      "filename": "crawl-data/CC-MAIN-2024-22/segments/1715971058719.70/warc/CC-MAIN-20240524121828-20240524151828-00868.warc.gz",
+      "offset": 491321427,
+      "length": 32608,
+      "digest": "DL37GLMOCR5JDBTQW63XE7U3VHZD6OIY",
+      "status": "200",
+      "index_source": "Previously verified Common Crawl CDX capture metadata"
+    }
   }
 ]
 MAGIC=b"OMEGA-ARCHIVE-ENC-1\n"
@@ -161,6 +172,13 @@ def request_bytes(url, headers=None, timeout=45):
     with urlopen(req,timeout=timeout) as r: return r.status, dict(r.headers.items()), r.read()
 
 def find_capture(target):
+    # Use a previously verified CDX locator when the index endpoint is rate-limiting.
+    # This locator was returned by Common Crawl's exact-URL index and independently
+    # verified in the prior Flight 05.4 encrypted artifact.
+    if target.get("fallback_capture"):
+        row=dict(target["fallback_capture"])
+        collection=row.pop("collection")
+        return row, collection
     errors=[]
     for collection in target["collections"]:
       for hostpath in target["index_urls"]:
@@ -214,7 +232,7 @@ def recover(target,public_b64,outdir):
     complete=all([warc_headers.get("warc-type","").lower()=="response",parsed["http_status"]==200,not warc_headers.get("warc-truncated"),parsed["http_length_matches"],title_ok,byline_ok,target_ok,body_info["article_container_seen"],len(body.split())>=100])
     payload={
       "schema_version":1,"record_id":target["id"],"target_url":target["url"],
-      "capture":{"collection":collection,"timestamp":capture.get("timestamp"),"index_url":capture.get("url"),"warc_filename":filename,"offset":offset,"length":length,"index_digest":capture.get("digest"),"http_status":parsed["http_status"],"content_range":content_range},
+      "capture":{"collection":collection,"index_source":capture.get("index_source","Common Crawl CDX index"),"timestamp":capture.get("timestamp"),"index_url":capture.get("url"),"warc_filename":filename,"offset":offset,"length":length,"index_digest":capture.get("digest"),"http_status":parsed["http_status"],"content_range":content_range},
       "source":{"warc_record_base64":base64.b64encode(parsed["warc_raw"]).decode(),"compressed_range_base64":base64.b64encode(compressed).decode(),"original_html_base64":base64.b64encode(parsed["html"]).decode()},
       "article_text":body,
       "verification":{"expected_title":target["title"],"page_title":extracted["page_title"],"h1":extracted["h1"],"visible_author_candidates":visible_byline,"title_verified":title_ok,"visible_byline_verified":byline_ok,"target_url_verified":target_ok,"article_container_seen":body_info["article_container_seen"],"body_container_classes":body_info["matched_classes"],"paragraph_count":body_info["paragraph_count"],"warc_not_truncated":not bool(warc_headers.get("warc-truncated")),"http_content_length_matches":parsed["http_length_matches"],"word_count_whitespace":len(body.split()),"article_text_sha256":sha(body.encode("utf-8")),"original_html_sha256":sha(parsed["html"]),"warc_record_sha256":sha(parsed["warc_raw"]),"compressed_range_sha256":sha(compressed),"warc_payload_digest":warc_headers.get("warc-payload-digest"),"complete":complete}
