@@ -48,8 +48,7 @@
     "google_drive": [
       "https://drive.google.com/file/d/1fb2uy0glj-CNciWatGwFA_yyMHCTz2Ip/view",
       "https://drive.google.com/file/d/1Ggy-rrJdLji2TbPDtIk919FGs6nwHfNU/view",
-      "https://drive.google.com/file/d/1USkAyUSRKG1dKujDt2lWdinc3uGRIVFH/view",
-      "https://drive.google.com/file/d/PLACEHOLDER/view"
+      "https://drive.google.com/file/d/1USkAyUSRKG1dKujDt2lWdinc3uGRIVFH/view"
     ],
     "dropbox_paper": "https://www.dropbox.com/scl/fi/ktxolcbo3ikshf84w9qcm/The-Illuminerdi-Portfolio-Recovery-Master-Snapshot-Flight-04-2026-12-15.paper?rlkey=nxjl2nt3ar94d1bg2q76tb3vt&dl=0",
     "future_cloud_sync": "Not automated from GitHub Actions; branch-committed checkpoint is the automatic cross-run path."
