@@ -94,6 +94,7 @@ def fetch_page(params: dict[str, str], timeout: int, retries: int = 3) -> Any:
         "collapse": "urlkey",
         "limit": "1000",
         "showResumeKey": "true",
+        "gzip": "false",
     })
     # urlencode with doseq preserves both CDX filters.
     url = CDX_ENDPOINT + "?" + urlencode(query, doseq=True)
