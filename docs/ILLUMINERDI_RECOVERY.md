@@ -44,3 +44,12 @@ This is an archive discovery index, not a verified author portfolio. Article-bod
 - No merge, deployment, or production workflow changes.
 - HTTP 503, 429, DNS and network failures are checkpointed for retry.
 - The current GitHub Actions runner has returned Hostname could not be resolved for web.archive.org. This is a DNS/preflight failure before an HTTP response; it does not establish absence of archive records.
+
+## Current portfolio seed (Flight 03)
+
+A partial evidence-backed seed has been added:
+
+- `data/illuminerdi_article_index_seed.json`
+- `data/illuminerdi_article_index_seed.csv`
+
+The seed currently contains 62 distinct canonical publisher URLs with title, publication date, exact byline evidence from indexed original publisher content, and verification status. It is not the complete portfolio and does not represent all 347 records reported by Muck Rack. The Muck Rack listing crawler was tested through the existing Crawl4AI orchestrator but Cloudflare's JavaScript challenge blocked all four public page requests. Exa's indexed original publisher content provided an independent route to the 62-record seed.
