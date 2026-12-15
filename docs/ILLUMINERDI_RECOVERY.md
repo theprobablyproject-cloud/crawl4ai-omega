@@ -4,7 +4,7 @@ This is an additive, standard-library-only CDX discovery layer for the existing
 Crawl4AI Omega repository. It targets **theilluminerdi.com** and seeds the
 author identity **Corbin Shanklin**.
 
-## What it does
+## External author index seed\n\nMuck Rack maintains a public author profile and article index for Corbin Shanklin:\n\n- https://muckrack.com/corbin-shanklin\n- https://muckrack.com/corbin-shanklin/articles\n\nTreat this as a discovery seed, not the sole authority for authorship or completeness. Preserve each article's listed publication, date, byline and canonical URL, then reconcile it against the publisher page and Wayback captures. The profile currently displays 347 articles in its broader article archive; do not assume all 347 are The Illuminerdi items until publication-filtered.\n\n## What it does
 
 - Partitions the historical domain index by calendar year.
 - Separately queries both root and `www` author archive paths.
