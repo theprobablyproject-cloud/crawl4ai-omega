@@ -9,7 +9,7 @@ Muck Rack's public profile identifies Corbin Shanklin as a Freelance Reporter fo
 - https://muckrack.com/corbin-shanklin
 - https://muckrack.com/corbin-shanklin/articles
 
-The first four public article-index pages were inspected. Page 5 and later returned a login redirect or empty crawl response. The 347 figure is a profile-reported target, not a fully enumerated or independently reconciled portfolio.
+The first four public article-index pages were inspected. Page 5 and later returned a login redirect or empty crawl response. The 347 figure is a profile-reported total-article count, not a fully enumerated or independently reconciled Illuminerdi-only target. Muck Rack notes that its total count can include articles that are not publicly displayed because of licensing restrictions: https://help.muckrack.com/en/articles/8233204-manage-a-journalist-profile
 
 Treat Muck Rack as a discovery index, not the sole authority for authorship or completeness. Preserve co-byline names exactly. Confirm individual bylines against publisher pages or archived captures before marking an entry fully verified.
 
@@ -18,7 +18,7 @@ Treat Muck Rack as a discovery index, not the sole authority for authorship or c
 - Current seed: 62 distinct canonical publisher URLs.
 - Deduplication key: normalized canonical URL.
 - Year distribution: 2020 (17), 2021 (14), 2022 (16), 2023 (4), 2024 (11).
-- Enumeration progress against the profile-reported 347: 17.87% (62/347). This is a discovery-coverage ratio, not a content-recovery or verification percentage.
+- Muck Rack reports 347 total articles on the journalist profile. Muck Rack's own help explains that the total may include articles not publicly displayable because of licensing, and it is not established here that 347 is an Illuminerdi-only denominator. The arithmetic 62/347 = 17.87% is only a scale comparison against the profile-reported total, not an Illuminerdi portfolio completeness percentage.
 - Co-bylines preserved where independently surfaced in Muck Rack: Texas Chainsaw Massacre (Kim Henkel), White Tiger (Aaron Moorhead; Justin Benson), and Daredevil: Born Again / Bullseye vs. Punisher (Aaron Moorhead; Justin Benson).
 - LinkedIn profile About section describes two portfolio collections (2020–2023 and 2024), but the exact embedded destination URLs were not exposed by the public retrieval route. Do not substitute guessed URLs. Profile: https://www.linkedin.com/in/corbin-shanklin-writes/
 - One original publisher article page (Halloween, March 13, 2024) was retrieved with title/date/byline/body through indexed retrieval. Two additional sample bodies (Welcome To Derry, Nov. 15, 2022; Shazam 2, Aug. 11, 2020) were retrieved through indexed page extraction. These are retrieval observations, not proof that all pages are live at origin.
@@ -37,7 +37,7 @@ Treat Muck Rack as a discovery index, not the sole authority for authorship or c
 
 The orchestrator workflow now attempts one bounded CDX page on same-repository pull-request synchronize events, then commits the checkpoint and inventory back to the same feature branch using the repository's GitHub Actions token. This avoids losing progress when GitHub-hosted runners are destroyed. Fork pull requests are excluded from the write-back. A network/DNS failure is still recorded and committed so the next run can retry.
 
-This write-back is additive to the PR branch only. It does not merge PR #13, deploy, or modify production. The first run using the new workflow change must complete before cross-run persistence is marked operationally verified.
+This write-back is additive to the PR branch only. It does not merge PR #13, deploy, or modify production. The first run using the new workflow completed successfully (run 54). It wrote the checkpoint to the feature branch at commit 3a558eb69e22acd7395898f17fe132685eac4370. The CDX request itself timed out and produced zero archive records, but the timeout state survived the runner and was committed for retry.
 
 ## Independent preservation snapshots
 
