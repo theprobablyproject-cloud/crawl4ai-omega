@@ -107,5 +107,39 @@
   "article_index_seed_count": 62,
   "article_index_seed_path": "data/illuminerdi_article_index_seed.json",
   "article_index_seed_csv": "data/illuminerdi_article_index_seed.csv",
-  "completeness": "PARTIAL — 62 indexed publisher-page byline records in the discovery seed; profile reports 347; full reconciliation remains open."
+  "completeness": "PARTIAL — 62 distinct canonical URLs against a 347-credit profile-reported target (17.87% enumeration coverage); not a full article-body recovery.",
+  "flight_04_status": {
+    "snapshot_date": "2026-12-15",
+    "seed_records": 62,
+    "unique_canonical_urls": 62,
+    "enumeration_progress_vs_profile_reported_total_percent": 17.87,
+    "linked_in_embedded_portfolio_links": "UNRESOLVED — two collections are described (2020–2023 and 2024), but exact destination hrefs were not exposed by public retrieval.",
+    "latest_observed_validation_run": {
+      "run_number": 55,
+      "run_id": 49624821582,
+      "status": "pending"
+    },
+    "prior_validation": {
+      "run_number": 46,
+      "status": "success",
+      "tests_passed": 28,
+      "default_smoke_test": "two URLs succeeded"
+    },
+    "latest_prior_run": {
+      "run_number": 52,
+      "run_id": 49623674272,
+      "status": "cancelled",
+      "jobs_returned": 0
+    },
+    "cross_run_checkpoint": "Orchestrator workflow updated to attempt one CDX page on same-repository PR synchronize and commit checkpoint/inventory to the feature branch. First run still pending; not yet verified.",
+    "backups": {
+      "google_drive": [
+        "https://drive.google.com/file/d/1fb2uy0glj-CNciWatGwFA_yyMHCTz2Ip/view",
+        "https://drive.google.com/file/d/1Ggy-rrJdLji2TbPDtIk919FGs6nwHfNU/view",
+        "https://drive.google.com/file/d/1USkAyUSRKG1dKujDt2lWdinc3uGRIVFH/view"
+      ],
+      "dropbox_paper": "https://www.dropbox.com/scl/fi/ktxolcbo3ikshf84w9qcm/The-Illuminerdi-Portfolio-Recovery-Master-Snapshot-Flight-04-2026-12-15.paper?rlkey=nxjl2nt3ar94d1bg2q76tb3vt&dl=0",
+      "future_external_sync": "Not automated; these are dated snapshots."
+    }
+  }
 }
