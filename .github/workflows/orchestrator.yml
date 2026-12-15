@@ -64,7 +64,7 @@ jobs:
         continue-on-error: true
         run: |
           set -euo pipefail
-          python archive_discovery.py --start-year 2020 --end-year 2026 --max-pages 1
+          python archive_discovery.py --start-year 2020 --end-year 2026 --max-pages 3
 
       - name: Persist archive checkpoint to the same-repository PR branch
         if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' && github.event.pull_request.head.repo.full_name == github.repository }}
