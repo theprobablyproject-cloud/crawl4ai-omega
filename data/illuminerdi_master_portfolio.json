@@ -5,14 +5,14 @@
   "author": "Corbin Shanklin",
   "snapshot_date": "2026-12-15",
   "profile_reported_credits": 347,
-  "enumerated_seed_records": 95,
-  "unique_canonical_urls": 95,
+  "enumerated_seed_records": 105,
+  "unique_canonical_urls": 105,
   "enumeration_progress_percent": null,
-  "interpretation": "Muck Rack's 347 profile-reported total is not confirmed as The Illuminerdi-only; no publication-specific completion percentage can be calculated.",
+  "interpretation": "Muck Rack's 347 profile-reported total is a total attributed to the journalist profile, not confirmed as The Illuminerdi-only; no publication-specific completion percentage can be calculated.",
   "year_distribution": {
     "2020": 17,
     "2021": 14,
-    "2022": 38,
+    "2022": 48,
     "2023": 15,
     "2024": 11
   },
@@ -86,8 +86,8 @@
     "domain": "theilluminerdi.com",
     "author": "Corbin Shanklin",
     "profile_reported_total": 347,
-    "records_in_this_seed": 95,
-    "completeness": "PARTIAL — expanded to 95 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–3 inspected; page 2 added 23 and page 3 added 10 unique records. Full profile enumeration remains incomplete.",
+    "records_in_this_seed": 105,
+    "completeness": "PARTIAL — expanded to 105 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–4 inspected; page 2 added 23, page 3 added 10, and page 4 added 10 unique records. Full profile enumeration remains incomplete.",
     "deduplication_key": "canonical_url",
     "records": [
       {
@@ -497,6 +497,116 @@
         "canonical_url": "https://theilluminerdi.com/2022/02/19/texas-chainsaw-massacre-7-time/",
         "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
         "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-03-09",
+        "title": "Ghoulishly Captivating",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/03/08/the-exorcism-of-god-review/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-03-11",
+        "title": "Momocon: Atlanta Nerd Convention Returns Plots 2022 Return With Smash Ultimate Tournaments, Cosplay, & So Much More!",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/03/11/momocon-atlanta-nerd-convention/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-03-11",
+        "title": "Universe Expands With New Captivating Series",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/03/11/radiant-red-1-review/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-03-16",
+        "title": "The Exorcism Of God Exclusive Interview: Will Beinbrink Talks Father Peter's Secret Past & The Next Chapter",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/03/16/the-exorcism-of-god-beinbrink/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-03-17",
+        "title": "Resident Evil: New Live-Action Netflix Series Release Date & Teaser Posters Released",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/03/17/resident-evil-netflix-release/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-03-22",
+        "title": "Moon Knight Director Justin Benson Explains Importance Of MCU Comedy In New Series",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/03/22/moon-knight-director-mcu-comedy/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-03-22",
+        "title": "TI West’s Seductive Slasher Sings A Superbly Salacious Song",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/03/22/x-review-seductive-slasher/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-03-24",
+        "title": "The Godfather 50th Anniversary: Celebrate A Half Century Of Corleone Greatness With This New 4K UHD Box Set",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/03/24/the-godfather-50th-anniversary/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-03-26",
+        "title": "13 Essential Comics To Read In Celebration MCU Debut",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/03/26/moon-knight-13-essential-comics/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-04-05",
+        "title": "New Funko Pop Points To Moon Knight Debut",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/04/05/werewolf-by-night-funko-pop/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
       },
       {
         "date": "2022-07-31",
@@ -1153,7 +1263,8 @@
       "Muck Rack profile total of 347 is not confirmed to be publication-specific; do not treat 347 as a denominator for The Illuminerdi-only completeness.",
       "Current Muck Rack pages 1–3 include many listings not present in the initial 62-record seed. Page 2 expansion added 23 unique canonical URLs. Muck Rack page 5+ access remains limited by login wall.",
       "Most newly added records have Muck Rack listing-level byline/date verification; direct publisher-origin availability remains unconfirmed where noted.",
-      "Muck Rack's profile-reported 347 is a total profile article count, not a confirmed The Illuminerdi-only denominator. Licensed/displayed articles may differ from total profile credits due to copyright/licensing."
+      "Muck Rack's profile-reported 347 is a total profile article count, not a confirmed The Illuminerdi-only denominator. Licensed/displayed articles may differ from total profile credits due to copyright/licensing.",
+      "Muck Rack pages 1–4 accessible in this retrieval session; page 5+ remains a login-wall limitation."
     ]
   },
   "source_manifest": {
