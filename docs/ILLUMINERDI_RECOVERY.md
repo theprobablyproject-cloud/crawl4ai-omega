@@ -1,46 +1,46 @@
 # The Illuminerdi Historical Recovery Engine
 
-This is an additive, standard-library-only CDX discovery layer for the existing
-Crawl4AI Omega repository. It targets **theilluminerdi.com** and seeds the
-author identity **Corbin Shanklin**.
+This additive, standard-library-only CDX discovery layer targets theilluminerdi.com and the author identity Corbin Shanklin.
 
-## External author index seed\n\nMuck Rack maintains a public author profile and article index for Corbin Shanklin:\n\n- https://muckrack.com/corbin-shanklin\n- https://muckrack.com/corbin-shanklin/articles\n\nTreat this as a discovery seed, not the sole authority for authorship or completeness. Preserve each article's listed publication, date, byline and canonical URL, then reconcile it against the publisher page and Wayback captures. The profile currently displays 347 articles in its broader article archive; do not assume all 347 are The Illuminerdi items until publication-filtered.\n\n## What it does
+## Independent author-index evidence
 
-- Partitions the historical domain index by calendar year.
-- Separately queries both root and `www` author archive paths.
-- Uses the Internet Archive CDX resumption-key protocol instead of offset-only
-  pagination.
-- Deduplicates captures and writes a checkpoint plus URL/capture inventory
-  atomically after every page.
-- Limits each invocation to a bounded number of CDX pages. Rerunning with the
-  same checkpoint and inventory paths resumes from the saved job and resume key.
-- Uses only Python's standard library. No API key or paid crawler is required.
+Muck Rack's public profile identifies Corbin Shanklin as a Freelance Reporter for The Illuminerdi and links to an article index reporting 347 articles:
 
-## Run
+- https://muckrack.com/corbin-shanklin
+- https://muckrack.com/corbin-shanklin/articles
 
-```bash
-python archive_discovery.py --start-year 2020 --end-year 2026 --max-pages 10
-```
+The first four public article-index pages have been inspected. Their visible listings consistently identify theilluminerdi.com as the publication and show article titles, dates, and bylines. Page 5 and later currently return a login redirect or empty crawl response, so 347 is a profile-reported total, not yet a fully enumerated or independently reconciled portfolio count.
 
-To continue, rerun the same command in the same working directory. Keep both
-`illuminerdy_checkpoint.json` and `illuminerdy_inventory.json`; the checkpoint
-contains the current job index, CDX resume key, completed jobs and deduplication
-state. Do not delete or reset it between batches.
+Treat Muck Rack as a discovery index, not the sole authority for authorship or completeness. Preserve co-byline names exactly as listed. Confirm individual bylines against publisher pages or archived captures before marking an entry fully verified.
 
-## Output
+## CDX discovery engine
 
-- `illuminerdy_checkpoint.json`: resumable crawl state and accumulated CDX records.
-- `illuminerdy_inventory.json`: deduplicated historical URL/capture inventory.
+- Partitions domain discovery by calendar year.
+- Separately queries generic author archives and the /author/corbin-shanklin/ path on both root and www hostnames.
+- Uses CDX continuation keys and deduplicates captures.
+- Writes checkpoint and inventory JSON atomically after every returned page.
+- Limits each invocation to a bounded number of pages.
+- Uses only Python's standard library; no paid provider or API key.
 
-The output is a discovery index, not a verified author portfolio. Article
-bylines must be checked on individual captures or independent copies before
-being marked as confirmed credits.
+## Run locally
 
-## Boundaries
+    python archive_discovery.py --start-year 2020 --end-year 2026 --max-pages 10
+
+Rerun with the same checkpoint and inventory files to resume. The files must remain in the same working directory or be restored from a persistent backup.
+
+Important persistence limitation: GitHub-hosted runners are ephemeral. The current repository workflow does not yet restore or upload these checkpoint files between runs, and Dropbox/Drive synchronization is not yet implemented. Therefore the script is locally resumable, but cross-run durable recovery is not yet verified.
+
+## Outputs
+
+- illuminerdi_checkpoint.json: current job, CDX resume key, completed jobs, deduplication state and records.
+- illuminerdi_inventory.json: deduplicated historical URL/capture records.
+
+This is an archive discovery index, not a verified author portfolio. Article-body retrieval and author-byline verification are separate stages.
+
+## Boundaries and current blockers
 
 - Read-only requests to the Internet Archive CDX API.
 - No writes to The Illuminerdi.
-- No deployment or production changes.
-- A 503/429/network failure is checkpointed; rerun to retry.
-- Article-body retrieval and external backup synchronization are separate
-  follow-on stages and are not claimed as complete by this script.
+- No merge, deployment, or production workflow changes.
+- HTTP 503, 429, DNS and network failures are checkpointed for retry.
+- The current GitHub Actions runner has returned Hostname could not be resolved for web.archive.org. This is a DNS/preflight failure before an HTTP response; it does not establish absence of archive records.
