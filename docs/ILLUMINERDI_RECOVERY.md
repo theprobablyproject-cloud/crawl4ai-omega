@@ -9,53 +9,54 @@ Muck Rack's public author profile identifies Corbin Shanklin as a Freelance Repo
 - https://muckrack.com/corbin-shanklin
 - https://muckrack.com/corbin-shanklin/articles
 
-Muck Rack's help documentation clarifies that the profile displays separate licensed and total article counts; the total is the full number of articles attributed to the profile, including items that cannot be displayed due to licensing. Therefore, 347 is not confirmed as a The Illuminerdi-only count and is not a valid denominator for a The Illuminerdi-only recovery percentage.
+Muck Rack's help documentation distinguishes licensed/displayed article count from total article count attributed to a journalist profile. The 347 total is therefore profile-wide and is not confirmed as The Illuminerdi-only. It is not a valid denominator for a publication-specific recovery percentage.
 
 ## Portfolio state — Flight 04
 
-- Expanded canonical The Illuminerdi seed: 95 unique URLs.
-- Year distribution: 2020 (17), 2021 (14), 2022 (38), 2023 (15), 2024 (11).
-- Muck Rack pages 1–3 inspected in the current retrieval session.
-- Page 2 added 23 unique URLs; page 3 added 10 unique URLs.
-- Most new entries are verified against Muck Rack listing title/date/byline and resolved publisher click-through URL. Two page-3 entries (Deadpool 3, Sept. 30, 2022; Hellraiser: Jamie Clayton’s Horrific New Look, Sept. 8, 2022) were retrieved with explicit original-publisher "Written By Corbin Shanklin" text.
-- Page 5+ pagination has previously redirected to a login wall; the 347 total is not fully enumerated.
-- Co-bylines are preserved in the source records where displayed, including Kim Henkel; Aaron Moorhead and Justin Benson; Takuto Yamada and Hijiri Kuwano; and others.
-- Agents of Fandom author archive separately lists three 2023 Corbin Shanklin stories; these are stored as other-publication credits and are not mixed into the Illuminerdi URL seed: https://agentsoffandom.com/author/corbin-shanklin/
-- LinkedIn About describes two portfolio collections (2020–2023 and 2024), but the exact embedded destination URLs remain unresolved because the public profile is inaccessible through current retrieval routes. No links guessed.
-- One unresolved candidate The Illuminerdi Koala Man interview URL was discovered via a third-party article link; it is not included in the verified seed because its byline could not be confirmed.
+- Expanded seed: 136 unique canonical The Illuminerdi URLs.
+- Year distribution: 2020 (17), 2021 (14), 2022 (79), 2023 (15), 2024 (11).
+- Muck Rack pages 1–4 inspected. Page 5 redirects to login; complete pagination remains blocked.
+- New unique records added beyond the original 62-record seed: 74 (page 2: 23; page 3: 10; page 4: 41).
+- Eight records preserve multi-author bylines. Five page-4 records explicitly list Corbin Shanklin with Kevin Fenix, Krishna Manoj and Caitlin Tyrrell.
+- Two new page-3 records (Deadpool 3, Sept. 30, 2022; Hellraiser: Jamie Clayton's Horrific New Look, Sept. 8, 2022) were retrieved from the publisher with explicit Corbin Shanklin byline text. Other new records are marked as Muck Rack listing-level verified when publisher-origin confirmation is unavailable.
+- Agents of Fandom author archive separately lists three 2023 Corbin Shanklin stories. They are preserved as other-publication credits and not mixed into the Illuminerdi URL seed: https://agentsoffandom.com/author/corbin-shanklin/
+- LinkedIn About describes two portfolio collections (2020–2023 and 2024), but exact embedded URLs remain unresolved; public profile retrieval is inaccessible and no links were guessed.
+- An Illuminerdi Koala Man interview URL was found linked from an Agents of Fandom article, but the author byline could not be confirmed. It remains an unverified candidate, not a seed record.
 - No defensible The Illuminerdi-only recovery percentage is currently calculable.
 
 ## Original publisher retrieval
 
-- Halloween, March 13, 2024: original publisher page retrieved with title/date/byline/body through indexed retrieval.
-- The Last of Us Episode 2, Jan. 29, 2023: publisher page retrieved and explicitly displays "Written By Corbin Shanklin".
+- Halloween, March 13, 2024: publisher page retrieved with title/date/byline/body through indexed retrieval.
+- The Last of Us Episode 2, Jan. 29, 2023: publisher page retrieved with explicit "Written By Corbin Shanklin".
 - Deadpool 3, Sept. 30, 2022, and Hellraiser: Jamie Clayton's Horrific New Look, Sept. 8, 2022: publisher pages retrieved with explicit "Written By Corbin Shanklin".
 - Welcome To Derry (Nov. 15, 2022) and Shazam 2 (Aug. 11, 2020): bodies retrieved through indexed page extraction.
-- Many publisher click-throughs return internal errors or cached/indexed content rather than a live-origin response. Listing-level evidence is kept separate from publisher-live verification.
+- Many click-through publisher pages return internal errors or cached/indexed content rather than a live-origin response. Listing-level evidence remains separate from publisher-live verification.
 
-## CDX discovery and cross-run persistence
+## Internet Archive CDX discovery
 
-- The standard-library CDX engine partitions by calendar year, separately queries author archives, uses continuation keys and deduplicates captures.
-- Checkpoint and inventory writes are atomic and bounded per run.
-- Cross-run checkpoint persistence is verified by GitHub Actions runs 54 and 60: checkpoint and inventory were committed to the feature branch after the archive step.
-- Latest persisted checkpoint: job_index 0/11, zero captures, last error HTTP 503 Service Unavailable. Persistence works; Wayback retrieval has not succeeded.
-- Direct browser access to Wayback CDX and timemap endpoints returned access errors. This is not evidence that no captures exist.
-- Common Crawl's public collection catalogue is accessible, but its index query endpoint did not return data through the current browser retrieval route. It remains a free fallback for a later runner-side test.
+- Standard-library CDX engine partitions by capture year, separately queries author archive paths, uses continuation keys and deduplicates capture rows.
+- Cross-run checkpoint and inventory persistence are implemented on the PR branch.
+- A successful CDX request returned 1,000 unique capture rows in the domain-2020 capture-time partition. These are URL/capture records, not 1,000 Corbin-authored articles; some original URLs predate 2020 but were captured in 2020.
+- The next continuation request returned HTTP 503. The checkpoint retains the continuation key and all 1,000 records, so the next attempt can resume rather than restart.
+- A later persistence race was diagnosed: the runner had local checkpoint changes when attempting to switch to the latest remote branch. A reset-before-checkout was added to the retry loop. Run #78 is currently validating this fix; do not mark the retry fix as verified until it finishes.
+- Earlier run #71 also retrieved 1,000 capture rows but failed persistence due to the branch moving during the run. Run #75 later successfully persisted the 1,000-row checkpoint. The current persisted checkpoint contains 1,000 unique URLs and a resume key.
+- Wayback browser CDX/timemap requests remain access-blocked; runner-side API retrieval has worked intermittently.
+- Common Crawl's public collection catalogue is accessible, but its index query endpoint did not return data through the current browser route.
 
 ## Independent preservation
 
-- Google Drive has dated snapshots of the master portfolio, article index JSON/CSV, evidence manifest and recovery notes in the existing Project Omega OS archive.
-- Dropbox Paper has a dated full portfolio snapshot and manifest; read-back verification confirmed the document and its revision.
-- These are point-in-time backups. Automatic future GitHub checkpoint changes are not synchronized to Drive/Dropbox from Actions; the GitHub branch checkpoint is the automatic cross-run recovery mechanism.
+- Google Drive has dated snapshots of the 136-record master portfolio, JSON and CSV index, and interim status.
+- Dropbox Paper has a 136-record snapshot split into seven record batches; read-back verification confirmed 1,652 lines and 136 canonical article records plus separate cross-publication credits and candidate lead.
+- These are point-in-time backups. Automatic sync of future GitHub checkpoint changes to Drive/Dropbox from Actions is not configured; the GitHub branch checkpoint is the cross-run recovery path.
 
 ## Files
 
-- `data/illuminerdi_article_index_seed.json` — 95-record canonical URL seed.
+- `data/illuminerdi_article_index_seed.json` — 136-record canonical URL seed.
 - `data/illuminerdi_article_index_seed.csv` — tabular seed.
 - `data/illuminerdi_seed_manifest.json` — evidence manifest.
-- `data/illuminerdi_master_portfolio.json` — consolidated master snapshot with other-publication credits and unresolved candidates.
+- `data/illuminerdi_master_portfolio.json` — consolidated master snapshot, other-publication credits and unverified candidates.
 - `archive_discovery.py` — bounded CDX discovery engine.
-- `illuminerdi_checkpoint.json` and `illuminerdi_inventory.json` — persisted archive checkpoint and inventory.
+- `illuminerdi_checkpoint.json` and `illuminerdi_inventory.json` — persisted archive checkpoint and capture inventory.
 
 ## Boundaries
 
