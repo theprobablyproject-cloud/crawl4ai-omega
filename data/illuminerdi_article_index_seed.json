@@ -4,8 +4,8 @@
   "domain": "theilluminerdi.com",
   "author": "Corbin Shanklin",
   "profile_reported_total": 347,
-  "records_in_this_seed": 105,
-  "completeness": "PARTIAL — expanded to 105 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–4 inspected; page 2 added 23, page 3 added 10, and page 4 added 10 unique records. Full profile enumeration remains incomplete.",
+  "records_in_this_seed": 113,
+  "completeness": "PARTIAL — 113 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–4 inspected; page 2 added 23, page 3 added 10, and page 4 added 18 unique records. Full profile enumeration remains incomplete.",
   "deduplication_key": "canonical_url",
   "records": [
     {
@@ -406,6 +406,39 @@
       "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
     },
     {
+      "date": "2022-02-18",
+      "title": "Texas Chainsaw Massacre Exclusive Interview: Director David Blue Garcia Discusses Leatherface’s Uniquely Terrifying Identity",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/02/18/tcm-interview-david-blue-garcia/",
+      "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+      "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
+      "date": "2022-02-18",
+      "title": "Texas Chainsaw Massacre Exclusive Interview: Sarah Yarkin Talks Sisterhood, Gentrification & Coming Face To Leatherface",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/02/18/interview-sarah-yarkin/",
+      "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+      "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
+      "date": "2022-02-19",
+      "title": "A Beautiful Blue & Red Nightmare",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/02/19/texas-chainsaw-massacre-review/",
+      "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+      "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
       "date": "2022-02-19",
       "title": "Texas Chainsaw Massacre: All 7 Timelines Explained",
       "bylines": [
@@ -415,6 +448,61 @@
       "canonical_url": "https://theilluminerdi.com/2022/02/19/texas-chainsaw-massacre-7-time/",
       "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
       "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+    },
+    {
+      "date": "2022-02-20",
+      "title": "New Superhero Series Opens With Explosive Flare",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/02/20/rogue-sun-1-review-explosive/",
+      "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+      "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
+      "date": "2022-03-03",
+      "title": "New Rumor Points To Halloween Special For Theodore",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/03/03/man-thing-new-rumor-halloween/",
+      "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+      "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
+      "date": "2022-03-03",
+      "title": "The Batman: 7 DC Comic Books For Fans Of Matt Reeves’ New Superhero Movie",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/03/03/the-batman-7-books-to-read/",
+      "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+      "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
+      "date": "2022-03-04",
+      "title": "Marquis Jet's Smile Gets Turned Upside Down",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/03/04/batwoman-season-3-finale-review/",
+      "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+      "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
+      "date": "2022-03-04",
+      "title": "Pink Ranger Directs Best Ep Of The Season So Far",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/03/04/superman-lois-306-review/",
+      "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+      "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
     },
     {
       "date": "2022-03-09",
