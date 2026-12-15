@@ -60,10 +60,9 @@
   },
   "backups": {
     "google_drive": [
-      "https://drive.google.com/file/d/1-LqwoUw1GcsSOXsur5TArZCTIIqJ_SVj/view",
-      "https://drive.google.com/file/d/1T5kY-mNBGOXjpJsG7OD55k8gdFh-N6mP/view",
-      "https://drive.google.com/file/d/1M5ZZWTIv07b2-cF7V65RL21DbnLMw3Ju/view",
-      "https://drive.google.com/file/d/1-UTgzH8wOMcuec05f-KxNUmPwk_2GtT5/view"
+      "https://drive.google.com/file/d/15yQXDYoCze90tNiQXWjV5Ybf0v0e_Qg-/view",
+      "https://drive.google.com/file/d/10ZgYdEqQT7o7sd6lr1vsKtAl1GBbFbiA/view",
+      "https://drive.google.com/file/d/1qF12zd7TVQZQbLKJ99iQtAQL8JGPUn31/view"
     ],
     "dropbox_paper": "https://www.dropbox.com/scl/fi/2zm3spz6jrd3e3bssschg/The-Illuminerdi-Expanded-Portfolio-Master-Snapshot-85-Records-Flight-04-2026-12-15.paper?rlkey=swf18m2vbtjy21kugr8o4qze6&dl=0",
     "future_cloud_sync": "Not automated from GitHub Actions; branch-committed checkpoint is the automatic cross-run path."
@@ -1169,10 +1168,9 @@
       "cross_run_checkpoint": "VERIFIED by runs 54 and 60: checkpoint and inventory persisted to the feature branch after each bounded CDX attempt. Current checkpoint: job_index 0/11, zero captures, last error HTTP 503 Service Unavailable. Persistence is working; archive retrieval is not yet succeeding.",
       "backups": {
         "google_drive": [
-          "https://drive.google.com/file/d/1-LqwoUw1GcsSOXsur5TArZCTIIqJ_SVj/view",
-          "https://drive.google.com/file/d/1T5kY-mNBGOXjpJsG7OD55k8gdFh-N6mP/view",
-          "https://drive.google.com/file/d/1M5ZZWTIv07b2-cF7V65RL21DbnLMw3Ju/view",
-          "https://drive.google.com/file/d/1-UTgzH8wOMcuec05f-KxNUmPwk_2GtT5/view"
+          "https://drive.google.com/file/d/15yQXDYoCze90tNiQXWjV5Ybf0v0e_Qg-/view",
+          "https://drive.google.com/file/d/10ZgYdEqQT7o7sd6lr1vsKtAl1GBbFbiA/view",
+          "https://drive.google.com/file/d/1qF12zd7TVQZQbLKJ99iQtAQL8JGPUn31/view"
         ],
         "dropbox_paper": "https://www.dropbox.com/scl/fi/2zm3spz6jrd3e3bssschg/The-Illuminerdi-Expanded-Portfolio-Master-Snapshot-85-Records-Flight-04-2026-12-15.paper?rlkey=swf18m2vbtjy21kugr8o4qze6&dl=0",
         "future_external_sync": "Not automated; these are dated snapshots."
