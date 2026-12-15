@@ -27,33 +27,32 @@
     ],
     "exact_destination_urls": "UNRESOLVED — public LinkedIn retrieval did not expose hrefs; no guessed links inserted."
   },
-  "archive_status": "Wayback: 2,000 unique capture rows persisted for domain-2020, job 0/11, continuation key retained; latest request ended with connection refused. Common Crawl: one Shazam 2 capture in CC-MAIN-2020-50 yielded a recovered WARC body and byline; other bounded spot checks were no-capture or 504 and remain inconclusive.",
+  "archive_status": "Wayback: 3,000 unique capture rows persisted for domain-2020 after run 85 added 1,000 rows; job 0/11, zero completed jobs, continuation key retained; latest request error is connection refused. Common Crawl: one Shazam 2 capture in CC-MAIN-2020-50 yielded a recovered WARC body and byline; other bounded spot checks were no-capture or 504 and remain inconclusive.",
   "validation": {
     "last_completed_success": {
-      "run_number": 83,
-      "run_id": 49628763089,
+      "run_number": 85,
+      "run_id": 49630898067,
       "status": "success",
       "tests_passed": 28,
       "checkpoint_persistence": "success",
-      "archive_step": "bounded request ended with connection refused; continue-on-error"
+      "archive_step": "success; 1,000 new capture rows persisted; next request returned connection refused"
     },
     "latest_observed_run": {
-      "run_number": 84,
-      "run_id": 49629428048,
-      "status": "action_required",
-      "jobs_started": 0
+      "run_number": 85,
+      "run_id": 49630898067,
+      "status": "success"
     },
     "current_checkpoint": {
       "job_index": 0,
       "jobs_total": 11,
       "completed_jobs": 0,
-      "capture_records": 2000,
-      "unique_capture_urls": 2000,
+      "capture_records": 3000,
+      "unique_capture_urls": 3000,
       "resume_key_present": true,
       "last_error": {
         "job": "domain-2020",
-        "type": "URLError",
-        "message": "<urlopen error [Errno 111] Connection refused>"
+        "message": "<urlopen error [Errno 111] Connection refused>",
+        "type": "URLError"
       }
     },
     "commoncrawl": {
@@ -1874,7 +1873,8 @@
       "The article index seed and CSV contain 136 records. The six manifest entries are representative evidence samples, not a complete duplicate list of all seed records.",
       "Common Crawl exact-URL lookup recovered the Shazam 2 article body from CC-MAIN-2020-50 WARC; provenance and body hash are in data/illuminerdi_commoncrawl_evidence.json. Full text is not stored in this repository.",
       "Common Crawl spot checks for other years returned no-capture results or HTTP 504 timeouts; these outcomes do not establish that no captures exist.",
-      "One host-normalized Penguin URL duplicate group is preserved unresolved pending canonical redirect/tag evidence."
+      "One host-normalized Penguin URL duplicate group is preserved unresolved pending canonical redirect/tag evidence.",
+      "Run 85 completed successfully and advanced the persisted Wayback checkpoint and inventory from 2,000 to 3,000 unique capture rows. The continuation key remains; the latest recorded connection-refused error applies to the next request."
     ],
     "article_index_seed_count": 136,
     "article_index_seed_path": "data/illuminerdi_article_index_seed.json",
@@ -1887,18 +1887,20 @@
       "enumeration_progress_vs_profile_reported_total_percent": null,
       "linked_in_embedded_portfolio_links": "UNRESOLVED — two collections are described (2020–2023 and 2024), but exact destination hrefs were not exposed by public retrieval.",
       "latest_observed_validation_run": {
-        "run_number": 84,
-        "run_id": 49629428048,
-        "status": "action_required",
-        "jobs_started": 0
-      },
-      "prior_validation": {
-        "run_number": 83,
-        "run_id": 49628763089,
+        "run_number": 85,
+        "run_id": 49630898067,
         "status": "success",
         "tests_passed": 28,
         "checkpoint_persistence": "success",
-        "archive_step": "bounded request ended with URLError connection refused; continue-on-error"
+        "archive_page": "success; checkpoint/inventory advanced by 1,000 rows"
+      },
+      "prior_validation": {
+        "run_number": 85,
+        "run_id": 49630898067,
+        "status": "success",
+        "tests_passed": 28,
+        "checkpoint_persistence": "success",
+        "archive_page": "success; 1,000 new capture rows persisted; latest retryable error remains connection refused"
       },
       "latest_prior_run": {
         "run_number": 52,
@@ -1906,7 +1908,7 @@
         "status": "cancelled",
         "jobs_returned": 0
       },
-      "cross_run_checkpoint": "Checkpoint and inventory persistence succeeded in runs 78, 80 and 83. Run 65 had a branch-ref race. Current branch checkpoint has 2,000 unique CDX capture rows, job 0/11, continuation key retained, and latest Wayback request error is connection refused.",
+      "cross_run_checkpoint": "Checkpoint and inventory persistence succeeded in runs 78, 80, 83 and 85. Run 85 advanced both files from 2,000 to 3,000 unique capture rows. The checkpoint remains at job 0/11 with zero completed jobs and a retained continuation key; the latest persisted Wayback error is connection refused for the next domain-2020 request.",
       "backups": {
         "google_drive": [
           "https://drive.google.com/file/d/14YzXnWAZ6rpdDhPMM7ad_1SSmpKwu9Dl/view",
@@ -1979,6 +1981,14 @@
           "id": 49629428048,
           "status": "action_required",
           "jobs_started": 0
+        },
+        "run_85": {
+          "id": 49630898067,
+          "status": "success",
+          "tests_passed": 28,
+          "checkpoint_persistence": "success",
+          "new_capture_rows": 1000,
+          "archive_error": "connection refused on next request"
         }
       },
       "enumeration_note": "Muck Rack's 347 is a profile-wide total, not confirmed as The Illuminerdi-only. No valid publication-specific completion percentage can be calculated.",
@@ -1991,12 +2001,12 @@
       "page2_records_added": 23,
       "linkedin_embedded_links": "UNRESOLVED — LinkedIn profile inaccessible; no guessed destination URLs.",
       "last_completed_validation_run": {
-        "run_number": 83,
-        "run_id": 49628763089,
+        "run_number": 85,
+        "run_id": 49630898067,
         "status": "success",
         "tests_passed": 28,
         "checkpoint_persistence": "success",
-        "archive_step": "retryable connection-refused error; no new Wayback captures"
+        "archive_page": "success; 1,000 new capture rows persisted; latest retryable error remains connection refused"
       },
       "year_distribution": {
         "2020": 17,
@@ -2010,18 +2020,18 @@
         "job_index": 0,
         "jobs_total": 11,
         "completed_jobs": 0,
-        "capture_records": 2000,
-        "unique_capture_urls": 2000,
+        "capture_records": 3000,
+        "unique_capture_urls": 3000,
         "resume_key_present": true,
         "last_error": {
           "job": "domain-2020",
-          "type": "URLError",
-          "message": "<urlopen error [Errno 111] Connection refused>"
+          "message": "<urlopen error [Errno 111] Connection refused>",
+          "type": "URLError"
         }
       },
       "page4_records_added": 41,
       "co_byline_records": 8,
-      "wayback_result": "2,000 unique CDX capture rows are persisted for the domain-2020 capture-time partition. Zero jobs are complete; continuation key is retained. Latest attempt failed with connection refused. These are archive URL/capture records, not authored articles.",
+      "wayback_result": "3,000 unique CDX capture rows are persisted for the domain-2020 capture-time partition after run 85 added 1,000 rows. Zero jobs are complete; continuation key is retained. The latest request error is connection refused; this is retryable and does not imply no captures.",
       "validation": {
         "last_completed_success": {
           "run_number": 78,
@@ -2066,7 +2076,9 @@
           }
         ]
       },
-      "commoncrawl_evidence_path": "data/illuminerdi_commoncrawl_evidence.json"
+      "commoncrawl_evidence_path": "data/illuminerdi_commoncrawl_evidence.json",
+      "wayback_capture_rows": 3000,
+      "inventory_rows": 3000
     },
     "records_in_seed": 136,
     "unique_canonical_urls": 136,
