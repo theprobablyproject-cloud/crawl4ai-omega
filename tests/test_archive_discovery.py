@@ -9,10 +9,11 @@ import archive_discovery
 class ArchiveDiscoveryTests(unittest.TestCase):
     def test_builds_year_partitions_and_author_paths(self):
         jobs = archive_discovery.build_jobs(2020, 2021)
-        self.assertEqual(len(jobs), 4)
+        self.assertEqual(len(jobs), 6)
         self.assertEqual(jobs[0]["from"], "20200101")
         self.assertEqual(jobs[1]["to"], "20211231")
         self.assertEqual(jobs[-1]["matchType"], "prefix")
+        self.assertTrue(any("corbin-shanklin" in job["label"] for job in jobs))
 
     def test_rejects_bad_year_range(self):
         with self.assertRaises(ValueError):
