@@ -82,7 +82,11 @@
       "url": "www.theilluminerdi.com/author/corbin-shanklin/"
     }
   ],
-  "last_error": null,
+  "last_error": {
+    "job": "domain-2020",
+    "message": "<urlopen error [Errno 111] Connection refused>",
+    "type": "URLError"
+  },
   "records": [
     {
       "digest": "ETA26GCVUDC4ZZS4JQRDKICSLQWAH2CZ",
