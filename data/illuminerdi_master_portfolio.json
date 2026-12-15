@@ -56,15 +56,28 @@
       "tests_passed": 28,
       "archive_step": "completed",
       "checkpoint_persistence_step": "completed"
+    },
+    "current_checkpoint": {
+      "job_index": 0,
+      "jobs_total": 11,
+      "completed_jobs": 0,
+      "capture_records": 0,
+      "last_error": {
+        "job": "domain-2020",
+        "message": "HTTP Error 503: Service Unavailable",
+        "type": "HTTPError"
+      }
     }
   },
   "backups": {
     "google_drive": [
-      "https://drive.google.com/file/d/15yQXDYoCze90tNiQXWjV5Ybf0v0e_Qg-/view",
-      "https://drive.google.com/file/d/10ZgYdEqQT7o7sd6lr1vsKtAl1GBbFbiA/view",
-      "https://drive.google.com/file/d/1qF12zd7TVQZQbLKJ99iQtAQL8JGPUn31/view"
+      "https://drive.google.com/file/d/1NsBK3NDPo0T6JaWielGChQI265DLGbDF/view",
+      "https://drive.google.com/file/d/1RRFdqh0em-2iJAXYKz9vdlRJhm23-fOY/view",
+      "https://drive.google.com/file/d/1uh8F8ck7Sn_fEDkZ0s6IDO0Tnd8Ch656/view",
+      "https://drive.google.com/file/d/1UtGaQ5msv1GhA362UYb9OIH-0TmsBOEd/view",
+      "https://drive.google.com/file/d/18-B1wI6HqNOUj8J2hxxqXOtjvMSFkZ3G/view"
     ],
-    "dropbox_paper": "https://www.dropbox.com/scl/fi/2zm3spz6jrd3e3bssschg/The-Illuminerdi-Expanded-Portfolio-Master-Snapshot-85-Records-Flight-04-2026-12-15.paper?rlkey=swf18m2vbtjy21kugr8o4qze6&dl=0",
+    "dropbox_paper": "https://www.dropbox.com/scl/fi/cepn7y435mqokcorjkvty/The-Illuminerdi-Expanded-Portfolio-Master-Snapshot-95-Records-Flight-04-2026-12-15.paper?dl=0",
     "future_cloud_sync": "Not automated from GitHub Actions; branch-committed checkpoint is the automatic cross-run path."
   },
   "source_seed": {
@@ -1279,11 +1292,13 @@
       "cross_run_checkpoint": "VERIFIED by runs 54 and 60: checkpoint and inventory persisted to the feature branch after each bounded CDX attempt. Current checkpoint: job_index 0/11, zero captures, last error HTTP 503 Service Unavailable. Persistence is working; archive retrieval is not yet succeeding.",
       "backups": {
         "google_drive": [
-          "https://drive.google.com/file/d/15yQXDYoCze90tNiQXWjV5Ybf0v0e_Qg-/view",
-          "https://drive.google.com/file/d/10ZgYdEqQT7o7sd6lr1vsKtAl1GBbFbiA/view",
-          "https://drive.google.com/file/d/1qF12zd7TVQZQbLKJ99iQtAQL8JGPUn31/view"
+          "https://drive.google.com/file/d/1NsBK3NDPo0T6JaWielGChQI265DLGbDF/view",
+          "https://drive.google.com/file/d/1RRFdqh0em-2iJAXYKz9vdlRJhm23-fOY/view",
+          "https://drive.google.com/file/d/1uh8F8ck7Sn_fEDkZ0s6IDO0Tnd8Ch656/view",
+          "https://drive.google.com/file/d/1UtGaQ5msv1GhA362UYb9OIH-0TmsBOEd/view",
+          "https://drive.google.com/file/d/18-B1wI6HqNOUj8J2hxxqXOtjvMSFkZ3G/view"
         ],
-        "dropbox_paper": "https://www.dropbox.com/scl/fi/2zm3spz6jrd3e3bssschg/The-Illuminerdi-Expanded-Portfolio-Master-Snapshot-85-Records-Flight-04-2026-12-15.paper?rlkey=swf18m2vbtjy21kugr8o4qze6&dl=0",
+        "dropbox_paper": "https://www.dropbox.com/scl/fi/cepn7y435mqokcorjkvty/The-Illuminerdi-Expanded-Portfolio-Master-Snapshot-95-Records-Flight-04-2026-12-15.paper?dl=0",
         "future_external_sync": "Not automated; these are dated snapshots."
       },
       "muck_rack_count_semantics": "Muck Rack help distinguishes licensed articles shown on profiles from total articles attributed in its database; total may include non-displayed articles due to licensing. The 347 profile-reported total is not confirmed as an Illuminerdi-only denominator. See https://help.muckrack.com/en/articles/8233204-manage-a-journalist-profile.",
@@ -1349,7 +1364,18 @@
         "2023": 15,
         "2024": 11
       },
-      "page3_records_added": 10
+      "page3_records_added": 10,
+      "current_checkpoint": {
+        "job_index": 0,
+        "jobs_total": 11,
+        "completed_jobs": 0,
+        "capture_records": 0,
+        "last_error": {
+          "job": "domain-2020",
+          "message": "HTTP Error 503: Service Unavailable",
+          "type": "HTTPError"
+        }
+      }
     },
     "records_in_seed": 95,
     "unique_canonical_urls": 95,
