@@ -121,7 +121,7 @@ class ShazamWarcRecoveryTests(unittest.TestCase):
     def test_rejects_wrong_byte_count(self):
         short = self.compressed[:-1]
         with patch.object(recovery, "urlopen", return_value=FakeResponse(
-            short, 206, {"Content-Range": f"bytes {self.offset}-{self.offset + self.length - 1}/999999"}
+            short, 206, {"Content-Range": f"bytes {self.offset}-{self.offset + len(self.compressed) - 1}/999999"}
         )):
             with self.assertRaisesRegex(ValueError, "Expected"):
                 recovery.fetch_range("https://data.commoncrawl.org/test", self.offset, len(self.compressed))
