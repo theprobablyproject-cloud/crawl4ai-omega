@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "publication": "The Illuminerdi",
+  "canonical_domain": "theilluminerdi.com",
+  "author": "Corbin Shanklin",
+  "source": "Common Crawl CDXJ Index and WARC",
+  "collection_catalog": {
+    "url": "https://index.commoncrawl.org/collinfo.json",
+    "http_status": 200
+  },
+  "exact_url_tests": [
+    {
+      "label": "Halloween 2024 — exact URL",
+      "collection": "CC-MAIN-2026-47",
+      "url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+      "http_status": 200,
+      "capture_count": 0,
+      "outcome": "NO_CAPTURE_IN_TESTED_COLLECTION"
+    },
+    {
+      "label": "Halloween 2024 — year collection",
+      "collection": "CC-MAIN-2024-51",
+      "url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+      "http_status": 404,
+      "outcome": "NO_CAPTURES_FOUND_IN_TESTED_COLLECTION"
+    },
+    {
+      "label": "Halloween 2024 — www variant",
+      "collection": "CC-MAIN-2024-51",
+      "url": "https://www.theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+      "http_status": 504,
+      "outcome": "GATEWAY_TIMEOUT_INCONCLUSIVE"
+    },
+    {
+      "label": "Welcome To Derry 2022",
+      "collection": "CC-MAIN-2022-49",
+      "url": "https://www.theilluminerdi.com/2022/11/15/welcome-to-derry-details/",
+      "http_status": 504,
+      "outcome": "GATEWAY_TIMEOUT_INCONCLUSIVE"
+    },
+    {
+      "label": "Welcome To Derry 2022",
+      "collection": "CC-MAIN-2022-40",
+      "url": "https://www.theilluminerdi.com/2022/11/15/welcome-to-derry-details/",
+      "http_status": 404,
+      "outcome": "NO_CAPTURES_FOUND_IN_TESTED_COLLECTION"
+    },
+    {
+      "label": "Last of Us Episode 2 2023",
+      "collection": "CC-MAIN-2023-50",
+      "url": "https://theilluminerdi.com/2023/01/29/the-last-of-us-episode-2-review/",
+      "http_status": 504,
+      "outcome": "GATEWAY_TIMEOUT_INCONCLUSIVE"
+    }
+  ],
+  "recovered_capture": {
+    "article_title": "Shazam 2 Looks To Start Filming Spring 2021: Exclusive",
+    "article_date": "2020-08-11",
+    "canonical_seed_url": "https://theilluminerdi.com/2020/08/11/shazam-2-filming-spring-2021/",
+    "archived_target_url": "https://www.theilluminerdi.com/2020/08/11/shazam-2-filming-spring-2021/",
+    "collection": "CC-MAIN-2020-50",
+    "capture_timestamp": "20201129013114",
+    "warc_payload_digest": "QOUBG7LYSEQZUD6YYMZ5FSKRSKNSCV5S",
+    "warc_filename": "crawl-data/CC-MAIN-2020-50/segments/1606141195967.34/warc/CC-MAIN-20201129004335-20201129034335-00386.warc.gz",
+    "offset": 874361737,
+    "length": 23037,
+    "range_fetch_http_status": 206,
+    "warc_response_status": "HTTP/1.1 200 OK",
+    "author_byline": "Corbin Shanklin",
+    "article_word_count": 408,
+    "article_text_char_count": 2312,
+    "article_text_sha256": "e88d5e1fd76e2d1ca245aa3efd2b88085899bdce0f87c7a77e7469bc7fabcee6",
+    "full_article_body_recovered": true,
+    "body_text_preserved_in_repository": false,
+    "live_publisher_origin_verified": false
+  },
+  "interpretation": [
+    "The 2020-50 WARC response is an archived publisher-page capture and provides independent body and byline evidence.",
+    "The Shazam 2 article was already one of three distinct full-body recoveries; this adds an independent archive source, not a fourth unique article.",
+    "A no-capture result applies only to the tested collection and exact URL. HTTP 504 is inconclusive.",
+    "No article body text is copied into this evidence file."
+  ]
+}
