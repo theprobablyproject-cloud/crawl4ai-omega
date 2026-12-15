@@ -4,8 +4,8 @@
   "domain": "theilluminerdi.com",
   "author": "Corbin Shanklin",
   "profile_reported_total": 347,
-  "records_in_this_seed": 123,
-  "completeness": "PARTIAL — 123 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–4 inspected; page 2 added 23, page 3 added 10, and page 4 added 28 unique records. Page 5 redirects to login; full profile enumeration remains incomplete.",
+  "records_in_this_seed": 128,
+  "completeness": "PARTIAL — 128 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–4 inspected; page 2 added 23, page 3 added 10, and page 4 added 33 unique records. Page 5 redirects to login; full profile enumeration remains incomplete.",
   "deduplication_key": "canonical_url",
   "records": [
     {
@@ -371,6 +371,76 @@
       "canonical_url": "https://theilluminerdi.com/2022/01/08/echo-writers-punisher-daredevil/",
       "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
       "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+    },
+    {
+      "date": "2022-01-17",
+      "title": "Andrew Garfield Thinks Crossing Paths With Venom Is Cool",
+      "bylines": [
+        "Corbin Shanklin",
+        "Kevin Fenix",
+        "Krishna Manoj",
+        "Caitlin Tyrrell"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/01/17/andrew-garfield-venom-cool-idea/",
+      "discovery_source": "Muck Rack author article index page 4; all four co-bylines, date and publisher click-through resolved",
+      "verification_status": "MUCK_RACK_CO_BYLINE_LISTING_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
+      "date": "2022-01-17",
+      "title": "Doctor Strange 2 Star Xochitl Gomez Celebrates Reshoots Wrap",
+      "bylines": [
+        "Corbin Shanklin",
+        "Kevin Fenix",
+        "Krishna Manoj",
+        "Caitlin Tyrrell"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/01/17/doctor-strange-2-wrap-reshoots/",
+      "discovery_source": "Muck Rack author article index page 4; all four co-bylines, date and publisher click-through resolved",
+      "verification_status": "MUCK_RACK_CO_BYLINE_LISTING_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
+      "date": "2022-01-17",
+      "title": "Ms. Marvel: Intriguing New Information On 2022 Reshoots And Episode Runtimes Revealed",
+      "bylines": [
+        "Corbin Shanklin",
+        "Kevin Fenix",
+        "Krishna Manoj",
+        "Caitlin Tyrrell"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/01/17/ms-marvel-reshoots-revealed/",
+      "discovery_source": "Muck Rack author article index page 4; all four co-bylines, date and publisher click-through resolved",
+      "verification_status": "MUCK_RACK_CO_BYLINE_LISTING_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
+      "date": "2022-01-17",
+      "title": "Mustafa Ali Has Asked WWE For His Release To Pursue Bigger “Dreams”",
+      "bylines": [
+        "Corbin Shanklin",
+        "Kevin Fenix",
+        "Krishna Manoj",
+        "Caitlin Tyrrell"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/01/17/mustafa-ali-wwe-release/",
+      "discovery_source": "Muck Rack author article index page 4; all four co-bylines, date and publisher click-through resolved",
+      "verification_status": "MUCK_RACK_CO_BYLINE_LISTING_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+    },
+    {
+      "date": "2022-01-17",
+      "title": "THE FLASH Star Michael Keaton On Why He Had To Walk Away From Batman And Deciding To Return",
+      "bylines": [
+        "Corbin Shanklin",
+        "Kevin Fenix",
+        "Krishna Manoj",
+        "Caitlin Tyrrell"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://www.theilluminerdi.com/2022/01/17/michael-keaton-the-flash-batman/",
+      "discovery_source": "Muck Rack author article index page 4; all four co-bylines, date and publisher click-through resolved",
+      "verification_status": "MUCK_RACK_CO_BYLINE_LISTING_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
     },
     {
       "date": "2022-01-18",
