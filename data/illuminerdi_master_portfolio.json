@@ -1,0 +1,868 @@
+{
+  "schema_version": 1,
+  "publication": "The Illuminerdi",
+  "canonical_domain": "theilluminerdi.com",
+  "author": "Corbin Shanklin",
+  "snapshot_date": "2026-12-15",
+  "profile_reported_credits": 347,
+  "enumerated_seed_records": 62,
+  "unique_canonical_urls": 62,
+  "enumeration_progress_percent": 17.87,
+  "interpretation": "Discovery coverage ratio only; not article-body recovery or final verification percentage.",
+  "year_distribution": {
+    "2020": 17,
+    "2021": 14,
+    "2022": 16,
+    "2023": 4,
+    "2024": 11
+  },
+  "records_with_co_bylines": 3,
+  "deduplication_key": "canonical_url",
+  "status": "PARTIAL — 62-record seed; full 347-credit enumeration not achieved.",
+  "linkedin_portfolio_links": {
+    "profile_url": "https://www.linkedin.com/in/corbin-shanklin-writes/",
+    "described_collections": [
+      "2020–2023 interviews, reviews, exclusive reports and editorials",
+      "2024 traditional news coverage"
+    ],
+    "exact_destination_urls": "UNRESOLVED — public LinkedIn retrieval did not expose hrefs; no guessed links inserted."
+  },
+  "archive_status": "Internet Archive CDX DNS preflight failed for web.archive.org; archive availability remains unknown.",
+  "validation": {
+    "last_known_successful_run": 46,
+    "successful_tests": 28,
+    "smoke_test": "two URL default smoke test succeeded",
+    "latest_observed_run": 52,
+    "status": "cancelled",
+    "jobs_returned": 0
+  },
+  "backups": {
+    "google_drive": [
+      "https://drive.google.com/file/d/1fb2uy0glj-CNciWatGwFA_yyMHCTz2Ip/view",
+      "https://drive.google.com/file/d/1Ggy-rrJdLji2TbPDtIk919FGs6nwHfNU/view",
+      "https://drive.google.com/file/d/1USkAyUSRKG1dKujDt2lWdinc3uGRIVFH/view"
+    ],
+    "dropbox_paper": "https://www.dropbox.com/scl/fi/ktxolcbo3ikshf84w9qcm/The-Illuminerdi-Portfolio-Recovery-Master-Snapshot-Flight-04-2026-12-15.paper?rlkey=nxjl2nt3ar94d1bg2q76tb3vt&dl=0",
+    "future_cloud_sync": "Not automated from GitHub Actions; branch-committed checkpoint is the automatic cross-run path."
+  },
+  "source_seed": {
+    "schema_version": 1,
+    "publication": "The Illuminerdi",
+    "domain": "theilluminerdi.com",
+    "author": "Corbin Shanklin",
+    "profile_reported_total": 347,
+    "records_in_this_seed": 62,
+    "completeness": "PARTIAL — discovery seed, not complete master portfolio",
+    "deduplication_key": "canonical_url",
+    "records": [
+      {
+        "date": "2020-04-07",
+        "title": "Sneak-Peek Of 2 Scripted Scenes From Upcoming Black Adam Movie: EXCLUSIVE",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/04/07/sneak-peek-scenes-black-adam/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-04-11",
+        "title": "Sony’s Man-Wolf Film Should Be The Gravity Falls Of The SUMC…Seriously",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/04/11/man-wolf-gravity-falls-sumc/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-05-21",
+        "title": "WB Considering JSA Spin-Off Film Based On Black Adam’s Reception: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/05/21/jsa-wb-spin-off-film/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-06-21",
+        "title": "Followed Review: The Most Important Found Footage Film Since Paranormal Activity",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/06/21/followed-review/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-08-11",
+        "title": "Shazam 2 Looks To Start Filming Spring 2021: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/08/11/shazam-2-filming-spring-2021/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed",
+        "article_body_retrieval_status": "FULL_TEXT_RETRIEVED_VIA_EXA; no full text copied into repository"
+      },
+      {
+        "date": "2020-08-18",
+        "title": "WB Eyeing Alexander Skarsgard To Play Hawkman In Black Adam: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/08/18/wb-eyeing-alexander-skarsgard-to-play-hawkman-in-black-adam-exclusive/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-08-22",
+        "title": "Starro Is The Primary Antagonist of James Gunn’s The Suicide Squad",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/08/22/starro-antagonist-suicide-squad/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-10-06",
+        "title": "WB Circling Gal Gadot For A Return In The Flash: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/10/06/gal-gadot-return-the-flash/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-10-08",
+        "title": "Sarah Shahi Offered A Major Role In Black Adam: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/10/08/isis-exclusive-black-adam-movie/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-10-21",
+        "title": "WB Eyeing Isabella Moner And Leslie Grace For Cyclone In Black Adam: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/10/21/cyclone-casting-exclusive/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-10-29",
+        "title": "Black Adam: Shedding New Light On Amon Tomaz’s Mysterious Role in The Film: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/10/29/black-adam-amon-tomaz-osiris/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-10-31",
+        "title": "Steve Agee To Reprise His Suicide Squad Role in HBO MAX’s Peacemaker Series",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/10/31/steve-agee-hbo-max-peacemaker/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-12-04",
+        "title": "Dexter: Season 9 Production Start and Fascinating New Character Breakdown: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/12/04/dexter-season-9-exclusive/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-12-07",
+        "title": "New Peacemaker Supporting Cast Members Revealed: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/12/07/peacemaker-supporting-cast/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-12-10",
+        "title": "Peacemaker: New Casting Call Indicates Possible Roles for These Classic Comic Characters: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/12/10/peacemaker-classic-characters/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-12-14",
+        "title": "WB Eyeing Maggie Q For New Role In Peacemaker: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/12/14/maggie-q-peacemaker/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2020-12-15",
+        "title": "Dexter: Two More Mysterious Characters Set To Arrive In Season 9: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2020/12/15/dexter-randall-logan-season-9/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-01-01",
+        "title": "Shadow In The Cloud Review: Elevating Gremlin Storytelling To New Heights",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/01/01/shadow-in-the-cloud-review/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-01-05",
+        "title": "Climate Of The Hunter Review: A Bold, Experimental Vampire Movie…Probably.",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/01/05/climate-of-the-hunter-review/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-08-16",
+        "title": "Batman Kills The Joker: How Titans Season 3 Reinvents Red Hood’s Brutal Origin Story",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/08/16/batman-kills-the-joker-titans/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-10-03",
+        "title": "TITANS: Where Has Rose Been Throughout Season 3?",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/10/03/titans-rose-wilson/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-10-11",
+        "title": "The Purge 6: New Exciting Details On The Frightening Story For The Next Installment: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/10/11/the-purge-6-new-details/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-10-12",
+        "title": "Halloween Ends: Jamie Lee Curtis Says 2022 Film Will “Make People Very Angry”",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/10/12/halloween-ends-make-people-angry/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-10-14",
+        "title": "I Know What You Did Last Summer Review: A Promising But Flawed First 4 Episodes",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/10/14/i-know-what-you-did-last-summer-2/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-10-18",
+        "title": "Halloween Kills: Director David Gordon Green Talks Fan Response To The Horrific Death of (spoiler)",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/10/18/halloween-kills-gordon-death/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-10-28",
+        "title": "Cobra Kai: Character Descriptions For Two Mysterious Season 5 Characters Revealed: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/10/28/cobra-kai-s4-new-characters/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-11-18",
+        "title": "Rick And Morty: Back To The Future’s Christopher Lloyd Describes His Dream To Crossover The Franchises: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/11/18/rick-and-morty-christopher-lloyd/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-12-01",
+        "title": "The Blacklist: A Masterfully Suspenseful Tale Of Lies, Love, And Loss",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/12/01/blacklist-master-suspense-tale/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-12-20",
+        "title": "Batman: The Long Halloween Part Two Review: Good Sequel, Disappointing Batman Film",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/12/20/the-long-halloween-part-two/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-12-22",
+        "title": "Smiling Friends Review: Adult Swim’s Latest Adult Animation Is Not Up To Par",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/12/22/smiling-friends-review/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2021-12-26",
+        "title": "Marvel Canon: The Incredible True Story Of Marvel TV In The MCU",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2021/12/26/marvel-incredible-true-story/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-01-03",
+        "title": "The Kingpin Speaks! Vincent D’Onofrio Explains How Daredevil Is MCU Canon",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/01/03/kingpin-daredevil-is-mcu-canon/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-01-08",
+        "title": "Echo Disney+ MCU TV Series Features Writers From The Punisher & Daredevil Season 3",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/01/08/echo-writers-punisher-daredevil/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-01-18",
+        "title": "Scream: Ranking All 7 Installments In The Legendary Horror Franchise",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/01/18/scream-ranking-7-installments/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-02-08",
+        "title": "Titans: This Legendary DC Villain [SPOILER] Has A Surprise Role In Season 4: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/02/08/titans-season-4-lex-luthor/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-02-18",
+        "title": "Texas Chainsaw Massacre Exclusive Interview: Director David Blue Garcia Discusses Leatherface’s Uniquely Terrifying Identity",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/02/18/interview-david-blue-garcia/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-02-19",
+        "title": "Texas Chainsaw Massacre: All 7 Timelines Explained",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/02/19/texas-chainsaw-massacre-7-time/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-07-31",
+        "title": "Green Lantern: Beware My Power: Producer Butch Lukic Talks Adam Strange, Hawkgirl, & Intergalactic War: Exclusive Interview",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/07/31/beware-my-power-butch-lukic/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-09-30",
+        "title": "Harley Quinn & Batman: Gotham’s Craziest New Romance Is Shocking & Sweet",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/09/30/harley-quinn-batman-new-romance/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-10-10",
+        "title": "Project Wolf Hunting: Director Kim Hong-Sun Talks Korean Inspiration & Realistic Violence In Exclusive Interview",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/10/10/project-wolf-hunting-interview/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-11-10",
+        "title": "Namor The Sub-Mariner: Villain, Hero, Or Anti-Hero?",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/11/10/namor-villain-hero/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-11-15",
+        "title": "Welcome To Derry: Exclusive Look At Casting & Shooting Of Pennywise Prequel",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/11/15/welcome-to-derry-details/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed",
+        "article_body_retrieval_status": "FULL_TEXT_RETRIEVED_VIA_EXA; no full text copied into repository"
+      },
+      {
+        "date": "2022-11-18",
+        "title": "The Penguin: Oswald Cobblepot Is Dealing With Family Tragedy and More Intriguing Character Details: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/11/18/the-penguin-series-details/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-11-25",
+        "title": "The Penguin: 2023 Filming Details For The Batman Spin-off And Working Title Revealed: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/11/25/the-penguin-filming-details/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-12-12",
+        "title": "The Walking Dead Rick and Michonne Spin-Off Production Secrets Revealed: Exclusive",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/12/12/rick-and-michonne-details/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-12-20",
+        "title": "Jason Todd: Red Hood Is One Of The Best DC Characters In Video Games",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/12/20/jason-todd-red-hood-dc-games/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-12-21",
+        "title": "The Secret History Of Jason Todd In The Classic DC Animated Universe",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2022/12/21/history-of-jason-todd/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2023-01-02",
+        "title": "MCU: Beyonder Rumored To Be The Kang Variant Villain Of Avengers 6",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2023/01/02/avengers-secret-wars-mcu-rumor/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2023-02-03",
+        "title": "The Legend Of Vox Machina Episodes 4-6 Review: Vampire Blades, Sphinx Songs, and Dastardly Dragons Make Delightful Television",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2023/02/03/the-legend-of-vox-machina-review-3/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2023-03-08",
+        "title": "The Punisher Returns In 2024: Jon Bernthal’s Frank Castle Makes Explosive MCU Debut In Daredevil: Born Again",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2023/03/08/the-punisher-jon-bernthal/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2023-05-25",
+        "title": "Momocon 2023 Brings Anime, Video Games, Music, Cosplay, Animation & More Together In Atlanta!",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2023/05/25/momocon-2023/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2024-01-08",
+        "title": "MOMOCON 2024 – Meet The Amazing Voices Of Wolverine, Ariel, Black Cat & Jasmine",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/01/08/momocon-2024-details-va-guest-list/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2024-01-22",
+        "title": "MCU – 6 TV Shows That Could Join The Marvel Cinematic Universe",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/01/22/6-tv-shows-that-could-join-mcu/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2024-01-22",
+        "title": "LIL DICKY – Penith (The DAVE Soundtrack) Is Finally Available",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/01/22/lil-dicky-penith-the-dave-soundtrack-is-finally-available/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2024-01-22",
+        "title": "CARDFIGHT!! VANGUARD DIVINEZ – Episode 2 ‘Fated Clash’ Review",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/01/22/cardfight-vanguard-divinez-review/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2024-01-29",
+        "title": "DAREDEVIL: BORN AGAIN – Bullseye Vs. Punisher…Who Would Win?",
+        "bylines": [
+          "Corbin Shanklin",
+          "Aaron Moorhead",
+          "Justin Benson"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/01/29/daredevil-bullseye-vs-punisher/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result; Muck Rack co-byline listing names Aaron Moorhead and Justin Benson",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2024-01-29",
+        "title": "THE PUNISHER – Ranking 4 Actors Who Played Castle In Live-Action",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/01/29/the-punisher-ranking/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2024-01-29",
+        "title": "WHITE TIGER – Get To Know The Hero Before They Join The MCU",
+        "bylines": [
+          "Corbin Shanklin",
+          "Aaron Moorhead",
+          "Justin Benson"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/01/29/white-tiger-get-to-know-the-hero/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result; Muck Rack co-byline listing names Aaron Moorhead and Justin Benson",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2024-01-29",
+        "title": "WONDER WOMAN – The Lasso Of Truth, Lies, & Beyond!",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/01/29/wonder-woman-the-lasso-beyond/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2024-02-01",
+        "title": "'LUKE CAGE' – Cancelled Season 3 Episode Titles Revealed",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/02/01/luke-cage-cancelled-season-3/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2024-03-13",
+        "title": "HALLOWEEN: 1978 Film Is The Foundation For Exciting New Horror TV Series",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed",
+        "article_body_retrieval_status": "FULL_TEXT_RETRIEVED_VIA_EXA; no full text copied into repository"
+      },
+      {
+        "date": "2024-03-14",
+        "title": "TEXAS CHAINSAW MASSACRE – 4 Theories About The Rumored Sequel",
+        "bylines": [
+          "Corbin Shanklin",
+          "Kim Henkel"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/03/14/texas-chainsaw-massacre-theories/",
+        "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result; Muck Rack co-byline listing also names Kim Henkel",
+        "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      }
+    ],
+    "limitations": [
+      "Muck Rack public listing pages 1–4 were inspected; page 5 and later returned login redirect or empty crawl.",
+      "The existing Crawl4AI runner was blocked by Cloudflare JS challenge on all four Muck Rack page probes.",
+      "Internet Archive CDX runner requests failed at DNS preflight for web.archive.org.",
+      "Publisher article pages are discoverable through indexed page content; direct live availability varies and has not been confirmed for every record.",
+      "Co-byline metadata should be reconciled against the Muck Rack listing and publisher page before final verification."
+    ]
+  },
+  "source_manifest": {
+    "schema_version": 1,
+    "publication": "The Illuminerdi",
+    "canonical_domain": "theilluminerdi.com",
+    "author_identity": "Corbin Shanklin",
+    "author_index": "https://muckrack.com/corbin-shanklin/articles",
+    "profile_url": "https://muckrack.com/corbin-shanklin",
+    "profile_reported_article_count": 347,
+    "enumeration_status": "partial",
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "pagination_limit": "Page 5 and later returned a Muck Rack login redirect or empty crawl response during this run.",
+    "entries": [
+      {
+        "title": "TEXAS CHAINSAW MASSACRE - 4 Theories About The Rumored Sequel",
+        "date": "2024-03-14",
+        "bylines": [
+          "Corbin Shanklin",
+          "Kim Henkel"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/03/14/texas-chainsaw-massacre-theories/",
+        "evidence": [
+          "https://muckrack.com/corbin-shanklin/articles"
+        ],
+        "status": "Muck Rack byline/index verified; publisher page retrieval not verified"
+      },
+      {
+        "title": "HALLOWEEN: 1978 Film Is The Foundation For Exciting New Horror TV Series",
+        "date": "2024-03-13",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+        "evidence": [
+          "https://muckrack.com/corbin-shanklin/articles",
+          "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/"
+        ],
+        "status": "Publisher page retrieved; date and Written By Corbin Shanklin confirmed on publisher page"
+      },
+      {
+        "title": "SCREAM VII: Neve Campbell Announces Return for Controversial Sequel",
+        "date": "2024-03-12",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/03/12/scream-vii-neve-campbell-returns/",
+        "evidence": [
+          "https://muckrack.com/corbin-shanklin/articles"
+        ],
+        "status": "Muck Rack byline/index verified; publisher page retrieval not verified"
+      },
+      {
+        "title": "SHADOWVERSE EVOLVE - Booster Set 'Flame of Laevateinn' Unleashes on Feb. 2",
+        "date": "2024-02-01",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/02/01/shadowverse-evolve-booster-february/",
+        "evidence": [
+          "https://muckrack.com/corbin-shanklin/articles"
+        ],
+        "status": "Muck Rack byline/index verified; publisher page retrieval not verified"
+      },
+      {
+        "title": "'LUKE CAGE' - Cancelled Season 3 Episode Titles Revealed",
+        "date": "2024-02-01",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/02/01/luke-cage-cancelled-season-3/",
+        "evidence": [
+          "https://muckrack.com/corbin-shanklin/articles"
+        ],
+        "status": "Muck Rack byline/index verified; publisher page retrieval not verified"
+      },
+      {
+        "title": "WHITE TIGER - Get To Know The Hero Before They Join The MCU",
+        "date": "2024-01-29",
+        "bylines": [
+          "Corbin Shanklin",
+          "Aaron Moorhead",
+          "Justin Benson"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://theilluminerdi.com/2024/01/29/white-tiger-get-to-know-the-hero/",
+        "evidence": [
+          "https://muckrack.com/corbin-shanklin/articles"
+        ],
+        "status": "Muck Rack co-byline/index verified; publisher page retrieval not verified"
+      }
+    ],
+    "notes": [
+      "This is an initial evidence manifest, not the complete 347-entry portfolio.",
+      "No article text has been copied into this repository; the manifest preserves metadata, attribution, source URLs and verification state.",
+      "Internet Archive CDX requests from the GitHub Actions runner failed at DNS preflight for web.archive.org, before an HTTP response.",
+      "The original publisher page for the March 13, 2024 Halloween article was retrievable through the web index and contained the full article and byline; this is a retrieval observation, not confirmation that the entire domain is currently online."
+    ],
+    "article_index_seed_count": 62,
+    "article_index_seed_path": "data/illuminerdi_article_index_seed.json",
+    "article_index_seed_csv": "data/illuminerdi_article_index_seed.csv",
+    "completeness": "PARTIAL — 62 indexed publisher-page byline records in the discovery seed; profile reports 347; full reconciliation remains open."
+  }
+}
