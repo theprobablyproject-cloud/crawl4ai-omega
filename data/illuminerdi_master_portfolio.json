@@ -5,14 +5,14 @@
   "author": "Corbin Shanklin",
   "snapshot_date": "2026-12-15",
   "profile_reported_credits": 347,
-  "enumerated_seed_records": 128,
-  "unique_canonical_urls": 128,
+  "enumerated_seed_records": 136,
+  "unique_canonical_urls": 136,
   "enumeration_progress_percent": null,
   "interpretation": "Muck Rack's 347 profile-reported total is a profile-wide total, not confirmed as The Illuminerdi-only; no valid publication-specific completion percentage can be calculated.",
   "year_distribution": {
     "2020": 17,
     "2021": 14,
-    "2022": 71,
+    "2022": 79,
     "2023": 15,
     "2024": 11
   },
@@ -86,8 +86,8 @@
     "domain": "theilluminerdi.com",
     "author": "Corbin Shanklin",
     "profile_reported_total": 347,
-    "records_in_this_seed": 128,
-    "completeness": "PARTIAL — 128 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–4 inspected; page 2 added 23, page 3 added 10, and page 4 added 33 unique records. Page 5 redirects to login; full profile enumeration remains incomplete.",
+    "records_in_this_seed": 136,
+    "completeness": "PARTIAL — 136 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–4 inspected; page 2 added 23, page 3 added 10, and page 4 added 41 unique records. Page 5 redirects to login; full profile enumeration remains incomplete.",
     "deduplication_key": "canonical_url",
     "records": [
       {
@@ -526,6 +526,50 @@
       },
       {
         "date": "2022-01-18",
+        "title": "Exciting New Report Slates Winston Duke For Bigger Role",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/18/black-panther-2-winston-duke/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-18",
+        "title": "Ghostface: All 11 Ghostface Killers From Scream Ranked",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/18/all-11-ghostface-scream-ranked/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-18",
+        "title": "Jared Leto Was Huge Inspiration For Newest Joker",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/18/batwoman-jared-leto-actor/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-18",
+        "title": "Marvel Confirms Ethan Hawke’s Obscure, Evil MCU Role",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/18/moon-knight-ethan-hawke-role/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-18",
         "title": "Scream: Ranking All 7 Installments In The Legendary Horror Franchise",
         "bylines": [
           "Corbin Shanklin"
@@ -534,6 +578,50 @@
         "canonical_url": "https://theilluminerdi.com/2022/01/18/scream-ranking-7-installments/",
         "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
         "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-01-20",
+        "title": "Doomsday Is Coming",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/20/superman-lois-202-review/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-20",
+        "title": "Naomi Season 1 Episode 2: “Unidentified Flying Object” Review - Thanagar To The Rescue",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/20/naomi-102-review/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-21",
+        "title": "Ivy Is An Evil Threat",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/21/batwoman-309-review-maker/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-21",
+        "title": "The Kryptonian Abomination Is Coming To Superman & Lois S2",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/21/doomsday-superman-lois-season-2/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
       },
       {
         "date": "2022-01-22",
