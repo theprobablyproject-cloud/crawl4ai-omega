@@ -1,8 +1,10 @@
 {
   "author_identity": "Corbin Shanklin",
-  "completed_jobs": [],
+  "completed_jobs": [
+    "domain-2020"
+  ],
   "end_year": 2026,
-  "job_index": 0,
+  "job_index": 1,
   "jobs": [
     {
       "from": "20200101",
@@ -83,7 +85,7 @@
     }
   ],
   "last_error": {
-    "job": "domain-2020",
+    "job": "domain-2021",
     "message": "<urlopen error [Errno 111] Connection refused>",
     "type": "URLError"
   },
@@ -24087,9 +24089,81 @@
       "original": "https://www.theilluminerdi.com/video-games/",
       "statuscode": "200",
       "timestamp": "20200412191639"
+    },
+    {
+      "digest": "3BWV7CS6KAJ5AUYOVHJIQMLKMHGOVV6S",
+      "length": "20405",
+      "mimetype": "text/html",
+      "original": "https://www.theilluminerdi.com/video-games/page/2/",
+      "statuscode": "200",
+      "timestamp": "20200417064733"
+    },
+    {
+      "digest": "M2PT5O4VKTUIPAVO5YP32HJYHDAV3HNX",
+      "length": "20221",
+      "mimetype": "text/html",
+      "original": "https://www.theilluminerdi.com/video-games/page/3/",
+      "statuscode": "200",
+      "timestamp": "20200412191822"
+    },
+    {
+      "digest": "WZMASFQLQL2VD22UFXR4H34YNFB34TWN",
+      "length": "1681",
+      "mimetype": "text/html",
+      "original": "https://www.theilluminerdi.com/wp-content/themes/Extra/core/admin/js/",
+      "statuscode": "200",
+      "timestamp": "20201208161334"
+    },
+    {
+      "digest": "CKLUJN54CO5HHWFZCLDSBDKQFS5HI5UH",
+      "length": "856",
+      "mimetype": "text/html",
+      "original": "http://www.theilluminerdi.com:80/wp-content/themes/Extra/images/",
+      "statuscode": "200",
+      "timestamp": "20200422190027"
+    },
+    {
+      "digest": "WJZXPGDI6CMWMIJZ572IPLGRTZN7M3OB",
+      "length": "1182",
+      "mimetype": "text/html",
+      "original": "http://www.theilluminerdi.com:80/wp-content/themes/Extra/includes/builder/images/",
+      "statuscode": "200",
+      "timestamp": "20200422190034"
+    },
+    {
+      "digest": "TZS6NWNKEGEWK2VSRIIRATFR7HA3EILP",
+      "length": "841",
+      "mimetype": "text/html",
+      "original": "http://www.theilluminerdi.com:80/wp-includes/js/mediaelement/",
+      "statuscode": "200",
+      "timestamp": "20200422190040"
+    },
+    {
+      "digest": "FFJMHMCXUHGQ6KAWQTGTYWSTPHFAICKF",
+      "length": "19377",
+      "mimetype": "text/html",
+      "original": "https://www.theilluminerdi.com/wrestling/",
+      "statuscode": "200",
+      "timestamp": "20200411014600"
+    },
+    {
+      "digest": "MOENFNG4BDAOS2OISCTF6WVFBH347V5J",
+      "length": "19757",
+      "mimetype": "text/html",
+      "original": "https://www.theilluminerdi.com/wrestling/page/2/",
+      "statuscode": "200",
+      "timestamp": "20200412191643"
+    },
+    {
+      "digest": "YG4CYYMBIOXKXQMQFDQLH34WX7NEUSUW",
+      "length": "19621",
+      "mimetype": "text/html",
+      "original": "https://www.theilluminerdi.com/wrestling/page/3/",
+      "statuscode": "200",
+      "timestamp": "20200412191715"
     }
   ],
-  "resume_key": "eJxLzs_VKclIzczJKc3NzEstSsnU1C_LTEnN101PzE0t1i9ITE_VN1IwMjAyMDAxNDK0NDQzNQMACFMRCA",
+  "resume_key": null,
   "schema_version": 1,
   "seen_capture_keys": [
     "http://www.theilluminerdi.com/tag/16-States/|20200805015405|GEP5U2F7LX2YY5IHKDN5RCIOLHWOBIDL",
@@ -24142,6 +24216,9 @@
     "http://www.theilluminerdi.com/tag/the-new-mutants/|20200423222407|SIUYE6KUQQICRA3SFGMRRJX6OQPYQESH",
     "http://www.theilluminerdi.com/tag/the-texas-chainsaw-massacre/|20200520222815|MF26PAY7ZXL2DTV6AP44JSSSHARSFJPZ",
     "http://www.theilluminerdi.com/tag/venom-2/|20200808171655|73WSKN25RWLSY7JY7FF7BDTYP4NK7MSG",
+    "http://www.theilluminerdi.com:80/wp-content/themes/Extra/images/|20200422190027|CKLUJN54CO5HHWFZCLDSBDKQFS5HI5UH",
+    "http://www.theilluminerdi.com:80/wp-content/themes/Extra/includes/builder/images/|20200422190034|WJZXPGDI6CMWMIJZ572IPLGRTZN7M3OB",
+    "http://www.theilluminerdi.com:80/wp-includes/js/mediaelement/|20200422190040|TZS6NWNKEGEWK2VSRIIRATFR7HA3EILP",
     "https://www.theilluminerdi.com/2019/09/24/arrow-spin-off-mistake/|20200315134203|57YJ6SIN54VHL6HROFWTDZ5XJC3C4VX5",
     "https://www.theilluminerdi.com/2019/09/25/day-shall-come-review-america/amp/|20200312054303|VC6QHHFWZYJY5OIXKAZ3F6B4PZYGMFLI",
     "https://www.theilluminerdi.com/2019/09/25/day-shall-come-review-america/|20200220041943|FIJKPBHJ7JP5K5VIMZ52CFCH4LO3Y6MU",
@@ -27090,7 +27167,13 @@
     "https://www.theilluminerdi.com/tv/page/3/|20200412191712|C47UEI5GGWMJ53DNG4ISHYLGJXOKC4WV",
     "https://www.theilluminerdi.com/tv/|20200412191633|WY5WY25OQNP3ENULSMZZRKC5QSIYMV6L",
     "https://www.theilluminerdi.com/uncategorized/|20200926091106|ZFBJFXFVIDKJNKPIZ4ZABNFYUX4WSGZH",
+    "https://www.theilluminerdi.com/video-games/page/2/|20200417064733|3BWV7CS6KAJ5AUYOVHJIQMLKMHGOVV6S",
+    "https://www.theilluminerdi.com/video-games/page/3/|20200412191822|M2PT5O4VKTUIPAVO5YP32HJYHDAV3HNX",
     "https://www.theilluminerdi.com/video-games/|20200412191639|4GZCFWDQIGOWXOT6FANMJTRD5GDERGP7",
+    "https://www.theilluminerdi.com/wp-content/themes/Extra/core/admin/js/|20201208161334|WZMASFQLQL2VD22UFXR4H34YNFB34TWN",
+    "https://www.theilluminerdi.com/wrestling/page/2/|20200412191643|MOENFNG4BDAOS2OISCTF6WVFBH347V5J",
+    "https://www.theilluminerdi.com/wrestling/page/3/|20200412191715|YG4CYYMBIOXKXQMQFDQLH34WX7NEUSUW",
+    "https://www.theilluminerdi.com/wrestling/|20200411014600|FFJMHMCXUHGQ6KAWQTGTYWSTPHFAICKF",
     "https://www.theilluminerdi.com/|20200125044216|ETA26GCVUDC4ZZS4JQRDKICSLQWAH2CZ"
   ],
   "start_year": 2020,
