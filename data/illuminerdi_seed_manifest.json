@@ -115,9 +115,9 @@
     "enumeration_progress_vs_profile_reported_total_percent": null,
     "linked_in_embedded_portfolio_links": "UNRESOLVED — two collections are described (2020–2023 and 2024), but exact destination hrefs were not exposed by public retrieval.",
     "latest_observed_validation_run": {
-      "run_number": 60,
-      "run_id": 49625389955,
-      "status": "in_progress"
+      "run_number": 65,
+      "run_id": 49626156931,
+      "status": "pending"
     },
     "prior_validation": {
       "run_number": 46,
@@ -131,14 +131,15 @@
       "status": "cancelled",
       "jobs_returned": 0
     },
-    "cross_run_checkpoint": "Verified by run 54; checkpoint and inventory committed to branch. CDX first page timed out and preserved a retryable error state.",
+    "cross_run_checkpoint": "VERIFIED by runs 54 and 60: checkpoint and inventory persisted to the feature branch after each bounded CDX attempt. Current checkpoint: job_index 0/11, zero captures, last error HTTP 503 Service Unavailable. Persistence is working; archive retrieval is not yet succeeding.",
     "backups": {
       "google_drive": [
-        "https://drive.google.com/file/d/1xflYxoB1PSeyQH69t5zsGeM6cs4Ct6zD/view",
-        "https://drive.google.com/file/d/1z1oiu5kJsPWf2RtAfyo8A0w8WUUnchub/view",
-        "https://drive.google.com/file/d/1KaMhFRtpMqRsPRxpQ3NF4x4AgXFc_m8i/view"
+        "https://drive.google.com/file/d/1-LqwoUw1GcsSOXsur5TArZCTIIqJ_SVj/view",
+        "https://drive.google.com/file/d/1T5kY-mNBGOXjpJsG7OD55k8gdFh-N6mP/view",
+        "https://drive.google.com/file/d/1M5ZZWTIv07b2-cF7V65RL21DbnLMw3Ju/view",
+        "https://drive.google.com/file/d/1-UTgzH8wOMcuec05f-KxNUmPwk_2GtT5/view"
       ],
-      "dropbox_paper": "https://www.dropbox.com/scl/fi/ktxolcbo3ikshf84w9qcm/The-Illuminerdi-Portfolio-Recovery-Master-Snapshot-Flight-04-2026-12-15.paper?rlkey=nxjl2nt3ar94d1bg2q76tb3vt&dl=0",
+      "dropbox_paper": "https://www.dropbox.com/scl/fi/2zm3spz6jrd3e3bssschg/The-Illuminerdi-Expanded-Portfolio-Master-Snapshot-85-Records-Flight-04-2026-12-15.paper?rlkey=swf18m2vbtjy21kugr8o4qze6&dl=0",
       "future_external_sync": "Not automated; these are dated snapshots."
     },
     "muck_rack_count_semantics": "Muck Rack help distinguishes licensed articles shown on profiles from total articles attributed in its database; total may include non-displayed articles due to licensing. The 347 profile-reported total is not confirmed as an Illuminerdi-only denominator. See https://help.muckrack.com/en/articles/8233204-manage-a-journalist-profile.",
@@ -181,14 +182,22 @@
         57
       ]
     },
-    "enumeration_note": "Muck Rack's 347 reported total is not confirmed as publication-specific. 85/347 is not a valid Illuminerdi completion percentage.",
+    "enumeration_note": "Muck Rack's 347 profile-reported total is not confirmed as The Illuminerdi-only. Do not calculate a publication-specific percentage.",
     "muckrack_pages_inspected": [
       1,
       2,
       3
     ],
     "page2_records_added": 23,
-    "linkedin_embedded_links": "UNRESOLVED — LinkedIn profile remains inaccessible; no guessed destination URLs."
+    "linkedin_embedded_links": "UNRESOLVED — LinkedIn profile inaccessible; no guessed destination URLs.",
+    "last_completed_validation_run": {
+      "run_number": 60,
+      "run_id": 49625389955,
+      "status": "success",
+      "tests": "passed",
+      "archive_step": "completed",
+      "checkpoint_persistence_step": "completed"
+    }
   },
   "records_in_seed": 85,
   "unique_canonical_urls": 85,
