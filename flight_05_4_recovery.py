@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Recover two named Illuminerdi pages from free Common Crawl WARC captures.
+
+Plaintext is held only in memory and sealed to the archive recipient public key.
+Only encrypted packages and non-sensitive verification metadata are written.
+"""
+from __future__ import annotations
+import argparse, base64, gzip, hashlib, json, os, re, time
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from shazam_warc_recovery import parse_warc_record, extract_html
+
+TARGETS = [
+  {
+    "id": "ILLUM-2022-11-15-WELCOME-TO-DERRY",
+    "title": "Welcome To Derry: Exclusive Look At Casting & Shooting Of Pennywise Prequel",
+    "url": "https://theilluminerdi.com/2022/11/15/welcome-to-derry-details/",
+    "index_urls": ["theilluminerdi.com/2022/11/15/welcome-to-derry-details/","www.theilluminerdi.com/2022/11/15/welcome-to-derry-details/"],
+    "collections": ["CC-MAIN-2022-49","CC-MAIN-2022-40","CC-MAIN-2023-06","CC-MAIN-2023-14"]
+  },
+  {
+    "id": "ILLUM-2024-03-13-HALLOWEEN-1978",
+    "title": "HALLOWEEN: 1978 Film Is The Foundation For Exciting New Horror TV Series",
+    "url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+    "index_urls": ["theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/","www.theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/"],
+    "collections": ["CC-MAIN-2024-14","CC-MAIN-2024-10","CC-MAIN-2024-18","CC-MAIN-2024-22"]
+  }
+]
+MAGIC=b"OMEGA-ARCHIVE-ENC-1\n"
+INFO=b"omega-illuminerdi-flight-05.4-two-article-recovery-v1"
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+def request_bytes(url, headers=None, timeout=45):
+    req=Request(url,headers={"User-Agent":"Omega-Illuminerdi-Recovery/1.0 (archive research)","Accept-Encoding":"identity",**(headers or {})})
+    with urlopen(req,timeout=timeout) as r: return r.status, dict(r.headers.items()), r.read()
+
+def find_capture(target):
+    errors=[]
+    for collection in target["collections"]:
+      for hostpath in target["index_urls"]:
+        params={"url":hostpath,"output":"json","matchType":"exact","filter":"status:200","fl":"url,timestamp,filename,offset,length,digest,status"}
+        try:
+          status,headers,body=request_bytes("https://index.commoncrawl.org/"+collection+"-index?"+urlencode(params),timeout=35)
+          if status != 200: errors.append(f"{collection}:{status}"); continue
+          rows=[]
+          for line in body.decode("utf-8","replace").splitlines():
+            try:
+              row=json.loads(line)
+              if row.get("status")=="200" and row.get("filename") and row.get("offset") and row.get("length"): rows.append(row)
+            except json.JSONDecodeError: pass
+          if rows:
+            rows.sort(key=lambda x:x.get("timestamp",""),reverse=True)
+            return rows[0], collection
+        except (HTTPError,URLError,TimeoutError,ValueError) as e:
+          errors.append(f"{collection}:{type(e).__name__}")
+        time.sleep(1.25)
+    raise RuntimeError("No exact 200 Common Crawl capture found; tried "+",".join(errors[-8:]))
+
+def encrypt(data, public_b64):
+    recipient=X25519PublicKey.from_public_bytes(base64.b64decode(public_b64.strip(),validate=True))
+    ephemeral=X25519PrivateKey.generate()
+    shared=ephemeral.exchange(recipient)
+    salt=os.urandom(16); nonce=os.urandom(12)
+    key=HKDF(algorithm=hashes.SHA256(),length=32,salt=salt,info=INFO).derive(shared)
+    eph=ephemeral.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)
+    header={"version":1,"algorithm":"X25519-HKDF-SHA256-AES-256-GCM","ephemeral_public_key_b64":base64.b64encode(eph).decode(),"salt_b64":base64.b64encode(salt).decode(),"nonce_b64":base64.b64encode(nonce).decode(),"context":"illuminerdi-flight-05.4"}
+    aad=json.dumps(header,sort_keys=True,separators=(",",":")).encode()
+    return MAGIC+aad+b"\n"+AESGCM(key).encrypt(nonce,data,aad)
+
+def recover(target,public_b64,outdir):
+    capture,collection=find_capture(target)
+    filename=capture["filename"]; offset=int(capture["offset"]); length=int(capture["length"])
+    url="https://data.commoncrawl.org/"+filename
+    status,headers,compressed=request_bytes(url,{"Range":f"bytes={offset}-{offset+length-1}"},timeout=60)
+    content_range=headers.get("Content-Range","")
+    if status!=206 or not content_range.startswith(f"bytes {offset}-{offset+length-1}/") or len(compressed)!=length:
+      raise ValueError("WARC byte-range response failed integrity checks")
+    parsed=parse_warc_record(compressed)
+    extracted=extract_html(parsed["html"],parsed["http_headers"].get("content-type",""))
+    body=extracted["article_text"]
+    title_source=(extracted["page_title"]+" "+extracted["h1"]).casefold()
+    title_ok=target["title"].casefold() in title_source
+    byline_ok=any(v.strip().casefold()=="corbin shanklin" for v in extracted["authors"])
+    warc_headers=parsed["warc_headers"]
+    target_ok=target["url"].rstrip("/") in warc_headers.get("warc-target-uri","").rstrip("/")
+    complete=all([warc_headers.get("warc-type","").lower()=="response",parsed["http_status"]==200,not warc_headers.get("warc-truncated"),parsed["http_length_matches"],title_ok,byline_ok,target_ok,extracted["article_container_seen"],len(body.split())>=100])
+    payload={
+      "schema_version":1,"record_id":target["id"],"target_url":target["url"],
+      "capture":{"collection":collection,"timestamp":capture.get("timestamp"),"index_url":capture.get("url"),"warc_filename":filename,"offset":offset,"length":length,"index_digest":capture.get("digest"),"http_status":parsed["http_status"],"content_range":content_range},
+      "source":{"warc_record_base64":base64.b64encode(parsed["warc_raw"]).decode(),"compressed_range_base64":base64.b64encode(compressed).decode(),"original_html_base64":base64.b64encode(parsed["html"]).decode()},
+      "article_text":body,
+      "verification":{"expected_title":target["title"],"page_title":extracted["page_title"],"h1":extracted["h1"],"visible_author_candidates":extracted["authors"],"title_verified":title_ok,"visible_byline_verified":byline_ok,"target_url_verified":target_ok,"article_container_seen":extracted["article_container_seen"],"warc_not_truncated":not bool(warc_headers.get("warc-truncated")),"http_content_length_matches":parsed["http_length_matches"],"word_count_whitespace":len(body.split()),"article_text_sha256":sha(body.encode("utf-8")),"original_html_sha256":sha(parsed["html"]),"warc_record_sha256":sha(parsed["warc_raw"]),"compressed_range_sha256":sha(compressed),"warc_payload_digest":warc_headers.get("warc-payload-digest"),"complete":complete}
+    }
+    sealed=encrypt(json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode(),public_b64)
+    outdir.mkdir(parents=True,exist_ok=True)
+    name=target["id"].lower()+".omega.enc"
+    (outdir/name).write_bytes(sealed)
+    meta={"record_id":target["id"],"title":target["title"],"url":target["url"],"status":"RECOVERED — COMPLETE" if complete else "RECOVERED — REVIEW REQUIRED","capture":payload["capture"],"verification":payload["verification"],"encrypted_file":name,"encrypted_file_sha256":sha(sealed),"plaintext_written_to_disk":False,"plaintext_in_logs":False}
+    return meta
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--output-dir",required=True); p.add_argument("--recipient-public-key",required=True)
+    a=p.parse_args(); public=Path(a.recipient_public_key).read_text().strip()
+    results=[]
+    for target in TARGETS:
+      try: results.append(recover(target,public,Path(a.output_dir)))
+      except Exception as e: results.append({"record_id":target["id"],"status":"BLOCKED","error_type":type(e).__name__,"error":str(e)[:300],"plaintext_written_to_disk":False})
+    Path(a.output_dir).mkdir(parents=True,exist_ok=True)
+    manifest={"mission":"Illuminerdi Flight 05.4 — Derry & Halloween","results":results,"spend_usd":0,"full_text_republication_rights":"NOT CLEARED"}
+    (Path(a.output_dir)/"flight-05-4-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+    print(json.dumps({"mission":manifest["mission"],"results":[{k:v for k,v in x.items() if k not in ("verification","capture")} for x in results],"spend_usd":0},indent=2))
+    return 0 if all(x.get("status")=="RECOVERED — COMPLETE" for x in results) else 1
+if __name__=="__main__": raise SystemExit(main())
