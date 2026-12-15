@@ -5,14 +5,14 @@
   "author": "Corbin Shanklin",
   "snapshot_date": "2026-12-15",
   "profile_reported_credits": 347,
-  "enumerated_seed_records": 113,
-  "unique_canonical_urls": 113,
+  "enumerated_seed_records": 123,
+  "unique_canonical_urls": 123,
   "enumeration_progress_percent": null,
   "interpretation": "Muck Rack's 347 profile-reported total is a profile-wide total, not confirmed as The Illuminerdi-only; no valid publication-specific completion percentage can be calculated.",
   "year_distribution": {
     "2020": 17,
     "2021": 14,
-    "2022": 56,
+    "2022": 66,
     "2023": 15,
     "2024": 11
   },
@@ -86,8 +86,8 @@
     "domain": "theilluminerdi.com",
     "author": "Corbin Shanklin",
     "profile_reported_total": 347,
-    "records_in_this_seed": 113,
-    "completeness": "PARTIAL — 113 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–4 inspected; page 2 added 23, page 3 added 10, and page 4 added 18 unique records. Full profile enumeration remains incomplete.",
+    "records_in_this_seed": 123,
+    "completeness": "PARTIAL — 123 distinct canonical The Illuminerdi URLs. Muck Rack pages 1–4 inspected; page 2 added 23, page 3 added 10, and page 4 added 28 unique records. Page 5 redirects to login; full profile enumeration remains incomplete.",
     "deduplication_key": "canonical_url",
     "records": [
       {
@@ -464,6 +464,116 @@
         "canonical_url": "https://theilluminerdi.com/2022/01/18/scream-ranking-7-installments/",
         "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
         "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      },
+      {
+        "date": "2022-01-22",
+        "title": "Don’t Miss This Sci-Fi Drama Miniseries",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/22/bolero-1-review-sci-fi-drama/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-26",
+        "title": "Euphoria Season 2 Episode 3 “Ruminations: Big And Little Bullies” Review: Wicked Smart, Chaotic Teen Drama Never Fails To Impress",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/26/euphoria-203-review/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-26",
+        "title": "Monstress #36 Review: Marjorie Liu's Steampunk Fantasy Comic Is Back With A Vengeance",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/26/monstress-36-review/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-26",
+        "title": "New Concept Posters Reveal City Of Evil Dead",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/26/evil-dead-rise-concept-posters/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-26",
+        "title": "Robin: 7 Amazing Versions Of The Boy Wonder In Live-Action",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/26/robin-7-amazing-versions/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-26",
+        "title": "Superman: 7 Versions Of The Man Of Steel In Live-Action",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/26/superman-7-versions-live-action/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-27",
+        "title": "Cobra Kai Season 5: Seven Characters Who Should Return For The Upcoming Season",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/27/cobra-kai-season-5-seven-cameos/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-29",
+        "title": "Arrowverse Doomsday Fakeout Flounders",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/29/superman-lois-203-review-fakeout/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-29",
+        "title": "Ranking All 7 Disney Live-Action Projects",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/29/star-wars-7-live-action-ranking/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
+      },
+      {
+        "date": "2022-01-29",
+        "title": "Who Is Naomie McDuffie?",
+        "bylines": [
+          "Corbin Shanklin"
+        ],
+        "publisher": "theilluminerdi.com",
+        "canonical_url": "https://www.theilluminerdi.com/2022/01/29/naomi-103-zero-to-sixty-review/",
+        "discovery_source": "Muck Rack author article index page 4; title, publication date and Corbin Shanklin byline visible; click-through resolved exact publisher URL",
+        "verification_status": "MUCK_RACK_LISTING_BYLINE_VERIFIED; publisher URL resolved; direct live publisher retrieval not confirmed"
       },
       {
         "date": "2022-02-08",
