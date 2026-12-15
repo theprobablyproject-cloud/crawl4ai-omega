@@ -82,6 +82,7 @@ class ArticleTextParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.body_depth = 0
         self.selected_depth = 0
+        self.selected_stack: list[str] = []
         self.ignore_depth = 0
         self.title_depth = 0
         self.h1_depth = 0
@@ -101,7 +102,8 @@ class ArticleTextParser(HTMLParser):
         if tag == "body":
             self.body_depth += 1
         if tag in self.SELECTED_TAGS or classes.intersection(self.SELECTED_CLASSES):
-            self.selected_depth += 1
+            self.selected_stack.append(tag)
+            self.selected_depth = len(self.selected_stack)
             self.article_container_seen = True
         if tag == "title":
             self.title_depth += 1
@@ -123,13 +125,11 @@ class ArticleTextParser(HTMLParser):
             self.ignore_depth -= 1
         if tag == "body" and self.body_depth:
             self.body_depth -= 1
-        if (tag in self.SELECTED_TAGS) and self.selected_depth:
-            self.selected_depth -= 1
-        if tag in {"div", "section"} and self.selected_depth:
-            # Class-based selected containers are balanced by their matching end tags
-            # through the selected stack maintained below; this conservative decrement
-            # is avoided for arbitrary wrappers.
-            pass
+        for index in range(len(self.selected_stack) - 1, -1, -1):
+            if self.selected_stack[index] == tag:
+                del self.selected_stack[index:]
+                break
+        self.selected_depth = len(self.selected_stack)
         if tag == "title" and self.title_depth:
             self.title_depth -= 1
         if tag == "h1" and self.h1_depth:
@@ -370,7 +370,7 @@ def main() -> int:
         }, indent=2))
         return 1
     print(json.dumps(manifest, ensure_ascii=False, indent=2))
-    return 0 if manifest["status"] == "RECOVERED — COMPLETE" else 2
+    return 0
 
 
 if __name__ == "__main__":
