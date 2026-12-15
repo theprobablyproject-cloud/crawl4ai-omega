@@ -53,3 +53,5 @@ A partial evidence-backed seed has been added:
 - `data/illuminerdi_article_index_seed.csv`
 
 The seed currently contains 62 distinct canonical publisher URLs with title, publication date, exact byline evidence from indexed original publisher content, and verification status. It is not the complete portfolio and does not represent all 347 records reported by Muck Rack. The Muck Rack listing crawler was tested through the existing Crawl4AI orchestrator but Cloudflare's JavaScript challenge blocked all four public page requests. Exa's indexed original publisher content provided an independent route to the 62-record seed.
+
+Three sample publisher articles have also had their full text extracted successfully through the indexed page retrieval route: the March 13, 2024 Halloween article, the November 15, 2022 Welcome To Derry article, and the August 11, 2020 Shazam 2 article. Their full texts are not copied into this repository; the index preserves canonical URLs, title, date, byline and retrieval status.
