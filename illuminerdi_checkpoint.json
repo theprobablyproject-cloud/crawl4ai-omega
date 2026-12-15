@@ -84,8 +84,8 @@
   ],
   "last_error": {
     "job": "domain-2020",
-    "message": "The read operation timed out",
-    "type": "TimeoutError"
+    "message": "HTTP Error 503: Service Unavailable",
+    "type": "HTTPError"
   },
   "records": [],
   "resume_key": null,
