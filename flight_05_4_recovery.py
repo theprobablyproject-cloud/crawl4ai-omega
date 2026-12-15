@@ -119,7 +119,7 @@ def extract_article_body(html, content_type):
     parser = ArticleBodyParser()
     parser.feed(html.decode(charset, "replace"))
     parser.close()
-    raw = "".join(parser.parts)
+    raw = " ".join(parser.parts)
     body = re.sub(r"[ \t]+", " ", raw)
     body = re.sub(r" *\n+ *", "\n", body).strip()
     return {
