@@ -51,6 +51,34 @@
       "url": "https://theilluminerdi.com/2023/01/29/the-last-of-us-episode-2-review/",
       "http_status": 504,
       "outcome": "GATEWAY_TIMEOUT_INCONCLUSIVE"
+    },
+    {
+      "label": "Black Adam scripted scenes 2020",
+      "collection": "CC-MAIN-2020-50",
+      "url": "https://theilluminerdi.com/2020/04/07/sneak-peek-scenes-black-adam/",
+      "http_status": 504,
+      "outcome": "GATEWAY_TIMEOUT_INCONCLUSIVE"
+    },
+    {
+      "label": "Man-Wolf Gravity Falls 2020",
+      "collection": "CC-MAIN-2020-50",
+      "url": "https://theilluminerdi.com/2020/04/11/man-wolf-gravity-falls-sumc/",
+      "http_status": 504,
+      "outcome": "GATEWAY_TIMEOUT_INCONCLUSIVE"
+    },
+    {
+      "label": "JSA spin-off 2020",
+      "collection": "CC-MAIN-2020-50",
+      "url": "https://theilluminerdi.com/2020/05/21/jsa-wb-spin-off-film/",
+      "http_status": 504,
+      "outcome": "GATEWAY_TIMEOUT_INCONCLUSIVE"
+    },
+    {
+      "label": "Followed review 2020",
+      "collection": "CC-MAIN-2020-50",
+      "url": "https://theilluminerdi.com/2020/06/21/followed-review/",
+      "http_status": 504,
+      "outcome": "GATEWAY_TIMEOUT_INCONCLUSIVE"
     }
   ],
   "recovered_capture": {
@@ -78,6 +106,7 @@
     "The 2020-50 WARC response is an archived publisher-page capture and provides independent body and byline evidence.",
     "The Shazam 2 article was already one of three distinct full-body recoveries; this adds an independent archive source, not a fourth unique article.",
     "A no-capture result applies only to the tested collection and exact URL. HTTP 504 is inconclusive.",
-    "No article body text is copied into this evidence file."
+    "No article body text is copied into this evidence file.",
+    "Four additional 2020 exact-URL checks in CC-MAIN-2020-50 returned HTTP 504 gateway timeouts. These are inconclusive and are not counted as no-capture results."
   ]
 }
