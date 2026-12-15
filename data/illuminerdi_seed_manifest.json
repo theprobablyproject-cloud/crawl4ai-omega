@@ -134,9 +134,9 @@
     "cross_run_checkpoint": "Orchestrator workflow updated to attempt one CDX page on same-repository PR synchronize and commit checkpoint/inventory to the feature branch. First run still pending; not yet verified.",
     "backups": {
       "google_drive": [
-        "https://drive.google.com/file/d/1fb2uy0glj-CNciWatGwFA_yyMHCTz2Ip/view",
-        "https://drive.google.com/file/d/1Ggy-rrJdLji2TbPDtIk919FGs6nwHfNU/view",
-        "https://drive.google.com/file/d/1USkAyUSRKG1dKujDt2lWdinc3uGRIVFH/view"
+        "https://drive.google.com/file/d/1xflYxoB1PSeyQH69t5zsGeM6cs4Ct6zD/view",
+        "https://drive.google.com/file/d/1z1oiu5kJsPWf2RtAfyo8A0w8WUUnchub/view",
+        "https://drive.google.com/file/d/1KaMhFRtpMqRsPRxpQ3NF4x4AgXFc_m8i/view"
       ],
       "dropbox_paper": "https://www.dropbox.com/scl/fi/ktxolcbo3ikshf84w9qcm/The-Illuminerdi-Portfolio-Recovery-Master-Snapshot-Flight-04-2026-12-15.paper?rlkey=nxjl2nt3ar94d1bg2q76tb3vt&dl=0",
       "future_external_sync": "Not automated; these are dated snapshots."
