@@ -61,7 +61,8 @@
       "publisher": "theilluminerdi.com",
       "canonical_url": "https://theilluminerdi.com/2020/08/11/shazam-2-filming-spring-2021/",
       "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
-      "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed",
+      "article_body_retrieval_status": "FULL_TEXT_RETRIEVED_VIA_EXA; no full text copied into repository"
     },
     {
       "date": "2020-08-18",
@@ -468,7 +469,8 @@
       "publisher": "theilluminerdi.com",
       "canonical_url": "https://theilluminerdi.com/2022/11/15/welcome-to-derry-details/",
       "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
-      "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed",
+      "article_body_retrieval_status": "FULL_TEXT_RETRIEVED_VIA_EXA; no full text copied into repository"
     },
     {
       "date": "2022-11-18",
@@ -681,7 +683,8 @@
       "publisher": "theilluminerdi.com",
       "canonical_url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
       "discovery_source": "Original publisher page content indexed by Exa search; exact 'Written By Corbin Shanklin' text present in retrieved result",
-      "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed"
+      "verification_status": "BYLINE_INDEX_VERIFIED; direct live retrieval not yet independently confirmed",
+      "article_body_retrieval_status": "FULL_TEXT_RETRIEVED_VIA_EXA; no full text copied into repository"
     },
     {
       "date": "2024-03-14",
