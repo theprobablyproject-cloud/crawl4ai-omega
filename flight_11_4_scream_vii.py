@@ -21,7 +21,7 @@ TARGET = {
     "collections": [
         "CC-MAIN-2024-22", "CC-MAIN-2024-18", "CC-MAIN-2024-14",
         "CC-MAIN-2024-10", "CC-MAIN-2024-06", "CC-MAIN-2024-03",
-        "CC-MAIN-2023-50", "CC-MAIN-2023- c",
+        "CC-MAIN-2023-50", "CC-MAIN-2023-40",
     ],
 }
 
