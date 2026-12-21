@@ -131,6 +131,7 @@ jobs:
           retention-days: 30
 
       - name: Recover Shadowverse Evolve article from exact Common Crawl WARC capture
+        id: shadowverse_recovery
         if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
         continue-on-error: true
         run: |
@@ -144,6 +145,25 @@ jobs:
         with:
           name: illuminerdi-flight-11-6-shadowverse-evolve-${{ github.sha }}
           path: ${{ runner.temp }}/omega-shadowverse-evolve/
+          if-no-files-found: error
+          retention-days: 30
+
+      # Fallback to a distinct, Muck Rack-verified target only if Shadowverse has no complete capture.
+      - name: Recover Luke Cage Season 3 article as Flight 11.7 fallback
+        id: luke_cage_recovery
+        if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' && steps.shadowverse_recovery.outcome == 'failure' }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/omega-luke-cage"
+          python flight_11_7_luke_cage.py --output-dir "${RUNNER_TEMP}/omega-luke-cage" --recipient-public-key data/omega_archive_public_key.b64
+
+      - name: Upload encrypted Flight 11.7 Luke Cage fallback package
+        if: ${{ always() && steps.luke_cage_recovery.outcome != 'skipped' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: illuminerdi-flight-11-7-luke-cage-${{ github.sha }}
+          path: ${{ runner.temp }}/omega-luke-cage/
           if-no-files-found: error
           retention-days: 30
 
