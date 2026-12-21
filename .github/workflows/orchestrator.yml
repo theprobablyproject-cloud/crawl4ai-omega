@@ -64,14 +64,14 @@ jobs:
           python -m unittest discover -s tests -v
 
       - name: Recover Shazam 2 WARC range and encrypt it for private handoff
-        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false
         run: |
           set -euo pipefail
           mkdir -p "${RUNNER_TEMP}/omega-shazam2"
           python shazam_warc_recovery.py --output-dir "${RUNNER_TEMP}/omega-shazam2" --recipient-public-key data/omega_archive_public_key.b64
 
       - name: Upload encrypted Shazam 2 recovery package
-        if: ${{ success() && github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: illuminerdi-shazam2-encrypted-${{ github.sha }}
@@ -80,7 +80,7 @@ jobs:
           retention-days: 30
 
       - name: Recover Derry and Halloween WARC captures and encrypt for private handoff
-        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -88,7 +88,7 @@ jobs:
           python flight_05_4_recovery.py --output-dir "${RUNNER_TEMP}/omega-illuminerdi-05-4" --recipient-public-key data/omega_archive_public_key.b64
 
       - name: Upload encrypted Flight 05.4 recovery packages
-        if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: illuminerdi-flight-05-4-encrypted-${{ github.sha }}
@@ -97,7 +97,7 @@ jobs:
           retention-days: 30
 
       - name: Recover Scream VII from exact Common Crawl WARC capture
-        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -105,11 +105,28 @@ jobs:
           python flight_11_4_scream_vii.py --output-dir "${RUNNER_TEMP}/omega-scream-vii" --recipient-public-key data/omega_archive_public_key.b64
 
       - name: Upload encrypted Scream VII recovery package and manifest
-        if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: illuminerdi-flight-11-4-scream-vii-${{ github.sha }}
           path: ${{ runner.temp }}/omega-scream-vii/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Recover The Strangers article from exact Common Crawl WARC capture
+        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/omega-the-strangers"
+          python flight_11_5_the_strangers.py --output-dir "${RUNNER_TEMP}/omega-the-strangers" --recipient-public-key data/omega_archive_public_key.b64
+
+      - name: Upload encrypted The Strangers recovery package and manifest
+        if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: illuminerdi-flight-11-5-the-strangers-${{ github.sha }}
+          path: ${{ runner.temp }}/omega-the-strangers/
           if-no-files-found: error
           retention-days: 30
 
