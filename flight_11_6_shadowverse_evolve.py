@@ -1,9 +1,29 @@
 #!/usr/bin/env python3
 """Flight 11.6 — recover the Shadowverse Evolve Illuminerdi article."""
 from __future__ import annotations
-import argparse, json
+import argparse, json, time
+from urllib.error import URLError
+import http.client
+import flight_05_4_recovery as recovery
 from pathlib import Path
 from flight_05_4_recovery import recover
+
+# Common Crawl occasionally closes index connections without an HTTP response.
+# Retry transient connection failures instead of abandoning the first endpoint.
+_original_request_bytes = recovery.request_bytes
+def _request_bytes_with_retry(url, headers=None, timeout=45):
+    last_error = None
+    for attempt in range(5):
+        try:
+            return _original_request_bytes(url, headers=headers, timeout=timeout)
+        except (OSError, URLError, TimeoutError, http.client.HTTPException) as exc:
+            last_error = exc
+            if attempt == 4:
+                raise
+            time.sleep(2 ** attempt)
+    raise last_error
+
+recovery.request_bytes = _request_bytes_with_retry
 
 TARGET = {
     "id": "ILLUM-2024-02-01-SHADOWVERSE-EVOLVE",
@@ -14,7 +34,7 @@ TARGET = {
         "www.theilluminerdi.com/2024/02/01/shadowverse-evolve-booster-february/",
     ],
     "collections": [
-        "CC-MAIN-2024-18", "CC-MAIN-2024-14", "CC-MAIN-2024-10",
+        "CC-MAIN-2024-22", "CC-MAIN-2024-18", "CC-MAIN-2024-14", "CC-MAIN-2024-10",
         "CC-MAIN-2024-05", "CC-MAIN-2023-50", "CC-MAIN-2023-40",
         "CC-MAIN-2023-30", "CC-MAIN-2023-23", "CC-MAIN-2023-14",
         "CC-MAIN-2023-06",
