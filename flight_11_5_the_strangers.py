@@ -60,7 +60,7 @@ def main() -> int:
     }
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "flight-11-5-the-strangers-manifest.json").write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     print(json.dumps({
         "mission": manifest["mission"],
