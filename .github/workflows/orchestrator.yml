@@ -22,7 +22,7 @@ permissions:
   issues: read
 
 concurrency:
-  group: omega-orchestrator
+  group: omega-orchestrator-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
