@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Flight 11.6 — recover the Shadowverse Evolve Illuminerdi article."""
+# Retry policy hardened after the first Common Crawl connection reset.
 from __future__ import annotations
 import argparse, json, time
 from urllib.error import URLError
