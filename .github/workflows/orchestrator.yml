@@ -132,7 +132,7 @@ jobs:
 
       - name: Recover Shadowverse Evolve article from exact Common Crawl WARC capture
         id: shadowverse_recovery
-        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false # Flight 11.6 paused by Omega Forge; retain code/history, do not retry in this flight.
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -140,7 +140,7 @@ jobs:
           python flight_11_6_shadowverse_evolve.py --output-dir "${RUNNER_TEMP}/omega-shadowverse-evolve" --recipient-public-key data/omega_archive_public_key.b64
 
       - name: Upload encrypted Shadowverse Evolve recovery package and manifest
-        if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false # Shadowverse is paused; no new artifact expected.
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: illuminerdi-flight-11-6-shadowverse-evolve-${{ github.sha }}
@@ -148,10 +148,10 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      # Fallback to a distinct, Muck Rack-verified target only if Shadowverse has no complete capture.
+      # Flight 11.7: proceed directly to the distinct, Muck Rack-verified Luke Cage target; Shadowverse is paused.
       - name: Recover Luke Cage Season 3 article as Flight 11.7 fallback
         id: luke_cage_recovery
-        if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' && steps.shadowverse_recovery.outcome == 'failure' }}
+        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
         continue-on-error: true
         run: |
           set -euo pipefail
