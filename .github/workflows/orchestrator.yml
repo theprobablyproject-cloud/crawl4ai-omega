@@ -114,7 +114,7 @@ jobs:
           retention-days: 30
 
       - name: Recover The Strangers article from exact Common Crawl WARC capture
-        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false # Flight 11.5 was executed in its own queued run; prevent duplicate retries.
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -122,11 +122,28 @@ jobs:
           python flight_11_5_the_strangers.py --output-dir "${RUNNER_TEMP}/omega-the-strangers" --recipient-public-key data/omega_archive_public_key.b64
 
       - name: Upload encrypted The Strangers recovery package and manifest
-        if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false # Flight 11.5 artifact was handled by its own run.
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: illuminerdi-flight-11-5-the-strangers-${{ github.sha }}
           path: ${{ runner.temp }}/omega-the-strangers/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Recover Shadowverse Evolve article from exact Common Crawl WARC capture
+        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/omega-shadowverse-evolve"
+          python flight_11_6_shadowverse_evolve.py --output-dir "${RUNNER_TEMP}/omega-shadowverse-evolve" --recipient-public-key data/omega_archive_public_key.b64
+
+      - name: Upload encrypted Shadowverse Evolve recovery package and manifest
+        if: ${{ always() && github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: illuminerdi-flight-11-6-shadowverse-evolve-${{ github.sha }}
+          path: ${{ runner.temp }}/omega-shadowverse-evolve/
           if-no-files-found: error
           retention-days: 30
 
