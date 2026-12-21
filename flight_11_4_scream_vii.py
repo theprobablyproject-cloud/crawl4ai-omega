@@ -19,9 +19,13 @@ TARGET = {
         "www.theilluminerdi.com/2024/03/12/scream-vii-neve-campbell-returns/",
     ],
     "collections": [
-        "CC-MAIN-2024-22", "CC-MAIN-2024-18", "CC-MAIN-2024-14",
-        "CC-MAIN-2024-10", "CC-MAIN-2024-06", "CC-MAIN-2024-03",
-        "CC-MAIN-2023-50", "CC-MAIN-2023-40",
+        "CC-MAIN-2025-47", "CC-MAIN-2025-43", "CC-MAIN-2025-38", "CC-MAIN-2025-33",
+        "CC-MAIN-2025-30", "CC-MAIN-2025-26", "CC-MAIN-2025-21", "CC-MAIN-2025-18",
+        "CC-MAIN-2025-13", "CC-MAIN-2025-08", "CC-MAIN-2025-05",
+        "CC-MAIN-2024-51", "CC-MAIN-2024-46", "CC-MAIN-2024-42", "CC-MAIN-2024-38",
+        "CC-MAIN-2024-33", "CC-MAIN-2024-30", "CC-MAIN-2024-26", "CC-MAIN-2024-22",
+        "CC-MAIN-2024-18", "CC-MAIN-2024-14", "CC-MAIN-2024-10", "CC-MAIN-2024-06",
+        "CC-MAIN-2024-03", "CC-MAIN-2023-50", "CC-MAIN-2023-40",
     ],
 }
 
