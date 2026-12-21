@@ -96,13 +96,6 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Run one bounded Illuminerdi archive discovery page
-        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          python archive_discovery.py --start-year 2020 --end-year 2026 --max-pages 3
-
       - name: Recover Scream VII from exact Common Crawl WARC capture
         if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
         continue-on-error: true
@@ -133,6 +126,7 @@ jobs:
           python issue_request.py
 
       - name: Run bounded crawl batch
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'issues' }}
         env:
           URLS_JSON: ${{ inputs.urls_json || steps.issue_request.outputs.urls_json || '["https://example.com","https://www.iana.org/domains/reserved"]' }}
           CONCURRENCY: ${{ inputs.concurrency || steps.issue_request.outputs.concurrency || '2' }}
