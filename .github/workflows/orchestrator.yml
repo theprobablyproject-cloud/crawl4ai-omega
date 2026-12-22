@@ -170,7 +170,7 @@ jobs:
       # Flight 12.1: new Muck Rack-verified target; diagnostic control first, then White Tiger.
       - name: Diagnose Common Crawl discovery and recover White Tiger
         id: white_tiger_recovery
-        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: false # Flight 11.7 explicitly paused; preserve prior history and do not retry.
         continue-on-error: true
         run: |
           set -euo pipefail
