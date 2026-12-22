@@ -189,7 +189,7 @@ jobs:
       # Flight 13.1: fresh Muck Rack-verified article; exact archive lookup and independent private recovery.
       - name: Recover The Punisher anti-heroes article as Flight 13.1
         id: punisher_antiheroes_recovery
-        if: ${{ github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize' || github.event.action == 'reopened') }}
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'omega/illuminerdy-recovery-engine-v1' && (github.event.action == 'opened' || github.event.action == 'synchronize' || github.event.action == 'reopened') }}
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -202,6 +202,25 @@ jobs:
         with:
           name: illuminerdi-flight-13-1-punisher-antiheroes-${{ github.sha }}
           path: ${{ runner.temp }}/omega-punisher-antiheroes/
+          if-no-files-found: error
+          retention-days: 30
+
+      # Flight 14.1: fresh Muck Rack-verified Bullseye vs. Punisher article.
+      - name: Recover Born Again Bullseye vs. Punisher article as Flight 14.1
+        id: bullseye_punisher_recovery
+        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'omega/flight-14-bullseye-punisher' && (github.event.action == 'opened' || github.event.action == 'synchronize' || github.event.action == 'reopened') }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/omega-bullseye-punisher"
+          python flight_14_1_bullseye_punisher.py --output-dir "${RUNNER_TEMP}/omega-bullseye-punisher" --recipient-public-key data/omega_archive_public_key.b64
+
+      - name: Upload encrypted Flight 14.1 recovery package and diagnostic manifest
+        if: ${{ always() && steps.bullseye_punisher_recovery.outcome != 'skipped' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: illuminerdi-flight-14-1-bullseye-punisher-${{ github.sha }}
+          path: ${{ runner.temp }}/omega-bullseye-punisher/
           if-no-files-found: error
           retention-days: 30
 
