@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "mission": "Illuminerdi Flight 11.3 — Verified Precedent Reconciliation",
+  "recorded_at": "2026-12-21",
+  "status": "THREE COMPLETE ARTICLE RECOVERIES CONFIRMED; NEXT TARGET REMAINS OPEN",
+  "supersedes": "Flight 11.2's provisional assessment of the three centerpiece articles. Flight 11.2's caution was based on incomplete inspection of the private Notion archive.",
+  "verified_recovery_precedents": [
+    {
+      "title": "Shazam 2 Looks To Start Filming Spring 2021: Exclusive",
+      "date": "2020-08-11",
+      "byline": "Corbin Shanklin",
+      "status": "RECOVERED — COMPLETE",
+      "private_copy": "https://app.notion.com/p/43726e12f4ec8178b154e7c6a98c554a",
+      "body_words": 377,
+      "paragraphs": 5,
+      "body_sha256": "48682835499828def159f24395715034f42e68318b099ae2264d6c6081e6077a",
+      "method": "Common Crawl CC-MAIN-2020-50 exact WARC capture; free anonymous HTTPS Range request; WARC decompression and HTTP response checks; encrypted preservation; decryption and independent hash verification.",
+      "workflow_run": 49639588520,
+      "cost_usd": 0
+    },
+    {
+      "title": "Welcome To Derry: Exclusive Look At Casting & Shooting Of Pennywise Prequel",
+      "date": "2022-11-15",
+      "byline": "Corbin Shanklin",
+      "status": "RECOVERED — COMPLETE",
+      "private_copy": "https://app.notion.com/p/43726e12f4ec816f89cfda8804d59377",
+      "body_words": 853,
+      "paragraphs": 19,
+      "body_sha256": "4572b605c8b9712d24ea8c13ece39120a838c5496e4a3cb6e50b5165065034b8",
+      "method": "Common Crawl CC-MAIN-2022-49 exact WARC capture; free anonymous HTTPS Range request; WARC/HTTP/HTML validation; body-only parser; encrypted preservation; decryption and independent hash verification.",
+      "workflow_run": 49644035639,
+      "cost_usd": 0
+    },
+    {
+      "title": "HALLOWEEN: 1978 Film Is The Foundation For Exciting New Horror TV Series",
+      "date": "2024-03-13",
+      "byline": "Corbin Shanklin",
+      "status": "RECOVERED — COMPLETE",
+      "private_copy": "https://app.notion.com/p/43726e12f4ec8183b3aec59bc1dbe738",
+      "body_words": 954,
+      "paragraphs": 18,
+      "body_sha256": "9c69115063cc8265adf91f5fd7eb443b6cd320a0dfc224b71d8ae61be9bb262f",
+      "method": "Common Crawl CC-MAIN-2024-22 verified exact WARC capture; free anonymous HTTPS Range request; WARC/HTTP/HTML validation; Elementor article-body parser; encrypted preservation; decryption and independent hash verification.",
+      "workflow_run": 49644035639,
+      "cost_usd": 0
+    }
+  ],
+  "validated_repeatable_method": [
+    "Locate exact URL in Common Crawl CDXJ index or use previously verified exact capture coordinates.",
+    "Retrieve only the WARC record with an anonymous HTTPS byte-range GET from data.commoncrawl.org.",
+    "Validate HTTP 206 transport, WARC response record, embedded original HTTP 200, expected target URL, no truncation, and byte/content-length consistency.",
+    "Extract the visible publisher byline and article-body container; support the site's actual layout, including Elementor when present.",
+    "Calculate article-body word/character counts and SHA-256 from the extracted text; separately hash source HTML, WARC record, and compressed range.",
+    "Encrypt source materials for private preservation; never place plaintext article text or private keys in public repository commits or workflow logs.",
+    "Decrypt and independently compare the source package, HTML, WARC bytes, body hashes, title, byline, and completeness; save full text in a private Notion recovery copy.",
+    "Keep republication rights separate from recovery: full-text copies remain private until rights are cleared."
+  ],
+  "what_this_proves": "The recovery mechanism is real, repeatable across three articles from three different Common Crawl collections and dates, and previously ran for $0.00 using GitHub Actions plus Common Crawl's free anonymous archive access. The earlier 18-word Derry fragment and metadata-only Halloween statuses were superseded by later complete Flight 05.4 recoveries.",
+  "remaining_uncertainty": [
+    "The user's reported ten recovered articles still need reconciliation against their individual private recovery copies and source manifests; three complete examples are confirmed here.",
+    "Scream VII remains an active target; no complete capture or body has yet been found.",
+    "Do not count Muck Rack snippets, search-result excerpts, or secondary-publication reproductions as complete original article recovery."
+  ],
+  "safeguards": {
+    "spend_usd": 0,
+    "new_paid_or_metered_services": false,
+    "production_site_changes": false,
+    "public_full_text_publication": false,
+    "private_keys_committed": false,
+    "preservation_additive_only": true
+  },
+  "next_flight": "Apply the validated Common Crawl WARC retrieval workflow to Scream VII and, in parallel, reconcile the ten-article inventory against private Notion copies and encrypted source packages."
+}

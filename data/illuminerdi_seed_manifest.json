@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "publication": "The Illuminerdi",
+  "canonical_domain": "theilluminerdi.com",
+  "author_identity": "Corbin Shanklin",
+  "author_index": "https://muckrack.com/corbin-shanklin/articles",
+  "profile_url": "https://muckrack.com/corbin-shanklin",
+  "profile_reported_article_count": 347,
+  "enumeration_status": "partial",
+  "pages_inspected": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "pagination_limit": "Page 5 and later returned a Muck Rack login redirect or empty crawl response during this run.",
+  "entries": [
+    {
+      "title": "TEXAS CHAINSAW MASSACRE - 4 Theories About The Rumored Sequel",
+      "date": "2024-03-14",
+      "bylines": [
+        "Corbin Shanklin",
+        "Kim Henkel"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://theilluminerdi.com/2024/03/14/texas-chainsaw-massacre-theories/",
+      "evidence": [
+        "https://muckrack.com/corbin-shanklin/articles"
+      ],
+      "status": "Muck Rack byline/index verified; publisher page retrieval not verified"
+    },
+    {
+      "title": "HALLOWEEN: 1978 Film Is The Foundation For Exciting New Horror TV Series",
+      "date": "2024-03-13",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+      "evidence": [
+        "https://muckrack.com/corbin-shanklin/articles",
+        "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/"
+      ],
+      "status": "Publisher page retrieved; date and Written By Corbin Shanklin confirmed on publisher page"
+    },
+    {
+      "title": "SCREAM VII: Neve Campbell Announces Return for Controversial Sequel",
+      "date": "2024-03-12",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://theilluminerdi.com/2024/03/12/scream-vii-neve-campbell-returns/",
+      "evidence": [
+        "https://muckrack.com/corbin-shanklin/articles"
+      ],
+      "status": "Muck Rack byline/index verified; publisher page retrieval not verified"
+    },
+    {
+      "title": "SHADOWVERSE EVOLVE - Booster Set 'Flame of Laevateinn' Unleashes on Feb. 2",
+      "date": "2024-02-01",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://theilluminerdi.com/2024/02/01/shadowverse-evolve-booster-february/",
+      "evidence": [
+        "https://muckrack.com/corbin-shanklin/articles"
+      ],
+      "status": "Muck Rack byline/index verified; publisher page retrieval not verified"
+    },
+    {
+      "title": "'LUKE CAGE' - Cancelled Season 3 Episode Titles Revealed",
+      "date": "2024-02-01",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://theilluminerdi.com/2024/02/01/luke-cage-cancelled-season-3/",
+      "evidence": [
+        "https://muckrack.com/corbin-shanklin/articles"
+      ],
+      "status": "Muck Rack byline/index verified; publisher page retrieval not verified"
+    },
+    {
+      "title": "WHITE TIGER - Get To Know The Hero Before They Join The MCU",
+      "date": "2024-01-29",
+      "bylines": [
+        "Corbin Shanklin",
+        "Aaron Moorhead",
+        "Justin Benson"
+      ],
+      "publisher": "theilluminerdi.com",
+      "canonical_url": "https://theilluminerdi.com/2024/01/29/white-tiger-get-to-know-the-hero/",
+      "evidence": [
+        "https://muckrack.com/corbin-shanklin/articles"
+      ],
+      "status": "Muck Rack co-byline/index verified; publisher page retrieval not verified"
+    }
+  ],
+  "notes": [
+    "This is an initial evidence manifest, not the complete 347-entry portfolio.",
+    "No article text has been copied into this repository; the manifest preserves metadata, attribution, source URLs and verification state.",
+    "Internet Archive CDX requests from the GitHub Actions runner failed at DNS preflight for web.archive.org, before an HTTP response.",
+    "The original publisher page for the March 13, 2024 Halloween article was retrievable through the web index and contained the full article and byline; this is a retrieval observation, not confirmation that the entire domain is currently online.",
+    "The article index seed and CSV contain 136 records. The six manifest entries are representative evidence samples, not a complete duplicate list of all seed records.",
+    "Common Crawl exact-URL lookup recovered the Shazam 2 article body from CC-MAIN-2020-50 WARC; provenance and body hash are in data/illuminerdi_commoncrawl_evidence.json. Full text is not stored in this repository.",
+    "Common Crawl spot checks for other years returned no-capture results or HTTP 504 timeouts; these outcomes do not establish that no captures exist.",
+    "One host-normalized Penguin URL duplicate group is preserved unresolved pending canonical redirect/tag evidence.",
+    "Run 85 completed successfully and advanced the persisted Wayback checkpoint and inventory from 2,000 to 3,000 unique capture rows. The continuation key remains; the latest recorded connection-refused error applies to the next request.",
+    "Run 85's overall workflow conclusion was success (28 tests and checkpoint persistence), but the archive-discovery step exited 1 after adding 1,000 rows because the next request returned URLError connection refused. The step is continue-on-error; do not label archive discovery itself successful."
+  ],
+  "article_index_seed_count": 136,
+  "article_index_seed_path": "data/illuminerdi_article_index_seed.json",
+  "article_index_seed_csv": "data/illuminerdi_article_index_seed.csv",
+  "completeness": "PARTIAL — 136 distinct exact The Illuminerdi URLs; one www/non-www duplicate group remains unresolved; Muck Rack pages 1–4 inspected; page 5+ inaccessible. The 347 profile-wide total is not a publication-specific denominator.",
+  "flight_04_status": {
+    "snapshot_date": "2026-12-15",
+    "seed_records": 136,
+    "unique_canonical_urls": 136,
+    "enumeration_progress_vs_profile_reported_total_percent": null,
+    "linked_in_embedded_portfolio_links": "UNRESOLVED — two collections are described (2020–2023 and 2024), but exact destination hrefs were not exposed by public retrieval.",
+    "latest_observed_validation_run": {
+      "run_number": 85,
+      "run_id": 49630898067,
+      "status": "success",
+      "tests_passed": 28,
+      "checkpoint_persistence": "success",
+      "archive_page": "success; checkpoint/inventory advanced by 1,000 rows"
+    },
+    "prior_validation": {
+      "run_number": 85,
+      "run_id": 49630898067,
+      "status": "success",
+      "tests_passed": 28,
+      "checkpoint_persistence": "success",
+      "archive_step": "partial_failure; 1,000 new capture rows persisted, then archive_discovery.py exited 1 with URLError connection refused; continue-on-error allowed the workflow to finish and checkpoint persistence succeeded."
+    },
+    "latest_prior_run": {
+      "run_number": 52,
+      "run_id": 49623674272,
+      "status": "cancelled",
+      "jobs_returned": 0
+    },
+    "cross_run_checkpoint": "Checkpoint and inventory persistence succeeded in runs 78, 80, 83 and 85. Run 85 advanced both files from 2,000 to 3,000 unique capture rows. The checkpoint remains at job 0/11 with zero completed jobs and a retained continuation key; the latest persisted Wayback error is connection refused for the next domain-2020 request.",
+    "backups": {
+      "google_drive": [
+        "https://drive.google.com/file/d/14YzXnWAZ6rpdDhPMM7ad_1SSmpKwu9Dl/view",
+        "https://drive.google.com/file/d/1WXR5NG9TV3Kfzzbf0CqVmfeu8yEYDUWz/view",
+        "https://drive.google.com/file/d/1doyqv7cbG2NQMx2MHC4WQN3fAWvsFuJf/view",
+        "https://drive.google.com/file/d/1UkMpPPG5N4P6w29uPwVLjeGlBZHQK6QE/view",
+        "https://drive.google.com/file/d/1ljtrTYaWeQ_KspWQK9O-l91dE9b0BSdr/view"
+      ],
+      "dropbox_paper": "https://www.dropbox.com/scl/fi/f7kxfbi3n1f2mthqwg7h9/The-Illuminerdi-Portfolio-Master-Snapshot-136-URLs-Flight-04-2026-12-15.paper?rlkey=mp6f7t8286ga2yiko1u778ib2&dl=0",
+      "future_external_sync": "Not automated; these are dated snapshots."
+    },
+    "muck_rack_count_semantics": "Muck Rack help distinguishes licensed articles shown on profiles from total articles attributed in its database; total may include non-displayed articles due to licensing. The 347 profile-reported total is not confirmed as an Illuminerdi-only denominator. See https://help.muckrack.com/en/articles/8233204-manage-a-journalist-profile.",
+    "enumeration_ratio_interpretation": "No publication-specific completion percentage is valid; 347 is a profile-wide total, not a confirmed The Illuminerdi denominator.",
+    "validation_runs": {
+      "run_46": {
+        "id": 49623143353,
+        "status": "success",
+        "tests_passed": 28,
+        "smoke_test": "two-URL default smoke test passed"
+      },
+      "run_49": {
+        "id": 49623454894,
+        "status": "success"
+      },
+      "run_53": {
+        "id": 49623743408,
+        "status": "failure",
+        "reason": "24 tests passed; bounded crawl rejected because hostname could not be resolved for the sample publisher URLs"
+      },
+      "run_54": {
+        "id": 49624762089,
+        "status": "success",
+        "tests_passed": "unit and URL safety tests passed",
+        "archive_step": "completed with continue-on-error; checkpoint committed"
+      },
+      "run_58": {
+        "id": 49624973935,
+        "status": "in_progress"
+      },
+      "run_59": {
+        "id": 49625144808,
+        "status": "action_required",
+        "jobs_started": 0
+      },
+      "cancelled_runs": [
+        52,
+        55,
+        56,
+        57
+      ],
+      "run_78": {
+        "id": 49627954247,
+        "status": "success",
+        "tests_passed": 28,
+        "checkpoint_persistence": "success"
+      },
+      "run_80": {
+        "id": 49628410360,
+        "status": "success",
+        "checkpoint_persistence": "success"
+      },
+      "run_83": {
+        "id": 49628763089,
+        "status": "success",
+        "tests_passed": 28,
+        "checkpoint_persistence": "success",
+        "archive_query_error": "URLError connection refused"
+      },
+      "run_84": {
+        "id": 49629428048,
+        "status": "action_required",
+        "jobs_started": 0
+      },
+      "run_85": {
+        "id": 49630898067,
+        "status": "success",
+        "tests_passed": 28,
+        "checkpoint_persistence": "success",
+        "new_capture_rows": 1000,
+        "archive_page": "partial_failure; 1,000 new capture rows persisted, then archive_discovery.py exited 1 with URLError connection refused; continue-on-error allowed the workflow to finish and checkpoint persistence succeeded."
+      }
+    },
+    "enumeration_note": "Muck Rack's 347 is a profile-wide total, not confirmed as The Illuminerdi-only. No valid publication-specific completion percentage can be calculated.",
+    "muckrack_pages_inspected": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "page2_records_added": 23,
+    "linkedin_embedded_links": "UNRESOLVED — LinkedIn profile inaccessible; no guessed destination URLs.",
+    "last_completed_validation_run": {
+      "run_number": 85,
+      "run_id": 49630898067,
+      "status": "success",
+      "tests_passed": 28,
+      "checkpoint_persistence": "success",
+      "archive_step": "partial_failure; 1,000 new capture rows persisted, then archive_discovery.py exited 1 with URLError connection refused; continue-on-error allowed the workflow to finish and checkpoint persistence succeeded."
+    },
+    "year_distribution": {
+      "2020": 17,
+      "2021": 14,
+      "2022": 79,
+      "2023": 15,
+      "2024": 11
+    },
+    "page3_records_added": 10,
+    "current_checkpoint": {
+      "job_index": 0,
+      "jobs_total": 11,
+      "completed_jobs": 0,
+      "capture_records": 3000,
+      "unique_capture_urls": 3000,
+      "resume_key_present": true,
+      "last_error": {
+        "job": "domain-2020",
+        "message": "<urlopen error [Errno 111] Connection refused>",
+        "type": "URLError"
+      }
+    },
+    "page4_records_added": 41,
+    "co_byline_records": 8,
+    "wayback_result": "3,000 unique CDX capture rows are persisted for domain-2020 after run 85 added 1,000 rows. Job index remains 0/11 with zero completed jobs and a continuation key. The archive-discovery script then exited 1 with URLError connection refused; continue-on-error let the workflow finish, and checkpoint persistence succeeded.",
+    "validation": {
+      "last_completed_success": {
+        "run_number": 78,
+        "run_id": 49627954247,
+        "status": "success",
+        "tests_passed": 28,
+        "checkpoint_persistence": "success",
+        "archive_step": "success"
+      },
+      "latest_observed_run": {
+        "run_number": 80,
+        "run_id": 49628410360,
+        "status": "in_progress"
+      },
+      "next_archive_batch_pages": 3
+    },
+    "commoncrawl_status": {
+      "catalog_http_status": 200,
+      "successful_body_recovery": "Shazam 2, 2020-08-11; CC-MAIN-2020-50; one exact capture; WARC body recovered and author byline confirmed.",
+      "other_spot_checks": "2024 Halloween: no captures in tested collection or 504; 2022 Welcome To Derry: no captures in one tested collection and 504 in another; 2023 Last of Us: 504. No absence claims from these bounded tests.",
+      "evidence_path": "data/illuminerdi_commoncrawl_evidence.json"
+    },
+    "publisher_page_byline_confirmed_count": 4,
+    "archive_byline_confirmed_count": 1,
+    "article_body_retrieval_count": 3,
+    "canonical_url_conflicts": {
+      "exact_duplicate_urls": 0,
+      "host_normalized_duplicate_groups": 1,
+      "host_normalized_unique_path_groups": 135,
+      "resolved": false,
+      "groups": [
+        {
+          "date": "2022-11-25",
+          "title": "The Penguin: 2023 Filming Details For The Batman Spin-off And Working Title Revealed: Exclusive",
+          "urls": [
+            "https://theilluminerdi.com/2022/11/25/the-penguin-filming-details/",
+            "https://www.theilluminerdi.com/2022/11/25/the-penguin-filming-details/"
+          ],
+          "same_date_title_and_byline": true,
+          "canonical_host": "UNRESOLVED",
+          "action": "Preserve both source URLs until publisher redirect or canonical-tag evidence is available."
+        }
+      ]
+    },
+    "commoncrawl_evidence_path": "data/illuminerdi_commoncrawl_evidence.json",
+    "wayback_capture_rows": 3000,
+    "inventory_rows": 3000
+  },
+  "records_in_seed": 136,
+  "unique_canonical_urls": 136,
+  "year_distribution": {
+    "2020": 17,
+    "2021": 14,
+    "2022": 79,
+    "2023": 15,
+    "2024": 11
+  },
+  "muckrack_page2_expansion": {
+    "records_added": 23,
+    "source": "https://muckrack.com/corbin-shanklin/articles?page=2",
+    "listing_page": "Page 2",
+    "records_with_publisher_live_content_verified": 1,
+    "records_with_listing_byline_date_and_clickthrough_url_verified": 22
+  },
+  "muckrack_page3_expansion": {
+    "records_added": 10,
+    "source": "https://muckrack.com/corbin-shanklin/articles?page=3",
+    "publisher_pages_with_explicit_byline_retrieved": 2
+  },
+  "muckrack_pages_inspected": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "page_expansion": {
+    "page2": 23,
+    "page3": 10,
+    "page4": 41
+  },
+  "co_byline_records": 8,
+  "muckrack_discovery": {
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "page2_unique_additions": 23,
+    "page3_unique_additions": 10,
+    "page4_unique_additions": 41,
+    "listing_access": "Muck Rack pages 1–4 inspected; page 5+ remains inaccessible through public retrieval/login wall. No new page-5+ records verified in this continuation."
+  },
+  "publisher_page_byline_confirmed_count": 4,
+  "publisher_page_byline_confirmed_records": [
+    "https://www.theilluminerdi.com/2022/09/08/hellraiser-2022-jamie-clayton/",
+    "https://www.theilluminerdi.com/2022/09/30/deadpool-3-wolverine-rematch/",
+    "https://www.theilluminerdi.com/2023/01/29/the-last-of-us-episode-2-review/",
+    "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/"
+  ],
+  "archive_byline_confirmed_count": 1,
+  "article_body_retrieval_count": 3,
+  "article_body_recovery": {
+    "unique_article_bodies_retrieved": 3,
+    "articles": [
+      {
+        "url": "https://theilluminerdi.com/2020/08/11/shazam-2-filming-spring-2021/",
+        "status": "FULL_BODY_RECOVERED",
+        "methods": [
+          "EXA_INDEXED_PAGE_EXTRACTION",
+          "COMMON_CRAWL_WARC"
+        ],
+        "body_word_count": 408,
+        "body_sha256": "e88d5e1fd76e2d1ca245aa3efd2b88085899bdce0f87c7a77e7469bc7fabcee6"
+      },
+      {
+        "url": "https://theilluminerdi.com/2022/11/15/welcome-to-derry-details/",
+        "status": "FULL_BODY_RECOVERED",
+        "methods": [
+          "EXA_INDEXED_PAGE_EXTRACTION"
+        ],
+        "body_word_count": null,
+        "body_sha256": null
+      },
+      {
+        "url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+        "status": "FULL_BODY_RECOVERED",
+        "methods": [
+          "EXA_INDEXED_PAGE_EXTRACTION"
+        ],
+        "body_word_count": null,
+        "body_sha256": null
+      }
+    ],
+    "full_text_preserved_in_repository": false
+  },
+  "canonical_url_conflicts": {
+    "exact_duplicate_urls": 0,
+    "host_normalized_duplicate_groups": 1,
+    "host_normalized_unique_path_groups": 135,
+    "resolved": false,
+    "groups": [
+      {
+        "date": "2022-11-25",
+        "title": "The Penguin: 2023 Filming Details For The Batman Spin-off And Working Title Revealed: Exclusive",
+        "urls": [
+          "https://theilluminerdi.com/2022/11/25/the-penguin-filming-details/",
+          "https://www.theilluminerdi.com/2022/11/25/the-penguin-filming-details/"
+        ],
+        "same_date_title_and_byline": true,
+        "canonical_host": "UNRESOLVED",
+        "action": "Preserve both source URLs until publisher redirect or canonical-tag evidence is available."
+      }
+    ]
+  },
+  "commoncrawl_evidence_path": "data/illuminerdi_commoncrawl_evidence.json",
+  "enumeration_progress_percent": null
+}
