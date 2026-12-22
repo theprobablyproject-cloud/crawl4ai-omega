@@ -20,12 +20,10 @@ import flight_05_4_recovery as recovery
 
 # Newest to oldest; all collections post-date the article's publication.
 COLLECTIONS = [
-    "CC-MAIN-2025-47", "CC-MAIN-2025-43", "CC-MAIN-2025-38",
-    "CC-MAIN-2025-33", "CC-MAIN-2025-30", "CC-MAIN-2025-26",
-    "CC-MAIN-2025-21", "CC-MAIN-2025-18",
+    "CC-MAIN-2025-47", "CC-MAIN-2025-38", "CC-MAIN-2025-30",
+    "CC-MAIN-2025-21", "CC-MAIN-2025-13", "CC-MAIN-2025-05",
     "CC-MAIN-2024-51", "CC-MAIN-2024-42", "CC-MAIN-2024-33",
-    "CC-MAIN-2024-26", "CC-MAIN-2024-18", "CC-MAIN-2024-14",
-    "CC-MAIN-2024-10", "CC-MAIN-2024-03",
+    "CC-MAIN-2024-26", "CC-MAIN-2024-18", "CC-MAIN-2024-10",
 ]
 
 SCREAM_CONTROL = {
@@ -132,7 +130,7 @@ def main() -> int:
     outdir = Path(args.output_dir)
     public_key = Path(args.recipient_public_key).read_text(encoding="ascii").strip()
 
-    # Retry transient WARC-range failures as well as CDX discovery failures.
+    # Keep CDX retries single-layered. Patch WARC transport only after discovery.
     original_request = recovery.request_bytes
     def retry_request(url, headers=None, timeout=45):
         last_error = None
@@ -145,7 +143,6 @@ def main() -> int:
                     raise
                 time.sleep(2 ** attempt)
         raise last_error
-    recovery.request_bytes = retry_request
 
     control_row, control_collection, control_attempts = discover(SCREAM_CONTROL)
     control_errors = sum(a.get("outcome") == "REQUEST_ERROR" for a in control_attempts)
@@ -187,6 +184,7 @@ def main() -> int:
             "index_source": "Common Crawl exact-URL CDX lookup",
         }
         try:
+            recovery.request_bytes = retry_request
             result = recovery.recover(target, public_key, outdir)
             result["discovery"] = {
                 "known_positive_scream_control_found": bool(control_row),
