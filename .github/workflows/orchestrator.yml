@@ -189,7 +189,7 @@ jobs:
       # Flight 13.1: fresh Muck Rack-verified article; exact archive lookup and independent private recovery.
       - name: Recover The Punisher anti-heroes article as Flight 13.1
         id: punisher_antiheroes_recovery
-        if: ${{ github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize') }}
+        if: ${{ github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize' || github.event.action == 'reopened') }}
         continue-on-error: true
         run: |
           set -euo pipefail
