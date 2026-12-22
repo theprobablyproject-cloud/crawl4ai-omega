@@ -167,6 +167,25 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      # Flight 12.1: new Muck Rack-verified target; diagnostic control first, then White Tiger.
+      - name: Diagnose Common Crawl discovery and recover White Tiger
+        id: white_tiger_recovery
+        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/omega-white-tiger"
+          python flight_12_1_white_tiger.py --output-dir "${RUNNER_TEMP}/omega-white-tiger" --recipient-public-key data/omega_archive_public_key.b64
+
+      - name: Upload encrypted Flight 12.1 White Tiger package and diagnostic manifest
+        if: ${{ always() && steps.white_tiger_recovery.outcome != 'skipped' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: illuminerdi-flight-12-1-white-tiger-${{ github.sha }}
+          path: ${{ runner.temp }}/omega-white-tiger/
+          if-no-files-found: error
+          retention-days: 30
+
       # Automatic checkpoint persistence is intentionally disabled: it previously truncated
       # the large inventory and checkpoint files. Historical snapshots remain in Git history.
 
