@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "mission": "Illuminerdi Flight 11.4 — Scream VII Common Crawl recovery checkpoint",
+  "recorded_at": "2026-12-21",
+  "target": {
+    "title": "SCREAM VII: Neve Campbell Announces Return for Controversial Sequel",
+    "canonical_url": "https://theilluminerdi.com/2024/03/12/scream-vii-neve-campbell-returns/",
+    "publication_date": "2024-03-12",
+    "byline": "Corbin Shanklin"
+  },
+  "status": "OPEN — NO VERIFIED COMMON CRAWL CAPTURE OR COMPLETE ARTICLE BODY",
+  "actions_and_evidence": [
+    "Reconfirmed the target URL and title from the prior Flight 11.3 evidence record.",
+    "Attempted to access the Common Crawl CC-MAIN-2024-22 CDX index endpoint for the exact URL through the available web retrieval interface; the endpoint was inaccessible through that interface. This is not evidence that Common Crawl lacks a capture.",
+    "Checked the existing GitHub Actions run 50912826841. Its prior Shazam, Derry, and Halloween recovery/encryption steps completed successfully, but its bounded archive-discovery step remained in progress at the time of inspection. That run is not confirmed to be a Scream VII-targeted retrieval.",
+    "Search results surfaced contemporaneous secondary coverage of the March 12, 2024 announcement, but no secondary reproduction is being treated as the original Illuminerdi article."
+  ],
+  "recovery_gate": {
+    "exact_cdxj_record": false,
+    "warc_filename_and_offset": false,
+    "http_range_retrieval": false,
+    "warc_and_embedded_http_validation": false,
+    "complete_original_body_extracted": false,
+    "body_sha256_independently_verified": false,
+    "encrypted_private_source_package": false,
+    "private_full_text_copy": false
+  },
+  "disposition": {
+    "count_as_recovered": false,
+    "keep_target_open": true,
+    "publish": false,
+    "production_changes": false,
+    "spend_usd": 0,
+    "new_paid_or_metered_services": false,
+    "preservation_additive_only": true
+  },
+  "next_required_step": "Run a target-specific CDXJ lookup for the exact canonical URL across available Common Crawl indexes using a supported execution path. If a capture exists, retrieve only its exact WARC byte range, validate transport/WARC/embedded HTTP/URL/content length, extract the original article body, hash it, encrypt the source package, and independently verify the private copy. If no capture exists, record the indexes checked and keep the target open."
+}
