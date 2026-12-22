@@ -151,7 +151,7 @@ jobs:
       # Flight 11.7: proceed directly to the distinct, Muck Rack-verified Luke Cage target; Shadowverse is paused.
       - name: Recover Luke Cage Season 3 article as Flight 11.7 fallback
         id: luke_cage_recovery
-        if: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+        if: ${{ (github.event_name == 'pull_request' && github.event.action == 'synchronize') || (github.event_name == 'issues' && github.event.action == 'opened' && github.event.issue.author_association == 'OWNER' && startsWith(github.event.issue.title, '[OMEGA-JOB]')) }}
         continue-on-error: true
         run: |
           set -euo pipefail
