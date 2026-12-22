@@ -151,7 +151,7 @@ jobs:
       # Flight 11.7: proceed directly to the distinct, Muck Rack-verified Luke Cage target; Shadowverse is paused.
       - name: Recover Luke Cage Season 3 article as Flight 11.7 fallback
         id: luke_cage_recovery
-        if: ${{ (github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize')) || (github.event_name == 'issues' && github.event.action == 'opened' && github.event.issue.author_association == 'OWNER' && startsWith(github.event.issue.title, '[OMEGA-JOB]')) }}
+        if: false # Flight 11.7 explicitly paused; preserve prior history and do not retry.
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -170,7 +170,7 @@ jobs:
       # Flight 12.1: new Muck Rack-verified target; diagnostic control first, then White Tiger.
       - name: Diagnose Common Crawl discovery and recover White Tiger
         id: white_tiger_recovery
-        if: false # Flight 11.7 explicitly paused; preserve prior history and do not retry.
+        if: ${{ github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize') }}
         continue-on-error: true
         run: |
           set -euo pipefail
