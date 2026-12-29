@@ -47,3 +47,10 @@ Every mission report must state the outcome, actions, affected paths/systems, ev
 - OMEGA-001-MISSION-001 reconnaissance is complete and read-only.
 - The reusable phone-native runtime playbook and mission starter are complete on the isolated `omega-agent-framework/bootstrap` branch under the owner's approval for Omega Forge 003. Both files were read back successfully.
 - No production changes are authorized.
+
+## Current multi-agent operations state — 2026-12-29
+
+- MAOS v1.0 is implemented on this isolated branch and remains **EXPERIMENTAL**.
+- The mission contract and synthetic multi-context acceptance harness passed: 15 tests, separate handoff/QC/resume jobs, seeded mismatch detection, and checkpoint-based second-mission resume.
+- See `MULTI-AGENT-MISSION-OPERATIONS-v1.0.md` and `MAOS-ACCEPTANCE-RESULTS.md` for the exact evidence and remaining gates.
+- The Cloudflare production source-capsule mission remains blocked on six exact file mismatches and permanent Dropbox archive/readback. Do not claim production recovery or full operational acceptance.
