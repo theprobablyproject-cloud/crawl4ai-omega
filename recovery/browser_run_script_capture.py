@@ -7,6 +7,7 @@ import base64
 import hashlib
 import json
 import pathlib
+import re
 import urllib.parse
 from typing import Any
 
@@ -106,6 +107,8 @@ def process_script_response(
         if path not in expected:
             raise ValueError(f"Browser Run returned a path outside the manifest: {path!r}")
         probe_id = str(item.get("probeId") or "default")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", probe_id):
+            raise ValueError(f"Invalid Browser Run probe ID: {probe_id!r}")
         identity = (path, probe_id)
         if identity in seen_probe_ids:
             raise ValueError(f"Browser Run returned a duplicate path/probe: {path}/{probe_id}")
