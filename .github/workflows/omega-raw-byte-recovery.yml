@@ -16,6 +16,14 @@ on:
         required: true
         type: string
         default: https://theprobablyproject-cloud.github.io
+      manifest_path:
+        description: Select the 16-path pilot or complete immutable 303-path manifest
+        required: true
+        type: choice
+        options:
+          - recovery/production-manifest-2026-12-29.json
+          - recovery/production-manifest-303-2026-12-29.json
+        default: recovery/production-manifest-2026-12-29.json
 
 permissions:
   contents: read
@@ -27,7 +35,7 @@ concurrency:
 jobs:
   recover:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - name: Check out recovery prototype
         uses: actions/checkout@v4
@@ -52,7 +60,7 @@ jobs:
         run: |
           python recovery/browser_run_batch.py \
             --input-dir recovery/browser-run-inputs \
-            --manifest recovery/production-manifest-2026-12-29.json \
+            --manifest "$MANIFEST_PATH" \
             --candidate-dir recovery/candidates \
             --receipt-dir recovery/browser-run-receipts
           if [ -f recovery/browser-run-inputs/script.json ]; then
@@ -72,6 +80,7 @@ jobs:
           FALLBACK_BASE_URL: ${{ inputs.fallback_base_url || 'https://theprobablyproject-cloud.github.io' }}
           CLOUDFLARE_ALIAS_BASE_URL: https://theprobablyproject.pages.dev
           PRIOR_PRODUCTION_BASE_URL: https://55dbf395.theprobablyproject.pages.dev
+          MANIFEST_PATH: ${{ inputs.manifest_path || 'recovery/production-manifest-2026-12-29.json' }}
         run: |
           python recovery/raw_byte_recovery.py \
             --base-url "$DEPLOYMENT_BASE_URL" \
@@ -106,7 +115,9 @@ jobs:
     needs: recover
     if: needs.recover.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
+    env:
+      MANIFEST_PATH: ${{ inputs.manifest_path || 'recovery/production-manifest-2026-12-29.json' }}
     steps:
       - name: Check out immutable manifest and independent verifier
         uses: actions/checkout@v4
