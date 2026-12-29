@@ -122,7 +122,7 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
             self.assertEqual(result["accepted"], 1)
             self.assertEqual(result["rejected"], 1)
             self.assertEqual((candidate_dir / "default" / "about.html").read_bytes(), b"good")
-            self.assertFalse((candidate_dir / "assets" / "app.css").exists())
+            self.assertFalse((candidate_dir / "default" / "assets" / "app.css").exists())
 
     def test_saved_playwright_payload_is_read_only_and_covers_five_unresolved_paths(self):
         payload = pathlib.Path(__file__).with_name("browser_run_script_payload.js").read_text(encoding="utf-8")
@@ -139,7 +139,6 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
             "/about.html",
             "/contact.html",
             "/assets/tpp-bright-editorial-about-contact.css",
-            "/assets/tpp-bright-editorial-calendar.css",
         ]:
             self.assertIn(target, payload)
         self.assertNotIn("tpp-bright-editorial-calendar.css", payload)
