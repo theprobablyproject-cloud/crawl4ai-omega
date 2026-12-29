@@ -114,11 +114,15 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
             self.assertEqual((candidate_dir / "about.html").read_bytes(), b"good")
             self.assertFalse((candidate_dir / "assets" / "app.css").exists())
 
-    def test_saved_playwright_payload_is_read_only_and_covers_six_paths(self):
+    def test_saved_playwright_payload_is_read_only_and_covers_five_unresolved_paths(self):
         payload = pathlib.Path(__file__).with_name("browser_run_script_payload.js").read_text(encoding="utf-8")
         self.assertIn("context.request.get", payload)
         self.assertIn('"Accept-Encoding": "identity"', payload)
         self.assertIn('"Cache-Control": "no-cache, no-store"', payload)
+        self.assertIn('probeId: "encoded-dot"', payload)
+        self.assertIn('probeId: "encoded-first"', payload)
+        self.assertIn('probeId: "encoded-extension"', payload)
+        self.assertNotIn("tpp-bright-editorial-calendar.css", payload)
         for target in [
             "/image-vault.html",
             "/assets/tpp-bright-editorial-image-vault.css",
@@ -191,6 +195,27 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
         self.assertIn("status === 403", payload)
         self.assertIn("honor Retry-After", payload)
         self.assertIn("break;", payload)
+
+    def test_duplicate_asset_path_probes_are_saved_to_separate_candidate_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            good = b"exact bytes"
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps({
+                "files": [{"path": "/about.html", "pages_blake3": pages_hash(good, "about.html")}]
+            }), encoding="utf-8")
+            wrong = item("/about.html", b"wrong bytes")
+            wrong["probeId"] = "literal"
+            exact = item("/about.html", good, final_path="/about")
+            exact["probeId"] = "encoded-dot"
+            response = {"success": True, "result": {"results": [wrong, exact]}}
+            candidates = root / "candidates"
+            receipts = root / "receipts"
+            result = process_script_response(response, manifest_path, HOST, candidates, receipts)
+            self.assertEqual(result["accepted"], 1)
+            self.assertEqual(result["rejected"], 1)
+            self.assertEqual((candidates / "encoded-dot" / "about.html").read_bytes(), good)
+            self.assertFalse((candidates / "literal" / "about.html").exists())
 
     def test_response_path_outside_manifest_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
