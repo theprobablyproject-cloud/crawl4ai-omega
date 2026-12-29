@@ -70,3 +70,37 @@ jobs:
             recovery-output/recovery-receipt.json
           if-no-files-found: error
           retention-days: 90
+
+  independent-recovery-qc:
+    needs: recover
+    if: needs.recover.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out immutable manifest and independent verifier
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install independent BLAKE3 verifier
+        run: python -m pip install --disable-pip-version-check blake3
+      - name: Retrieve producer capsule artifact in a separate job
+        uses: actions/download-artifact@v4
+        with:
+          name: omega-production-source-capsule-${{ github.run_id }}
+          path: recovery-output
+      - name: Independently verify full capsule path set and every file hash
+        run: |
+          python recovery/independent_capsule_verify.py \
+            --archive recovery-output/omega-source-capsule.tar.gz \
+            --manifest recovery/production-manifest-2026-12-29.json \
+            --checksum recovery-output/omega-source-capsule.tar.gz.sha256 \
+            --output recovery-output/independent-recovery-qc.json
+      - name: Preserve independent recovery-QC receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-independent-recovery-qc-${{ github.run_id }}
+          path: recovery-output/independent-recovery-qc.json
+          if-no-files-found: error
+          retention-days: 90
