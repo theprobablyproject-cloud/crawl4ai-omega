@@ -5,6 +5,7 @@
   "immutable_deployment_url": "https://aa5ab3e6.theprobablyproject.pages.dev",
   "generated_utc": "2026-12-29T17:15:24Z",
   "hash_algorithm": "first 32 lowercase hex characters of BLAKE3(base64(file bytes) + UTF-8 file extension)",
+  "per_file_hash_mode_policy": "cloudflare_pages_blake3 is the default; explicit legacy modes are permitted only when independently corroborated by exact response-body hash equality with the immutable deployment manifest key.",
   "files": [
     {
       "path": "/image-vault.html",
@@ -32,7 +33,9 @@
     },
     {
       "path": "/assets/tpp-bright-editorial-calendar.css",
-      "pages_blake3": "7c2cd4c459fc2f689a910b4b3287bea2"
+      "pages_blake3": "7c2cd4c459fc2f689a910b4b3287bea2",
+      "hash_mode": "blake3_raw_bytes_legacy",
+      "hash_mode_evidence": "Exact 5,018-byte immutable-deployment response body has BLAKE3(raw bytes) equal to the manifest asset key; response ETag independently equals the same key. ETag is corroboration only, not the acceptance hash."
     },
     {
       "path": "/assets/media-calendar.css",
