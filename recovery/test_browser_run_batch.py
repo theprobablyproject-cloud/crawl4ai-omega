@@ -69,7 +69,7 @@ class BrowserRunBatchTests(unittest.TestCase):
             self.assertEqual(result["rejected"], 1)
             self.assertEqual((candidate_dir / "about.html").read_text(encoding="utf-8"), html)
             self.assertFalse((candidate_dir / "app.css").exists())
-            self.assertEqual((candidate_dir / "legacy.css").read_text(encoding="utf-8"), legacy_css)
+            self.assertEqual((candidate_dir / "assets" / "legacy.css").read_text(encoding="utf-8"), legacy_css)
             self.assertTrue((receipt_dir / "about.html.json").is_file())
             self.assertTrue((receipt_dir / "app.css.json").is_file())
             self.assertTrue((receipt_dir / "legacy.css.json").is_file())
