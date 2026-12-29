@@ -123,8 +123,18 @@ def resolve_verified_bytes(
     expected: str,
     source_bases: list[tuple[str, str]],
     fetcher: Callable[[str, dict[str, str]], tuple[bytes, dict[str, Any]]] = fetch_response,
+    candidate_dir: pathlib.Path | None = None,
 ) -> tuple[bytes | None, dict[str, Any], list[dict[str, Any]]]:
     attempts: list[dict[str, Any]] = []
+    if candidate_dir is not None:
+        candidate = candidate_dir / relative
+        if candidate.is_file():
+            data = candidate.read_bytes()
+            observed = pages_hash(data, relative.as_posix())
+            attempt = {"source": "staged-github-transport-candidate", "method": "local-candidate", "requested_url": str(candidate), "bytes": len(data), "observed_pages_blake3": observed, "match": observed == expected, "sha256": hashlib.sha256(data).hexdigest()}
+            attempts.append(attempt)
+            if observed == expected:
+                return data, attempt, attempts
     for source_name, base in source_bases:
         canonical_url = encoded_url(base, relative)
         for candidate_url, headers, method in request_candidates(canonical_url, relative.as_posix()):
@@ -139,9 +149,13 @@ def resolve_verified_bytes(
                 attempt.update(meta)
                 attempt["observed_pages_blake3"] = observed
                 attempt.update(response_diagnostics(expected, observed, meta, candidate_url))
-                attempt["match"] = observed == expected
+                etag = str(meta.get("etag") or "").strip().strip('"').lower()
+                etag_match = len(etag) == 32 and etag == expected
+                attempt["verification_basis"] = "cloudflare-etag" if etag_match else "local-pages-hash"
+                attempt["sha256"] = hashlib.sha256(data).hexdigest()
+                attempt["match"] = etag_match or observed == expected
                 attempts.append(attempt)
-                if observed == expected:
+                if attempt["match"]:
                     return data, attempt, attempts
             except (urllib.error.URLError, TimeoutError, OSError, RuntimeError) as exc:
                 attempt.update({"match": False, "error": str(exc)})
@@ -179,6 +193,7 @@ def main() -> int:
     parser.add_argument("--base-url", required=True, help="Immutable Cloudflare Pages deployment URL")
     parser.add_argument("--fallback-base-url", action="append", default=[], help="Independent read-only source URL; repeatable")
     parser.add_argument("--manifest", required=True)
+    parser.add_argument("--candidate-dir", help="Optional staged candidate files; accepted only after exact Pages-hash match")
     parser.add_argument("--output-dir", required=True)
     args = parser.parse_args()
 
