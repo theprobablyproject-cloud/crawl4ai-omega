@@ -44,8 +44,9 @@ Do not mark this recovery complete until all 16 baseline paths pass exact byte v
 - ETag is recorded as diagnostic metadata only. It is never substituted for a locally calculated response-body hash.
 - Candidate files are searched recursively by extension and are accepted only after the same exact Pages-hash check. GitHub commit/blob identity is provenance, not acceptance.
 - The immutable capsule's internal file bytes are independently checked with per-file SHA-256; the archive also receives a SHA-256 sidecar.
-- `browser_run_capture.py` is a local, network-free verifier for a saved Cloudflare Browser Run `/content` response. It accepts the exact UTF-8 `result` string only when API success, HTTP 200, the immutable deployment host, allowed request/final paths, and the manifest Pages hash all match. A rendered/wrapped response is rejected. It does not retry or evade Retry-After.
-- `test_browser_run_capture.py` covers clean-URL HTML, exact CSS text, hash mismatch, unsuccessful response, non-200 status, host change, and unexpected final path.
+- `browser_run_capture.py` is a local, network-free verifier for a saved Cloudflare Browser Run `/content` response. For HTML it checks the exact UTF-8 result string; for a directly navigated text resource it can extract the browser's `<pre>` plain-text viewer. It accepts only when API success, HTTP 200, the immutable deployment host, allowed request/final paths, and the manifest Pages hash all match. A wrapped or transformed response is rejected unless the extracted bytes independently match. It does not retry or evade Retry-After.
+- `browser_run_batch.py` processes a saved `index.json` plus response envelopes, writes only hash-matching candidate bytes, and records rejected captures without allowing them into the source bundle. The workflow runs this batch before ordinary source retrieval.
+- `test_browser_run_capture.py` and `test_browser_run_batch.py` cover clean-URL HTML, raw and preformatted CSS text, hash mismatch, unsuccessful response, non-200 status, host change, unexpected final path, and fail-closed batch behavior.
 - Browser Run use remains gated by the recorded cooldown and the $0.00 included-free-usage ceiling.
 
 ## Current bounded incident status
