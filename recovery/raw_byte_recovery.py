@@ -21,6 +21,14 @@ def pages_hash(data: bytes, path: str) -> str:
     extension = pathlib.PurePosixPath(path).suffix.lstrip(".").encode("utf-8")
     return blake3(base64.b64encode(data) + extension).hexdigest()[:32]
 
+
+def verification_hash(data: bytes, path: str, hash_mode: str = "cloudflare_pages_blake3") -> str:
+    if hash_mode == "cloudflare_pages_blake3":
+        return pages_hash(data, path)
+    if hash_mode == "blake3_raw_bytes_legacy":
+        return blake3(data).hexdigest()[:32]
+    raise ValueError(f"Unsupported per-file hash mode: {hash_mode}")
+
 def hash_candidates(data: bytes, path: str) -> dict[str, str]:
     extension = pathlib.PurePosixPath(path).suffix.lstrip(".").encode("utf-8")
     encoded = base64.b64encode(data)
@@ -186,6 +194,7 @@ def resolve_verified_bytes(
     fetcher: Callable[[str, dict[str, str]], tuple[bytes, dict[str, Any]]] = fetch_response,
     candidate_dir: pathlib.Path | None = None,
     rejected_dir: pathlib.Path | None = None,
+    hash_mode: str = "cloudflare_pages_blake3",
 ) -> tuple[bytes | None, dict[str, Any], list[dict[str, Any]]]:
     attempts: list[dict[str, Any]] = []
     if candidate_dir is not None:
@@ -195,10 +204,10 @@ def resolve_verified_bytes(
         candidates.extend(p for p in candidate_dir.rglob(suffix_pattern) if p.is_file() and p != direct)
         for candidate in candidates:
             data = candidate.read_bytes()
-            observed = pages_hash(data, relative.as_posix())
+            observed = verification_hash(data, relative.as_posix(), hash_mode)
             clean_url_path = relative.with_suffix("").as_posix()
             clean_url_hash = pages_hash(data, clean_url_path)
-            attempt = {"source": "staged-github-transport-candidate", "method": "local-candidate", "candidate_path": candidate.relative_to(candidate_dir).as_posix(), "requested_url": str(candidate), "bytes": len(data), "observed_pages_blake3": observed, "observed_clean_url_pages_blake3": clean_url_hash, "hash_candidates": hash_candidates(data, relative.as_posix()), "match": observed == expected, "sha256": hashlib.sha256(data).hexdigest()}
+            attempt = {"source": "staged-github-transport-candidate", "method": "local-candidate", "candidate_path": candidate.relative_to(candidate_dir).as_posix(), "requested_url": str(candidate), "bytes": len(data), "observed_pages_blake3": observed, "observed_clean_url_pages_blake3": clean_url_hash, "hash_candidates": hash_candidates(data, relative.as_posix()), "hash_mode": hash_mode, "verification_basis": hash_mode, "match": observed == expected, "sha256": hashlib.sha256(data).hexdigest()}
             if observed != expected:
                 attempt["diagnostic_body_path"] = persist_rejected_body(
                     rejected_dir, relative, "staged-github-transport-candidate", "local-candidate",
@@ -217,7 +226,7 @@ def resolve_verified_bytes(
             }
             try:
                 data, meta = fetcher(candidate_url, headers)
-                observed = pages_hash(data, relative.as_posix())
+                observed = verification_hash(data, relative.as_posix(), hash_mode)
                 final_path = urllib.parse.urlsplit(str(meta.get("final_url") or candidate_url)).path.lstrip("/")
                 final_route_hash = pages_hash(data, final_path) if final_path else None
                 attempt.update(meta)
@@ -227,10 +236,11 @@ def resolve_verified_bytes(
                 attempt.update(response_diagnostics(expected, observed, meta, candidate_url))
                 etag = str(meta.get("etag") or "").strip().strip('"').lower()
                 etag_match = len(etag) == 32 and etag == expected
-                attempt["verification_basis"] = "local-pages-hash" if observed == expected else "unverified-response-body"
+                attempt["verification_basis"] = hash_mode if observed == expected else "unverified-response-body"
+                attempt["hash_mode"] = hash_mode
                 attempt["etag_matches_expected_pages_key"] = etag_match
                 attempt["sha256"] = hashlib.sha256(data).hexdigest()
-                # ETag is diagnostic only. Exact response-body Pages BLAKE3 is mandatory.
+                # ETag is diagnostic only. The selected per-file content hash must match the exact response body.
                 attempt["match"] = observed == expected
                 if not attempt["match"]:
                     attempt["diagnostic_body_path"] = persist_rejected_body(
@@ -302,7 +312,7 @@ def main() -> int:
         "source_bases": [{"name": name, "url": url} for name, url in source_bases],
         "manifest_file": manifest_path.name,
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
-        "verification_method": "Exact response-body Cloudflare Pages hash only: BLAKE3(Base64(file_bytes) + UTF-8 extension without leading dot), first 32 lowercase hex. ETag is diagnostic only. Capsule bytes are independently verified by SHA-256.",
+        "verification_method": "Per-file exact-body BLAKE3. Default Cloudflare Pages mode: BLAKE3(Base64(file_bytes) + UTF-8 extension without leading dot), first 32 lowercase hex. Explicit legacy raw-byte mode is permitted only when declared on that manifest entry and the exact response-body BLAKE3(raw bytes) equals the immutable deployment asset key. ETag is diagnostic only. Capsule bytes are independently verified by SHA-256.",
         "files": [],
         "verified": False,
         "capsule_self_check": {"passed": False, "files_checked": 0},
@@ -326,10 +336,12 @@ def main() -> int:
             relative, expected, source_bases,
             candidate_dir=pathlib.Path(args.candidate_dir) if args.candidate_dir else None,
             rejected_dir=rejected_dir,
+            hash_mode=str(item.get("hash_mode", "cloudflare_pages_blake3")),
         )
         record = {
             "path": path_key,
             "expected_pages_blake3": expected,
+            "hash_mode": str(item.get("hash_mode", "cloudflare_pages_blake3")),
             "verified": data is not None,
             "winning_attempt": winner or None,
             "attempts": attempts,
