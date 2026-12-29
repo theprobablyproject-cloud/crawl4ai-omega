@@ -176,3 +176,12 @@ The synthetic multi-context acceptance harness passed on GitHub Actions run [526
 Full evidence and gate-by-gate disposition: [MAOS-ACCEPTANCE-RESULTS.md](./MAOS-ACCEPTANCE-RESULTS.md).
 
 **Important boundary:** these results validate the mission contract and synthetic multi-context harness only. They do not certify the Cloudflare production source. Six exact production files remain unresolved; no complete production capsule exists; Dropbox archive/readback is not run. Keep this standard **EXPERIMENTAL**. Do not promote it to Omega Core Final or claim full operational acceptance until the production capsule and independent Dropbox readback gates pass.
+
+
+## 14. Workspace path allowlists and evidence identity — 2026-12-29
+
+Every mission must declare `workspace.allowed_paths`, even when the list is empty. Every agent `read_paths` and `write_paths` entry must be a safe repository-relative path and must be contained within one of those allowed roots. Absolute paths, parent traversal (`..`), backslashes, and paths outside the allowlist fail closed. Write paths still require P2 or higher and a named isolated branch; parallel write-path overlap still requires serialization or a single writer.
+
+Evidence IDs and handoff IDs must be unique within each mission. This prevents ambiguous references when a mission is resumed or handed to a separate QC context.
+
+The validator, schema, and tests now enforce these boundaries. Acceptance run [52615443764](https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/52615443764) passed 21 mission-contract tests and the three separate producer, independent-QC, and second-mission-resume jobs. The run remains synthetic acceptance only; the production Cloudflare capsule and independent Dropbox readback gates remain open. The standard remains **EXPERIMENTAL** and is not promoted to Omega Core Final.
