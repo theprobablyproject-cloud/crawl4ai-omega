@@ -193,7 +193,6 @@ def main() -> int:
     parser.add_argument("--fallback-base-url", action="append", default=[], help="Independent read-only source URL; repeatable")
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--candidate-dir", help="Optional staged candidate files; accepted only after exact Pages-hash match")
-    parser.add_argument("--candidate-dir", help="Optional staged candidate files; accepted only after exact Pages-hash match")
     parser.add_argument("--output-dir", required=True)
     args = parser.parse_args()
 
