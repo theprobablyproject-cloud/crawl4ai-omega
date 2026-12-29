@@ -100,6 +100,12 @@ def process_script_response(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     expected = {x["path"]: x["pages_blake3"] for x in manifest.get("files", [])}
     results = result["results"]
+    requested_paths = result.get("requestedPaths")
+    if requested_paths is None:
+        requested_paths = list(dict.fromkeys(item.get("path") for item in results))
+    if not isinstance(requested_paths, list) or any(path not in expected for path in requested_paths):
+        raise ValueError("Browser Run requestedPaths contains a path outside the manifest")
+    targeted_paths = set(requested_paths)
     by_path: dict[str, list[dict[str, Any]]] = {}
     seen_probe_ids: set[tuple[str, str]] = set()
     for item in results:
@@ -150,9 +156,9 @@ def process_script_response(
         receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         details.append({"path": path, "probe_id": probe_id, "disposition": disposition, "receipt": receipt_path.name})
 
-    pending = len(expected) - len(by_path)
+    pending = len(targeted_paths) - len(set(by_path).intersection(targeted_paths))
     return {
-        "indexed": len(expected),
+        "indexed": len(targeted_paths),
         "returned": len(results),
         "accepted": accepted,
         "rejected": rejected,
