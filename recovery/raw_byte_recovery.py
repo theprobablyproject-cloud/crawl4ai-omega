@@ -148,13 +148,15 @@ def resolve_verified_bytes(
 ) -> tuple[bytes | None, dict[str, Any], list[dict[str, Any]]]:
     attempts: list[dict[str, Any]] = []
     if candidate_dir is not None:
-        candidate = candidate_dir / relative
-        if candidate.is_file():
+        direct = candidate_dir / relative
+        candidates = ([direct] if direct.is_file() else [])
+        candidates.extend(p for p in candidate_dir.rglob(relative.name) if p.is_file() and p != direct)
+        for candidate in candidates:
             data = candidate.read_bytes()
             observed = pages_hash(data, relative.as_posix())
             clean_url_path = relative.with_suffix("").as_posix()
             clean_url_hash = pages_hash(data, clean_url_path)
-            attempt = {"source": "staged-github-transport-candidate", "method": "local-candidate", "requested_url": str(candidate), "bytes": len(data), "observed_pages_blake3": observed, "observed_clean_url_pages_blake3": clean_url_hash, "hash_candidates": hash_candidates(data, relative.as_posix()), "match": observed == expected, "sha256": hashlib.sha256(data).hexdigest()}
+            attempt = {"source": "staged-github-transport-candidate", "method": "local-candidate", "candidate_path": candidate.relative_to(candidate_dir).as_posix(), "requested_url": str(candidate), "bytes": len(data), "observed_pages_blake3": observed, "observed_clean_url_pages_blake3": clean_url_hash, "hash_candidates": hash_candidates(data, relative.as_posix()), "match": observed == expected, "sha256": hashlib.sha256(data).hexdigest()}
             attempts.append(attempt)
             if observed == expected:
                 return data, attempt, attempts
@@ -248,7 +250,7 @@ def main() -> int:
         "source_bases": [{"name": name, "url": url} for name, url in source_bases],
         "manifest_file": manifest_path.name,
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
-        "verification_method": "Cloudflare Pages: exact 32-hex ETag accepted when it matches the manifest; otherwise local BLAKE3(base64(file_bytes) + UTF-8 extension). Capsule bytes are independently verified by SHA-256.",
+        "verification_method": "Exact response-body Cloudflare Pages hash only: BLAKE3(Base64(file_bytes) + UTF-8 extension without leading dot), first 32 lowercase hex. ETag is diagnostic only. Capsule bytes are independently verified by SHA-256.",
         "files": [],
         "verified": False,
         "capsule_self_check": {"passed": False, "files_checked": 0},
