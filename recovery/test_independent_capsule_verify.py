@@ -18,16 +18,17 @@ def pages_hash(data, path):
     return blake3(base64.b64encode(data) + extension).hexdigest()[:32]
 
 
-def build_fixture(root, corrupt=False, extra=False):
+def build_fixture(root, corrupt=False, extra=False, legacy=False):
     root = pathlib.Path(root)
     bundle = root / "bundle"
     (bundle / "files" / "assets").mkdir(parents=True)
     data = b"body{color:#222}\n"
-    expected = pages_hash(data, "assets/app.css")
+    hash_mode = "blake3_raw_bytes_legacy" if legacy else "cloudflare_pages_blake3"
+    expected = blake3(data).hexdigest()[:32] if legacy else pages_hash(data, "assets/app.css")
     manifest = {
         "schema_version": "1.0",
         "deployment_id": "synthetic-deployment",
-        "files": [{"path": "/assets/app.css", "pages_blake3": expected}],
+        "files": [{"path": "/assets/app.css", "pages_blake3": expected, "hash_mode": hash_mode}],
     }
     manifest_bytes = json.dumps(manifest, sort_keys=True).encode("utf-8")
     (bundle / "PRODUCTION-MANIFEST.json").write_bytes(manifest_bytes)
@@ -50,6 +51,7 @@ def build_fixture(root, corrupt=False, extra=False):
         "files": [{
             "path": "/assets/app.css",
             "expected_pages_blake3": expected,
+            "hash_mode": hash_mode,
             "verified": True,
         }],
     }
@@ -74,6 +76,14 @@ class IndependentCapsuleVerifyTests(unittest.TestCase):
             result = verify_capsule(archive, manifest, checksum)
             self.assertTrue(result["verified"])
             self.assertEqual(result["files_checked"], 1)
+
+    def test_explicit_legacy_raw_hash_mode_passes_independent_verification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive, manifest, checksum = build_fixture(tmp, legacy=True)
+            result = verify_capsule(archive, manifest, checksum)
+            self.assertTrue(result["verified"])
+            self.assertEqual(result["files_checked"], 1)
+            self.assertEqual(result["files"][0]["hash_mode"], "blake3_raw_bytes_legacy")
 
     def test_seeded_file_corruption_fails_even_when_archive_checksum_is_updated(self):
         with tempfile.TemporaryDirectory() as tmp:
