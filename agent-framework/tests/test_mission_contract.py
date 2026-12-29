@@ -108,6 +108,28 @@ class MissionContractTests(unittest.TestCase):
         m["handoffs"][0]["evidence_refs"] = ["E-MISSING"]
         self.assertTrue(any("unknown evidence reference" in e for e in validate_mission(m)))
 
+    def test_write_path_outside_workspace_allowlist_fails(self):
+        m = valid_mission()
+        m["agents"][1]["permission"] = "P2"
+        m["agents"][1]["write_paths"] = ["production/secret.txt"]
+        self.assertTrue(any("outside workspace.allowed_paths" in e for e in validate_mission(m)))
+
+    def test_path_traversal_write_path_fails(self):
+        m = valid_mission()
+        m["agents"][1]["permission"] = "P2"
+        m["agents"][1]["write_paths"] = ["../escape.txt"]
+        self.assertTrue(any("unsafe write path" in e for e in validate_mission(m)))
+
+    def test_duplicate_evidence_id_fails(self):
+        m = valid_mission()
+        m["evidence"].append(dict(m["evidence"][0]))
+        self.assertTrue(any("evidence_id values must be unique" in e for e in validate_mission(m)))
+
+    def test_duplicate_handoff_id_fails(self):
+        m = valid_mission()
+        m["handoffs"].append(dict(m["handoffs"][0]))
+        self.assertTrue(any("handoff_id values must be unique" in e for e in validate_mission(m)))
+
     def test_example_mission_contract_is_valid(self):
         import json
         from pathlib import Path
