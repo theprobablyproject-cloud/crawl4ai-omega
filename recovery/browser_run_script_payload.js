@@ -45,6 +45,10 @@ async ({ context }) => {
         contentLength: body.length,
         bodyBase64: btoa(binary)
       });
+      if (new URL(response.url()).host.toLowerCase() !== host) {
+        stopReason = "Cross-host redirect detected; stop further requests and reject this capture";
+        break;
+      }
       if (status === 429) {
         stopReason = "HTTP 429; stop all further requests and honor Retry-After: " + (retryAfter || "not supplied");
         break;
