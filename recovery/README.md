@@ -52,3 +52,17 @@ Do not mark this recovery complete until all 16 baseline paths pass exact byte v
 ## Current bounded incident status
 
 The 16-path pilot still has six unresolved source-byte mismatches (three HTML and three CSS). Historical GitHub candidates and prior production deployment URLs have not produced exact matching bytes. No source capsule has been created; no production write, merge, preview deployment, or production deployment has occurred.
+
+
+## Preferred Browser Run raw-byte candidate route
+
+Cloudflare's documented Browser Run `/script` endpoint supports a custom Playwright script. `browser_run_script_payload.js` uses `page.request.get` to issue read-only GETs directly to the immutable deployment host, requests identity encoding and no-cache behavior, reads each actual response body as bytes, and returns Base64 plus status, final URL, content type, and byte length.
+
+`browser_run_script_capture.py` decodes the saved `/script` result and accepts a candidate only when:
+- the requested and final URLs remain on the immutable deployment host;
+- the requested path matches the manifest path (only the documented clean-URL equivalent is allowed for `.html`);
+- the HTTP status is 200 and content encoding is absent or identity;
+- Base64 decoding and byte length agree; and
+- the decoded response body independently reproduces the exact Pages BLAKE3 value.
+
+The recovery workflow runs this importer when `recovery/browser-run-inputs/script.json` is present. A response can be readable and still be rejected. This route is a candidate until a real response passes the manifest hash; it does not bypass the Browser Run cooldown or free-usage ceiling.
