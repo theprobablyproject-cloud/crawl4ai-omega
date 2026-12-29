@@ -45,7 +45,7 @@
           "status": {"enum": ["PENDING", "READY", "IN_PROGRESS", "BLOCKED", "COMPLETE"]},
           "permission": {"enum": ["P0", "P1", "P2", "P3"]},
           "depends_on": {"type": "array", "items": {"type": "string"}},
-          "read_paths": {"type": "array", "items": {"type": "string"}},
+          "read_paths": {"type": "array", "items": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"}},
           "write_paths": {"type": "array", "items": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"}},
           "deliverables": {"type": "array", "items": {"type": "string"}},
           "allowed_tools": {"type": "array", "items": {"type": "string"}}
