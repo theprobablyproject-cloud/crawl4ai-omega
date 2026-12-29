@@ -22,17 +22,42 @@ async ({ context }) => {
   for (const path of paths) {
     const requestedUrl = "https://" + host + path + "?omega_raw_probe=flight29c";
     try {
-      const response = await context.request.get(requestedUrl, {
+      let currentUrl = requestedUrl;
+      let response = await context.request.get(currentUrl, {
         headers,
-        timeout: 8000
+        timeout: 8000,
+        maxRedirects: 0
       });
+      let redirectError = null;
+      for (let hop = 0; response.status() >= 300 && response.status() < 400 && hop < 3; hop++) {
+        const location = response.headers()["location"];
+        if (!location) {
+          redirectError = "Redirect response has no Location header";
+          break;
+        }
+        const nextUrl = new URL(location, currentUrl);
+        if (nextUrl.protocol !== "https:" || nextUrl.host.toLowerCase() !== host) {
+          currentUrl = nextUrl.toString();
+          redirectError = "Cross-host redirect blocked before following";
+          break;
+        }
+        currentUrl = nextUrl.toString();
+        response = await context.request.get(currentUrl, {
+          headers,
+          timeout: 8000,
+          maxRedirects: 0
+        });
+      }
+      if (!redirectError && response.status() >= 300 && response.status() < 400) {
+        redirectError = "Redirect chain exceeded three same-host hops";
+      }
       const status = response.status();
       const responseHeaders = response.headers();
       const retryAfter = responseHeaders["retry-after"] || null;
-      const finalUrl = response.url();
-      if (new URL(finalUrl).host.toLowerCase() !== host) {
-        results.push({path, requestedUrl, finalUrl, status, retryAfter, error: "Cross-host redirect"});
-        stopReason = "Cross-host redirect detected; stop further requests and reject this capture";
+      const finalUrl = currentUrl;
+      if (redirectError) {
+        results.push({path, requestedUrl, finalUrl, status, retryAfter, error: redirectError});
+        stopReason = redirectError + "; stop further requests";
         break;
       }
       if (status !== 200) {
