@@ -24,7 +24,7 @@ async ({ context }) => {
     try {
       const response = await context.request.get(requestedUrl, {
         headers,
-        timeout: 15000
+        timeout: 8000
       });
       const status = response.status();
       const responseHeaders = response.headers();
