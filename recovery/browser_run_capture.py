@@ -146,6 +146,7 @@ def main() -> int:
             "schema_version": "1.0",
             "source": "cloudflare-browser-run-content",
             "path": args.path,
+            "hash_mode": str(entry.get("hash_mode", "cloudflare_pages_blake3")),
             "verified": False,
             "rejection_reason": str(exc),
             "requested_url": args.requested_url,
