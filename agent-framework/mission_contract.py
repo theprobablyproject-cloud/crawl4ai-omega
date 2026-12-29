@@ -109,6 +109,11 @@ def validate_mission(mission: dict[str, Any]) -> list[str]:
         deps = agent.get("depends_on", [])
         dependencies[tid] = deps
         write_paths[tid] = agent.get("write_paths", [])
+        for read_path in agent.get("read_paths", []):
+            if not _safe_repo_path(read_path):
+                errors.append(f"{tid}: unsafe read path {read_path!r}")
+            elif not allowed_paths or not any(_within_allowed_path(read_path, allowed) for allowed in allowed_paths):
+                errors.append(f"{tid}: read path {read_path!r} is outside workspace.allowed_paths")
         for dep in deps:
             if dep not in known_tasks:
                 errors.append(f"{tid}: unknown dependency {dep}")
