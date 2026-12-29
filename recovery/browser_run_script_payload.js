@@ -1,0 +1,57 @@
+// Submit this function to POST /accounts/{account_id}/browser-run/script.
+// It uses Playwright's APIRequestContext, not page JavaScript, so CORS does not
+// block raw response-body capture. It performs read-only GETs only.
+async ({ page }) => {
+  const host = "aa5ab3e6.theprobablyproject.pages.dev";
+  const paths = [
+    "/image-vault.html",
+    "/assets/tpp-bright-editorial-image-vault.css",
+    "/about.html",
+    "/contact.html",
+    "/assets/tpp-bright-editorial-about-contact.css",
+    "/assets/tpp-bright-editorial-calendar.css"
+  ];
+  const headers = {
+    "Accept": "*/*",
+    "Accept-Encoding": "identity",
+    "Cache-Control": "no-cache, no-store",
+    "Pragma": "no-cache"
+  };
+  const results = [];
+  for (const path of paths) {
+    const requestedUrl = "https://" + host + path + "?omega_raw_probe=flight29c";
+    try {
+      const response = await page.request.get(requestedUrl, {
+        headers,
+        timeout: 15000
+      });
+      const body = new Uint8Array(await response.body());
+      let binary = "";
+      for (let offset = 0; offset < body.length; offset += 0x8000) {
+        binary += String.fromCharCode(...body.subarray(offset, offset + 0x8000));
+      }
+      results.push({
+        path,
+        requestedUrl,
+        finalUrl: response.url(),
+        status: response.status(),
+        contentType: response.headers()["content-type"] || null,
+        contentEncoding: response.headers()["content-encoding"] || null,
+        contentLength: body.length,
+        bodyBase64: btoa(binary)
+      });
+    } catch (error) {
+      results.push({
+        path,
+        requestedUrl,
+        status: null,
+        error: String(error)
+      });
+    }
+  }
+  return {
+    source: "browser-run-script-playwright-api-request",
+    deploymentHost: host,
+    results
+  };
+};
