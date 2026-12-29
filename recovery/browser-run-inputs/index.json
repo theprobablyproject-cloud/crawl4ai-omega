@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "deployment_id": "aa5ab3e6-ebc0-415e-812d-a8c8b5706e13",
+  "captures": [
+    {
+      "path": "/image-vault.html",
+      "response_file": "image-vault.html.json",
+      "requested_url": "https://aa5ab3e6.theprobablyproject.pages.dev/image-vault.html",
+      "deployment_host": "aa5ab3e6.theprobablyproject.pages.dev"
+    },
+    {
+      "path": "/assets/tpp-bright-editorial-image-vault.css",
+      "response_file": "image-vault.css.json",
+      "requested_url": "https://aa5ab3e6.theprobablyproject.pages.dev/assets/tpp-bright-editorial-image-vault.css",
+      "deployment_host": "aa5ab3e6.theprobablyproject.pages.dev"
+    },
+    {
+      "path": "/about.html",
+      "response_file": "about.html.json",
+      "requested_url": "https://aa5ab3e6.theprobablyproject.pages.dev/about.html",
+      "deployment_host": "aa5ab3e6.theprobablyproject.pages.dev"
+    },
+    {
+      "path": "/contact.html",
+      "response_file": "contact.html.json",
+      "requested_url": "https://aa5ab3e6.theprobablyproject.pages.dev/contact.html",
+      "deployment_host": "aa5ab3e6.theprobablyproject.pages.dev"
+    },
+    {
+      "path": "/assets/tpp-bright-editorial-about-contact.css",
+      "response_file": "about-contact.css.json",
+      "requested_url": "https://aa5ab3e6.theprobablyproject.pages.dev/assets/tpp-bright-editorial-about-contact.css",
+      "deployment_host": "aa5ab3e6.theprobablyproject.pages.dev"
+    },
+    {
+      "path": "/assets/tpp-bright-editorial-calendar.css",
+      "response_file": "calendar.css.json",
+      "requested_url": "https://aa5ab3e6.theprobablyproject.pages.dev/assets/tpp-bright-editorial-calendar.css",
+      "deployment_host": "aa5ab3e6.theprobablyproject.pages.dev"
+    }
+  ]
+}
