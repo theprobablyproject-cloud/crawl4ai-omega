@@ -28,6 +28,14 @@ def _pages_hash(data: bytes, path: str) -> str:
     return blake3(base64.b64encode(data) + extension.encode("utf-8")).hexdigest()[:32]
 
 
+def _asset_hash(data: bytes, path: str, hash_mode: str) -> str:
+    if hash_mode == "cloudflare_pages_blake3":
+        return _pages_hash(data, path)
+    if hash_mode == "blake3_raw_bytes_legacy":
+        return blake3(data).hexdigest()[:32]
+    raise ValueError(f"Unsupported per-file hash mode: {hash_mode}")
+
+
 def _read_member(tar: tarfile.TarFile, name: str) -> bytes:
     member = tar.getmember(name)
     if not member.isfile() or member.issym() or member.islnk():
@@ -95,7 +103,10 @@ def verify_capsule(
                 raise ValueError(f"Invalid manifest Pages hash for {path}")
             if path in expected_by_path:
                 raise ValueError(f"Duplicate manifest path: {path}")
-            expected_by_path[path] = digest
+            mode = str(item.get("hash_mode", "cloudflare_pages_blake3"))
+            if mode not in {"cloudflare_pages_blake3", "blake3_raw_bytes_legacy"}:
+                raise ValueError(f"Unsupported per-file hash mode for {path}: {mode}")
+            expected_by_path[path] = {"digest": digest, "hash_mode": mode}
 
         provenance_by_path = {x["path"]: x for x in provenance_files}
         receipt_by_path = {x["path"]: x for x in receipt_files}
@@ -117,13 +128,16 @@ def verify_capsule(
         checked = []
         for path, expected_pages in expected_by_path.items():
             record = receipt_by_path[path]
-            if record.get("verified") is not True or record.get("expected_pages_blake3") != expected_pages:
-                raise ValueError(f"Producer receipt does not verify manifest path: {path}")
+            expected_digest = expected_pages["digest"]
+            expected_mode = expected_pages["hash_mode"]
+            if (record.get("verified") is not True or record.get("expected_pages_blake3") != expected_digest
+                    or record.get("hash_mode", "cloudflare_pages_blake3") != expected_mode):
+                raise ValueError(f"Producer receipt does not verify manifest path and hash mode: {path}")
             member_name = f"{ROOT}/files/{path.lstrip('/')}"
             data = _read_member(tar, member_name)
-            observed_pages = _pages_hash(data, path.lstrip("/"))
-            if observed_pages != expected_pages:
-                raise ValueError(f"Independent Pages hash mismatch for {path}: {observed_pages} != {expected_pages}")
+            observed_pages = _asset_hash(data, path.lstrip("/"), expected_mode)
+            if observed_pages != expected_digest:
+                raise ValueError(f"Independent asset hash mismatch for {path} ({expected_mode}): {observed_pages} != {expected_digest}")
             observed_sha = hashlib.sha256(data).hexdigest()
             if provenance_by_path[path].get("sha256") != observed_sha:
                 raise ValueError(f"Independent SHA-256 mismatch for {path}")
