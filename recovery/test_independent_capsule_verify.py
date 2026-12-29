@@ -91,6 +91,23 @@ class IndependentCapsuleVerifyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Independent asset hash mismatch|SHA-256 mismatch"):
                 verify_capsule(archive, manifest, checksum)
 
+    def test_valid_capsule_passes_with_legacy_raw_hash_mode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive, manifest, checksum = build_fixture(
+                tmp, hash_mode="blake3_raw_bytes_legacy"
+            )
+            result = verify_capsule(archive, manifest, checksum)
+            self.assertTrue(result["verified"])
+            self.assertEqual(result["files_checked"], 1)
+
+    def test_seeded_legacy_file_corruption_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive, manifest, checksum = build_fixture(
+                tmp, corrupt=True, hash_mode="blake3_raw_bytes_legacy"
+            )
+            with self.assertRaisesRegex(ValueError, "Independent asset hash mismatch"):
+                verify_capsule(archive, manifest, checksum)
+
     def test_extra_capsule_file_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             archive, manifest, checksum = build_fixture(tmp, extra=True)
