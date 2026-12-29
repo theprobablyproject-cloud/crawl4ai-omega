@@ -27,6 +27,19 @@ def _overlap(left: str, right: str) -> bool:
     return a == b or a.startswith(b + "/") or b.startswith(a + "/")
 
 
+def _safe_repo_path(value: str) -> bool:
+    from pathlib import PurePosixPath
+    if not isinstance(value, str) or not value or "\\" in value:
+        return False
+    path = PurePosixPath(value)
+    return not path.is_absolute() and ".." not in path.parts and bool(path.parts)
+
+
+def _within_allowed_path(path: str, allowed: str) -> bool:
+    candidate, root = path.rstrip("/"), allowed.rstrip("/")
+    return candidate == root or candidate.startswith(root + "/")
+
+
 def _depends_transitively(task_id: str, target: str, dependencies: dict[str, list[str]], seen: set[str] | None = None) -> bool:
     seen = seen or set()
     if task_id in seen:
@@ -69,6 +82,14 @@ def validate_mission(mission: dict[str, Any]) -> list[str]:
     if not mission["scope"].get("included"):
         errors.append("scope.included must not be empty")
 
+    allowed_paths = mission["workspace"].get("allowed_paths", [])
+    if not isinstance(allowed_paths, list):
+        errors.append("workspace.allowed_paths must be an array")
+        allowed_paths = []
+    for allowed in allowed_paths:
+        if not _safe_repo_path(allowed):
+            errors.append(f"workspace.allowed_paths contains an unsafe repository path: {allowed!r}")
+
     agents = mission["agents"]
     agent_ids = [a.get("agent_id") for a in agents]
     task_ids = [a.get("task_id") for a in agents]
@@ -97,6 +118,11 @@ def validate_mission(mission: dict[str, Any]) -> list[str]:
             errors.append(f"{tid}: write task requires a named isolated branch")
         if write_paths[tid] and LEVEL.get(level, 99) < LEVEL["P2"]:
             errors.append(f"{tid}: write_paths require P2 or higher")
+        for write_path in write_paths[tid]:
+            if not _safe_repo_path(write_path):
+                errors.append(f"{tid}: unsafe write path {write_path!r}")
+            elif not allowed_paths or not any(_within_allowed_path(write_path, allowed) for allowed in allowed_paths):
+                errors.append(f"{tid}: write path {write_path!r} is outside workspace.allowed_paths")
     for task_id in task_ids:
         if task_id in dependencies and _depends_transitively(task_id, task_id, dependencies):
             errors.append(f"{task_id}: dependency cycle detected")
@@ -124,7 +150,13 @@ def validate_mission(mission: dict[str, Any]) -> list[str]:
         if any(a.get("status") != "COMPLETE" for a in agents):
             errors.append("COMPLETE requires every assigned task to be COMPLETE")
 
-    evidence_ids = {e.get("evidence_id") for e in mission["evidence"]}
+    evidence_id_list = [e.get("evidence_id") for e in mission["evidence"]]
+    if len(evidence_id_list) != len(set(evidence_id_list)):
+        errors.append("evidence_id values must be unique")
+    evidence_ids = set(evidence_id_list)
+    handoff_ids = [h.get("handoff_id") for h in mission["handoffs"]]
+    if len(handoff_ids) != len(set(handoff_ids)):
+        errors.append("handoff_id values must be unique")
     for handoff in mission["handoffs"]:
         if handoff.get("from_task_id") not in known_tasks:
             errors.append(f"{handoff.get('handoff_id')}: unknown from_task_id")
