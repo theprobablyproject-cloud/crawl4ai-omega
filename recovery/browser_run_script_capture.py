@@ -127,6 +127,8 @@ def process_script_response(
                 "path": path,
                 "verified": False,
                 "rejection_reason": str(exc),
+                "http_status": item.get("status"),
+                "retry_after": item.get("retryAfter"),
             }
             rejected += 1
             disposition = "rejected"
@@ -141,6 +143,7 @@ def process_script_response(
         "accepted": accepted,
         "rejected": rejected,
         "pending": pending,
+        "stop_reason": result.get("stopReason"),
         "results": details,
     }
 
