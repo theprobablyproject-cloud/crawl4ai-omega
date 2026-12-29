@@ -33,11 +33,14 @@ class ProductionManifestScopeTests(unittest.TestCase):
         for item in pilot["files"]:
             self.assertIn(item["path"], full_by_path)
             self.assertEqual(item["pages_blake3"], full_by_path[item["path"]]["pages_blake3"])
+            self.assertEqual(item.get("hash_mode", "cloudflare_pages_blake3"), full_by_path[item["path"]].get("hash_mode", "cloudflare_pages_blake3"))
 
     def test_legacy_raw_hash_mode_is_explicit_and_per_file(self):
         pilot = json.loads(PILOT.read_text(encoding="utf-8"))
         modes = {item["path"]: item.get("hash_mode", "cloudflare_pages_blake3") for item in pilot["files"]}
         self.assertEqual(modes["/assets/tpp-bright-editorial-calendar.css"], "blake3_raw_bytes_legacy")
+        legacy = next(item for item in pilot["files"] if item["path"] == "/assets/tpp-bright-editorial-calendar.css")
+        self.assertIn("raw_response_bytes", legacy.get("hash_mode_evidence", ""))
         self.assertTrue(all(mode in {"cloudflare_pages_blake3", "blake3_raw_bytes_legacy"} for mode in modes.values()))
         self.assertEqual(sum(mode == "blake3_raw_bytes_legacy" for mode in modes.values()), 1)
 
