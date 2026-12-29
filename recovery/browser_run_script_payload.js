@@ -18,6 +18,7 @@ async ({ context }) => {
     "Pragma": "no-cache"
   };
   const results = [];
+  let stopReason = null;
   for (const path of paths) {
     const requestedUrl = "https://" + host + path + "?omega_raw_probe=flight29c";
     try {
@@ -25,6 +26,9 @@ async ({ context }) => {
         headers,
         timeout: 15000
       });
+      const status = response.status();
+      const responseHeaders = response.headers();
+      const retryAfter = responseHeaders["retry-after"] || null;
       const body = new Uint8Array(await response.body());
       let binary = "";
       for (let offset = 0; offset < body.length; offset += 0x8000) {
@@ -34,12 +38,21 @@ async ({ context }) => {
         path,
         requestedUrl,
         finalUrl: response.url(),
-        status: response.status(),
-        contentType: response.headers()["content-type"] || null,
-        contentEncoding: response.headers()["content-encoding"] || null,
+        status,
+        contentType: responseHeaders["content-type"] || null,
+        contentEncoding: responseHeaders["content-encoding"] || null,
+        retryAfter,
         contentLength: body.length,
         bodyBase64: btoa(binary)
       });
+      if (status === 429) {
+        stopReason = "HTTP 429; stop all further requests and honor Retry-After: " + (retryAfter || "not supplied");
+        break;
+      }
+      if (status >= 500) {
+        stopReason = "HTTP " + status + "; stop further requests and preserve the service response";
+        break;
+      }
     } catch (error) {
       results.push({
         path,
@@ -47,11 +60,14 @@ async ({ context }) => {
         status: null,
         error: String(error)
       });
+      stopReason = "Request error; stop further requests: " + String(error);
+      break;
     }
   }
   return {
     source: "browser-run-script-playwright-api-request",
     deploymentHost: host,
+    stopReason,
     results
   };
 };
