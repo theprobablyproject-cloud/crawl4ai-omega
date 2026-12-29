@@ -150,7 +150,8 @@ def resolve_verified_bytes(
     if candidate_dir is not None:
         direct = candidate_dir / relative
         candidates = ([direct] if direct.is_file() else [])
-        candidates.extend(p for p in candidate_dir.rglob(relative.name) if p.is_file() and p != direct)
+        suffix_pattern = "*" + relative.suffix if relative.suffix else relative.name
+        candidates.extend(p for p in candidate_dir.rglob(suffix_pattern) if p.is_file() and p != direct)
         for candidate in candidates:
             data = candidate.read_bytes()
             observed = pages_hash(data, relative.as_posix())
