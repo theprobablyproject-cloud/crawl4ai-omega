@@ -43,6 +43,16 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
         self.assertEqual(result, data)
         self.assertTrue(receipt["verified"])
 
+    def test_encoded_request_path_is_accepted_after_decoding(self):
+        data = b"<!doctype html><html><body>encoded route</body></html>"
+        captured = item("/about.html", data, final_path="/about")
+        captured["requestedUrl"] = f"https://{HOST}/about%2Ehtml?omega_raw_probe=flight29c"
+        result, receipt = verify_script_item(
+            captured, "/about.html", pages_hash(data, "about.html"), HOST
+        )
+        self.assertEqual(result, data)
+        self.assertTrue(receipt["verified"])
+
     def test_exact_css_bytes_are_accepted(self):
         data = b"body{color:#222}\n"
         captured = item("/assets/app.css", data)
