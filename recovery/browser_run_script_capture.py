@@ -125,6 +125,8 @@ def process_script_response(
             receipt = {
                 "source": "cloudflare-browser-run-script-playwright-api-request",
                 "path": path,
+                "requested_url": item.get("requestedUrl"),
+                "final_url": item.get("finalUrl"),
                 "verified": False,
                 "rejection_reason": str(exc),
                 "http_status": item.get("status"),
