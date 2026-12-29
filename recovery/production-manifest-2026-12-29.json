@@ -35,7 +35,7 @@
       "path": "/assets/tpp-bright-editorial-calendar.css",
       "pages_blake3": "7c2cd4c459fc2f689a910b4b3287bea2",
       "hash_mode": "blake3_raw_bytes_legacy",
-      "hash_mode_evidence": "Cloudflare deployment manifest hash equals both the ETag asset key and BLAKE3(raw_response_bytes) for the exact response body; BLAKE3(Base64(response_bytes) + 'css') differs. This path alone is explicitly verified in blake3_raw_bytes_legacy mode."
+      "hash_mode_evidence": "raw_response_bytes: exact 5,018-byte immutable-deployment response body has BLAKE3(raw bytes) equal to the manifest asset key; response ETag independently equals the same key. ETag is corroboration only, not the acceptance hash."
     },
     {
       "path": "/assets/media-calendar.css",
