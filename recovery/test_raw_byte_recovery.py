@@ -1,6 +1,6 @@
 import pathlib
 import unittest
-from raw_byte_recovery import pages_hash, safe_relative_path, encoded_url, response_diagnostics
+from raw_byte_recovery import pages_hash, safe_relative_path, encoded_url, response_diagnostics, resolve_verified_bytes
 
 
 class RecoveryVerifierTests(unittest.TestCase):
@@ -63,6 +63,33 @@ class RecoveryVerifierTests(unittest.TestCase):
                 source = bytes(i % 251 for i in range(case["input_len"]))
                 observed = blake3(source).digest(length=131).hex()
                 self.assertEqual(observed, case["hash"])
+
+
+    def test_etag_match_cannot_accept_mismatched_body(self):
+        expected = pages_hash(b"original source bytes", "file.css")
+        transformed = b"transformed response bytes"
+
+        def fake_fetcher(url, headers):
+            return transformed, {
+                "status": 200,
+                "requested_url": url,
+                "final_url": url,
+                "content_type": "text/css",
+                "etag": f'"{expected}"',
+                "bytes": len(transformed),
+            }
+
+        data, winner, attempts = resolve_verified_bytes(
+            pathlib.PurePosixPath("file.css"),
+            expected,
+            [("fixture", "https://example.test")],
+            fetcher=fake_fetcher,
+        )
+        self.assertIsNone(data)
+        self.assertEqual(winner, {})
+        self.assertTrue(all(attempt["etag_matches_expected_pages_key"] for attempt in attempts))
+        self.assertTrue(all(not attempt["match"] for attempt in attempts))
+        self.assertTrue(all(attempt["verification_basis"] == "unverified-response-body" for attempt in attempts))
 
 
 if __name__ == "__main__":
