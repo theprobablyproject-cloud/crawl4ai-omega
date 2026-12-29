@@ -1,0 +1,16 @@
+:root{color-scheme:dark;--omega-obsidian-charcoal:#19161f;--omega-investigator-parchment:#f0e5d1;--omega-archive-tan:#cbbba3;--omega-royal-purple:#60309e;--omega-lavender:#c5aaf4;--bg:#19161f;--panel:#24202b;--ink:#f0e5d1;--muted:#cbbba3;--line:#51465f;--cyan:#c5aaf4;--gold:#cbbba3}
+body{background:#19161f!important;color:#f0e5d1!important}
+body a,.omega-nav a,.omega-breadcrumb a{color:#c5aaf4!important}
+body a:hover{color:#f0e5d1!important}
+body h1,body h2,body h3,body h4,body strong{color:#f0e5d1!important}
+body p,body li,body small,body figcaption,.dek,.omega-dek,.omega-fact span{color:#cbbba3!important}
+.eyebrow,.omega-eyebrow,.node-eyebrow,.card-code,.content h3{color:#c5aaf4!important}
+.omega-brand,.top a,.top .wrap>a{color:#f0e5d1!important}
+.omega-brand small,.omega-breadcrumb,.omega-fact strong,.fact small{color:#cbbba3!important}
+.omega-card,.side section,.node-card,.node-panel,.note,.omega-note{background:#24202b!important;border-color:#51465f!important}
+.omega-card h2,.side h2,.content h2{color:#f0e5d1!important}
+.omega-card p,.omega-card li,.content p,.content li,.fact,.omega-footer,.footer{color:#cbbba3!important}
+.omega-tag,.tag,.node-tag{background:rgba(197,170,244,.08)!important;border-color:rgba(197,170,244,.35)!important;color:#c5aaf4!important}
+.omega-note,.note{border-left-color:#cbbba3!important}
+.omega-topbar,.top,.omega-footer,.footer{border-color:#51465f!important}
+.omega-footer,.footer{color:#cbbba3!important}
