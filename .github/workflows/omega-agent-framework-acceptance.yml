@@ -19,21 +19,19 @@ jobs:
     steps:
       - name: Check out recovery workspace
         uses: actions/checkout@v4
-      - name: Fetch public isolated Omega agent framework branch
-        run: git clone --depth 1 --branch omega-agent-framework/reliability-build-20261229 https://github.com/theprobablyproject-cloud/probably-project-website.git omega-agent-framework
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Validate mission schema and unit tests
         run: |
-          python -m json.tool omega-agent-framework/agent-framework/mission-contract.schema.json > /dev/null
-          python -m json.tool omega-agent-framework/agent-framework/examples/source-recovery-mission.json > /dev/null
-          cd omega-agent-framework/agent-framework
+          python -m json.tool framework-test-snapshot/mission-contract.schema.json > /dev/null
+          python -m json.tool framework-test-snapshot/examples/source-recovery-mission.json > /dev/null
+          cd framework-test-snapshot
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Produce saved handoff packet, synthetic capsule, and checkpoint
         run: |
-          python omega-agent-framework/agent-framework/acceptance_harness.py produce --output omega-producer
+          python framework-test-snapshot/acceptance_harness.py produce --output omega-producer
       - name: Transfer packet to independent QC context
         uses: actions/upload-artifact@v4
         with:
@@ -47,8 +45,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fetch public isolated Omega agent framework branch
-        run: git clone --depth 1 --branch omega-agent-framework/reliability-build-20261229 https://github.com/theprobablyproject-cloud/probably-project-website.git omega-agent-framework
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -60,7 +56,7 @@ jobs:
           path: omega-producer
       - name: Independently inspect handoff, extract capsule, and detect seeded mismatch
         run: |
-          python omega-agent-framework/agent-framework/acceptance_harness.py verify --input omega-producer --output omega-qc
+          python framework-test-snapshot/acceptance_harness.py verify --input omega-producer --output omega-qc
       - name: Return explicit handoff acceptance to resume context
         uses: actions/upload-artifact@v4
         with:
@@ -74,8 +70,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fetch public isolated Omega agent framework branch
-        run: git clone --depth 1 --branch omega-agent-framework/reliability-build-20261229 https://github.com/theprobablyproject-cloud/probably-project-website.git omega-agent-framework
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -92,7 +86,7 @@ jobs:
           path: omega-qc
       - name: Resume a second mission from saved checkpoint only
         run: |
-          python omega-agent-framework/agent-framework/acceptance_harness.py resume --input omega-producer --qc omega-qc --output omega-resume
+          python framework-test-snapshot/acceptance_harness.py resume --input omega-producer --qc omega-qc --output omega-resume
       - name: Preserve second-mission resume receipt
         uses: actions/upload-artifact@v4
         with:
