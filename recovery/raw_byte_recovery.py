@@ -89,6 +89,30 @@ def request_candidates(url: str, path: str) -> list[tuple[str, dict[str, str]]]:
         (parsed.scheme, parsed.netloc, parsed.path, urllib.parse.urlencode(query), parsed.fragment)
     )
     candidates.append((query_url, dict(base_headers), "GET/query-probe"))
+
+    # Cloudflare Pages clean-URL and path normalization rules may intercept a
+    # literal ".html" request before the static asset resolver. Percent-encoded
+    # path probes preserve the same logical asset while testing that routing layer.
+    encoded_path = parsed.path
+    if encoded_path.lower().endswith(".html"):
+        candidates.append((
+            urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, encoded_path[:-5] + "%2Ehtml", parsed.query, parsed.fragment)),
+            dict(base_headers), "GET/encoded-dot-html"
+        ))
+        if len(encoded_path) > 1:
+            first = encoded_path[1]
+            candidates.append((
+                urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, "/" + "%" + format(ord(first), "02X") + encoded_path[2:], parsed.query, parsed.fragment)),
+                dict(base_headers), "GET/encoded-first-path-character"
+            ))
+    elif "." in pathlib.PurePosixPath(encoded_path).name:
+        stem, suffix = encoded_path.rsplit(".", 1)
+        if suffix:
+            encoded_suffix = suffix[:-1] + "%" + format(ord(suffix[-1]), "02X")
+            candidates.append((
+                urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, stem + "." + encoded_suffix, parsed.query, parsed.fragment)),
+                dict(base_headers), "GET/encoded-extension-character"
+            ))
     return candidates
 
 
