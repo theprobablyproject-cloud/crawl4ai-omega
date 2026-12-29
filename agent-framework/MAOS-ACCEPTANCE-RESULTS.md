@@ -88,3 +88,21 @@ The separate Cloudflare recovery workflow [run 52611185750](https://github.com/t
 The same run correctly failed the production recovery gate. Six paths remain unresolved: the three HTML pages affected by clean-URL routing and the three page-specific CSS assets whose ETags match the expected Pages keys but whose returned bodies fail the exact hash. Existing GitHub candidates and the Flight 076 archive did not supply matching bytes. The Browser Rendering cooldown remains active.
 
 No production capsule has been created, no partial set has been certified, and no Dropbox capsule upload/readback has occurred. The MAOS implementation and synthetic handoff/capsule/resume harness remain PASS, but full operational acceptance remains BLOCKED until the real production source capsule and independent Dropbox readback gates pass.
+
+
+## 8. Independent acceptance rerun — 29 December 2026
+
+A later, separate workflow run re-executed the three-context acceptance after the recovery work had expanded. [GitHub Actions run 52612325601](https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/52612325601) completed successfully:
+
+| Stage | Job ID | Result |
+|---|---:|---|
+| Producer | 162805494195 | PASS — 15 mission-contract tests; synthetic capsule and checkpoint produced |
+| Independent QC | 162805616442 | PASS — separate artifact retrieval, capsule extraction and hash verification; seeded mismatch detected |
+| Second-mission resume | 162805758887 | PASS — saved checkpoint and independent QC receipt loaded; second mission resumed |
+
+- Synthetic capsule SHA-256: `93e366327d7176bed7ee706e9a490d85b773243197432a7ce4e7551f5be61094`.
+- Producer artifact: `18183371652`; independent-QC artifact: `18183013970`; resume artifact: `18183363062`.
+- Independent QC receipt: `handoff_status=ACCEPTED`, `seeded_mismatch_detection=PASS`.
+- Resume receipt: `resume_result=PASS`, `budget_usd=0`.
+
+This rerun reconfirms MAOS v1.0 synthetic acceptance. It does not change the production recovery disposition: six Cloudflare paths remain unresolved, no complete source capsule exists, and permanent Dropbox archive/readback remains unperformed.
