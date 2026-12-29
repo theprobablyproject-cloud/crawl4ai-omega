@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Fail-closed importer for Browser Run /script Playwright raw-response captures."""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import pathlib
+import urllib.parse
+from typing import Any
+
+from raw_byte_recovery import pages_hash, safe_relative_path
+
+
+def verify_script_item(
+    item: dict[str, Any],
+    path: str,
+    expected_pages_hash: str,
+    deployment_host: str,
+) -> tuple[bytes, dict[str, Any]]:
+    relative = safe_relative_path(path)
+    if item.get("path") != path:
+        raise ValueError("Captured item path does not match the manifest path")
+    if item.get("error"):
+        raise ValueError(f"Browser Run Playwright request failed: {item['error']}")
+    if item.get("status") != 200:
+        raise ValueError(f"Asset HTTP status is not 200: {item.get('status')!r}")
+
+    requested_url = item.get("requestedUrl")
+    final_url = item.get("finalUrl")
+    if not isinstance(requested_url, str) or not isinstance(final_url, str):
+        raise ValueError("Requested or final URL is missing")
+    requested = urllib.parse.urlsplit(requested_url)
+    final = urllib.parse.urlsplit(final_url)
+    host = deployment_host.lower()
+    if requested.scheme != "https" or requested.netloc.lower() != host:
+        raise ValueError("Requested URL is not on the immutable deployment host")
+    if final.scheme != "https" or final.netloc.lower() != host:
+        raise ValueError("Final URL left the immutable deployment host")
+
+    requested_path = "/" + relative.as_posix()
+    clean_path = "/" + relative.with_suffix("").as_posix()
+    allowed_final_paths = {requested_path, clean_path} if relative.suffix.lower() == ".html" else {requested_path}
+    if requested.path != requested_path:
+        raise ValueError("Requested URL path does not match the manifest path")
+    if final.path not in allowed_final_paths:
+        raise ValueError("Final URL path is not the requested asset or its clean-URL equivalent")
+
+    encoding = item.get("contentEncoding")
+    if encoding not in (None, "", "identity"):
+        raise ValueError(f"Non-identity content encoding is not accepted: {encoding!r}")
+    body_base64 = item.get("bodyBase64")
+    if not isinstance(body_base64, str) or not body_base64:
+        raise ValueError("Captured response has no Base64 body")
+    try:
+        data = base64.b64decode(body_base64, validate=True)
+    except Exception as exc:
+        raise ValueError(f"Captured response Base64 is invalid: {exc}") from exc
+    if item.get("contentLength") != len(data):
+        raise ValueError("Captured byte length does not match the decoded response body")
+
+    observed = pages_hash(data, relative.as_posix())
+    expected = expected_pages_hash.lower()
+    receipt = {
+        "schema_version": "1.0",
+        "source": "cloudflare-browser-run-script-playwright-api-request",
+        "path": path,
+        "requested_url": requested_url,
+        "final_url": final_url,
+        "http_status": item.get("status"),
+        "content_type": item.get("contentType"),
+        "content_encoding": encoding,
+        "bytes": len(data),
+        "expected_pages_blake3": expected,
+        "observed_pages_blake3": observed,
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "verified": observed == expected,
+        "verification_basis": "Base64-decoded Playwright APIRequestContext response body; Pages BLAKE3",
+    }
+    if observed != expected:
+        raise ValueError(f"Raw response body does not match the manifest: {observed} != {expected}")
+    return data, receipt
+
+
+def process_script_response(
+    response: dict[str, Any],
+    manifest_path: pathlib.Path,
+    deployment_host: str,
+    candidate_dir: pathlib.Path,
+    receipt_dir: pathlib.Path,
+) -> dict[str, Any]:
+    if response.get("success") is not True:
+        raise ValueError("Browser Run /script response success is not true")
+    result = response.get("result")
+    if not isinstance(result, dict) or not isinstance(result.get("results"), list):
+        raise ValueError("Browser Run /script result has no results array")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    expected = {x["path"]: x["pages_blake3"] for x in manifest.get("files", [])}
+    results = result["results"]
+    by_path: dict[str, dict[str, Any]] = {}
+    for item in results:
+        path = item.get("path")
+        if path not in expected:
+            raise ValueError(f"Browser Run returned a path outside the manifest: {path!r}")
+        if path in by_path:
+            raise ValueError(f"Browser Run returned a duplicate path: {path}")
+        by_path[path] = item
+
+    candidate_dir.mkdir(parents=True, exist_ok=True)
+    receipt_dir.mkdir(parents=True, exist_ok=True)
+    accepted = rejected = 0
+    details = []
+    for path, item in by_path.items():
+        try:
+            data, receipt = verify_script_item(item, path, expected[path], deployment_host)
+            relative = safe_relative_path(path)
+            target = candidate_dir / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            receipt["accepted_candidate_path"] = target.relative_to(candidate_dir).as_posix()
+            accepted += 1
+            disposition = "accepted"
+        except (ValueError, KeyError, TypeError) as exc:
+            receipt = {
+                "source": "cloudflare-browser-run-script-playwright-api-request",
+                "path": path,
+                "verified": False,
+                "rejection_reason": str(exc),
+            }
+            rejected += 1
+            disposition = "rejected"
+        receipt_path = receipt_dir / (safe_relative_path(path).name + ".script.json")
+        receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        details.append({"path": path, "disposition": disposition, "receipt": receipt_path.name})
+
+    pending = len(expected) - len(by_path)
+    return {
+        "indexed": len(expected),
+        "returned": len(by_path),
+        "accepted": accepted,
+        "rejected": rejected,
+        "pending": pending,
+        "results": details,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--response-json", required=True)
+    parser.add_argument("--manifest", required=True)
+    parser.add_argument("--deployment-host", required=True)
+    parser.add_argument("--candidate-dir", required=True)
+    parser.add_argument("--receipt-dir", required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    response = json.loads(pathlib.Path(args.response_json).read_text(encoding="utf-8"))
+    result = process_script_response(
+        response,
+        pathlib.Path(args.manifest),
+        args.deployment_host,
+        pathlib.Path(args.candidate_dir),
+        pathlib.Path(args.receipt_dir),
+    )
+    pathlib.Path(args.output).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
