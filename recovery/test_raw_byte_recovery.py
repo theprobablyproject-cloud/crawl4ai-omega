@@ -1,6 +1,6 @@
 import pathlib
 import unittest
-from raw_byte_recovery import pages_hash, verification_hash, safe_relative_path, encoded_url, response_diagnostics, resolve_verified_bytes
+from raw_byte_recovery import pages_hash, verification_hash, safe_relative_path, encoded_url, request_candidates, response_diagnostics, resolve_verified_bytes
 
 
 class RecoveryVerifierTests(unittest.TestCase):
