@@ -36,3 +36,18 @@ The separate MAOS v1.0 acceptance workflow passed on [run 52609621996](https://g
 ## Closeout gate
 
 Do not mark this recovery complete until all 16 baseline paths pass exact byte verification, the production capsule is created and independently extracted/rehash-verified, the capsule is stored in a new Dropbox folder keyed by deployment ID, and an independent readback verifies the stored bytes. Then expand the manifest from the bounded 16-path subset to all 303 deployed assets. No production write, merge, deployment, or public release is authorized by this prototype.
+
+
+## Flight 29 integrity hardening
+
+- The verifier accepts a source only when the exact downloaded response-body bytes match the expected Cloudflare Pages asset key: BLAKE3(Base64(file bytes) + UTF-8 filename extension without the leading dot), first 32 lowercase hexadecimal characters.
+- ETag is recorded as diagnostic metadata only. It is never substituted for a locally calculated response-body hash.
+- Candidate files are searched recursively by extension and are accepted only after the same exact Pages-hash check. GitHub commit/blob identity is provenance, not acceptance.
+- The immutable capsule's internal file bytes are independently checked with per-file SHA-256; the archive also receives a SHA-256 sidecar.
+- `browser_run_capture.py` is a local, network-free verifier for a saved Cloudflare Browser Run `/content` response. It accepts the exact UTF-8 `result` string only when API success, HTTP 200, the immutable deployment host, allowed request/final paths, and the manifest Pages hash all match. A rendered/wrapped response is rejected. It does not retry or evade Retry-After.
+- `test_browser_run_capture.py` covers clean-URL HTML, exact CSS text, hash mismatch, unsuccessful response, non-200 status, host change, and unexpected final path.
+- Browser Run use remains gated by the recorded cooldown and the $0.00 included-free-usage ceiling.
+
+## Current bounded incident status
+
+The 16-path pilot still has six unresolved source-byte mismatches (three HTML and three CSS). Historical GitHub candidates and prior production deployment URLs have not produced exact matching bytes. No source capsule has been created; no production write, merge, preview deployment, or production deployment has occurred.
