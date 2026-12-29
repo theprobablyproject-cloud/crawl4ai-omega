@@ -78,7 +78,7 @@ class IndependentCapsuleVerifyTests(unittest.TestCase):
     def test_seeded_file_corruption_fails_even_when_archive_checksum_is_updated(self):
         with tempfile.TemporaryDirectory() as tmp:
             archive, manifest, checksum = build_fixture(tmp, corrupt=True)
-            with self.assertRaisesRegex(ValueError, "Pages hash mismatch|SHA-256 mismatch"):
+            with self.assertRaisesRegex(ValueError, "Independent asset hash mismatch|SHA-256 mismatch"):
                 verify_capsule(archive, manifest, checksum)
 
     def test_extra_capsule_file_fails_closed(self):
