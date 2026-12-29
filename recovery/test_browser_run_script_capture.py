@@ -194,7 +194,7 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
                 response, manifest_path, HOST, root / "candidates", root / "receipts"
             )
             self.assertEqual(result["rejected"], 1)
-            receipt = json.loads((root / "receipts" / "about.html.script.json").read_text(encoding="utf-8"))
+            receipt = json.loads((root / "receipts" / "about.html.default.script.json").read_text(encoding="utf-8"))
             self.assertEqual(receipt["http_status"], 429)
             self.assertEqual(receipt["retry_after"], "7200")
             self.assertFalse((root / "candidates" / "about.html").exists())
