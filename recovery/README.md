@@ -79,3 +79,6 @@ The importer accepts only Base64-decoded bytes that pass the exact Pages BLAKE3 
 **Cooldown:** Do not invoke Browser Run before `2026-12-30T00:01:00Z`. This is a conservative retry boundary, not a capacity guarantee. Use only included free usage, one bounded session, no paid overage, and stop on any new 429. Do not switch accounts, aliases, or routes to evade a rate limit.
 
 The diagnostic artifact now preserves mismatched response bodies with per-attempt metadata for independent inspection. These rejected bytes are evidence only and are never included in the source capsule.
+
+
+The Browser Run `/script` payload uses the documented Playwright `request` context directly. It stops the batch immediately on HTTP 429 (preserving `Retry-After`), HTTP 5xx, a transport error, or a cross-host redirect. Remaining paths are left pending and are not retried in that session.
