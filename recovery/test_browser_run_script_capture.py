@@ -121,7 +121,7 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
             )
             self.assertEqual(result["accepted"], 1)
             self.assertEqual(result["rejected"], 1)
-            self.assertEqual((candidate_dir / "about.html").read_bytes(), b"good")
+            self.assertEqual((candidate_dir / "default" / "about.html").read_bytes(), b"good")
             self.assertFalse((candidate_dir / "assets" / "app.css").exists())
 
     def test_saved_playwright_payload_is_read_only_and_covers_five_unresolved_paths(self):
@@ -142,6 +142,7 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
             "/assets/tpp-bright-editorial-calendar.css",
         ]:
             self.assertIn(target, payload)
+        self.assertNotIn("tpp-bright-editorial-calendar.css", payload)
 
     def test_429_stop_reason_and_retry_after_are_preserved(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -168,7 +169,7 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
             self.assertEqual(result["rejected"], 1)
             self.assertEqual(result["pending"], 1)
             self.assertIn("HTTP 429", result["stop_reason"])
-            receipt = json.loads((root / "receipts" / "about.html.script.json").read_text())
+            receipt = json.loads((root / "receipts" / "about.html.default.script.json").read_text())
             self.assertEqual(receipt["retry_after"], "7200")
             self.assertEqual(receipt["http_status"], 429)
 
