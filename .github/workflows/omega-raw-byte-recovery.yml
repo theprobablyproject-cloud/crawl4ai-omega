@@ -1,6 +1,9 @@
 name: Omega raw-byte production recovery
 
 on:
+  push:
+    branches:
+      - omega/raw-byte-recovery-prototype-20261229
   workflow_dispatch:
     inputs:
       deployment_base_url:
@@ -31,7 +34,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check blake3
       - name: Fetch raw production bytes and verify
         env:
-          DEPLOYMENT_BASE_URL: ${{ inputs.deployment_base_url }}
+          DEPLOYMENT_BASE_URL: ${{ inputs.deployment_base_url || 'https://aa5ab3e6.theprobablyproject.pages.dev' }}
         run: |
           python recovery/raw_byte_recovery.py \
             --base-url "$DEPLOYMENT_BASE_URL" \
