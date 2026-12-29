@@ -1,91 +1,282 @@
 #!/usr/bin/env python3
-"""Read-only Cloudflare Pages raw-byte recovery with Pages BLAKE3 verification."""
+"""Read-only, multi-origin Cloudflare Pages source recovery with strict byte verification."""
 from __future__ import annotations
-import argparse, base64, datetime as dt, hashlib, json, pathlib, tarfile
-import urllib.error, urllib.parse, urllib.request
+
+import argparse
+import base64
+import datetime as dt
+import hashlib
+import json
+import pathlib
+import tarfile
+import urllib.error
+import urllib.parse
+import urllib.request
+from typing import Any, Callable
+
 from blake3 import blake3
+
 
 def pages_hash(data: bytes, path: str) -> str:
     extension = pathlib.PurePosixPath(path).suffix.lstrip(".").encode("utf-8")
     return blake3(base64.b64encode(data) + extension).hexdigest()[:32]
 
+
 def safe_relative_path(raw: str) -> pathlib.PurePosixPath:
     value = raw.lstrip("/")
     path = pathlib.PurePosixPath(value)
-    if not value or path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
+    if (
+        not value
+        or path.is_absolute()
+        or "\\" in value
+        or any(part in ("", ".", "..") for part in path.parts)
+    ):
         raise ValueError(f"Unsafe manifest path: {raw!r}")
     return path
 
-def fetch_bytes(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent":"Omega-ReadOnly-Recovery/1.0","Accept":"*/*","Accept-Encoding":"identity","Cache-Control":"no-cache","Pragma":"no-cache"}, method="GET")
+
+def request_candidates(url: str, path: str) -> list[tuple[str, dict[str, str]]]:
+    base_headers = {
+        "User-Agent": "Omega-ReadOnly-Recovery/2.0",
+        "Accept": "*/*",
+        "Accept-Encoding": "identity",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+    }
+    candidates = [(url, dict(base_headers), "GET/identity")]
+    range_headers = dict(base_headers)
+    range_headers["Range"] = "bytes=0-"
+    candidates.append((url, range_headers, "GET/range-full"))
+    octet_headers = dict(base_headers)
+    octet_headers["Accept"] = "application/octet-stream"
+    candidates.append((url, octet_headers, "GET/octet-stream"))
+    parsed = urllib.parse.urlsplit(url)
+    query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+    query.append(("__omega_raw_probe", "1"))
+    query_url = urllib.parse.urlunsplit(
+        (parsed.scheme, parsed.netloc, parsed.path, urllib.parse.urlencode(query), parsed.fragment)
+    )
+    candidates.append((query_url, dict(base_headers), "GET/query-probe"))
+    return candidates
+
+
+def fetch_response(url: str, headers: dict[str, str]) -> tuple[bytes, dict[str, Any]]:
+    request = urllib.request.Request(url, headers=headers, method="GET")
     with urllib.request.urlopen(request, timeout=45) as response:
-        if response.status != 200:
-            raise RuntimeError(f"Unexpected HTTP status {response.status} for {url}")
-        return response.read(), {"status": response.status, "content_type": response.headers.get("Content-Type"), "content_encoding": response.headers.get("Content-Encoding"), "etag": response.headers.get("ETag"), "last_modified": response.headers.get("Last-Modified"), "cache_control": response.headers.get("Cache-Control"), "cf_cache_status": response.headers.get("CF-Cache-Status"), "age": response.headers.get("Age")}
+        status = response.status
+        data = response.read()
+        meta = {
+            "status": status,
+            "requested_url": url,
+            "final_url": response.geturl(),
+            "content_type": response.headers.get("Content-Type"),
+            "content_encoding": response.headers.get("Content-Encoding"),
+            "content_range": response.headers.get("Content-Range"),
+            "etag": response.headers.get("ETag"),
+            "last_modified": response.headers.get("Last-Modified"),
+            "cache_control": response.headers.get("Cache-Control"),
+            "cf_cache_status": response.headers.get("CF-Cache-Status"),
+            "age": response.headers.get("Age"),
+            "bytes": len(data),
+        }
+        if status not in (200, 206):
+            raise RuntimeError(f"Unexpected HTTP status {status}")
+        if status == 206:
+            content_range = response.headers.get("Content-Range", "")
+            if not content_range.startswith("bytes 0-") or "/" not in content_range:
+                raise RuntimeError(f"Incomplete or unexpected range response: {content_range!r}")
+            total = content_range.rsplit("/", 1)[1]
+            if total.isdigit() and len(data) != int(total):
+                raise RuntimeError(f"Range response incomplete: received {len(data)} of {total} bytes")
+        return data, meta
+
+
+def encoded_url(base_url: str, relative: pathlib.PurePosixPath) -> str:
+    return urllib.parse.urljoin(
+        base_url.rstrip("/") + "/",
+        urllib.parse.quote(relative.as_posix(), safe="/"),
+    )
+
+
+def resolve_verified_bytes(
+    relative: pathlib.PurePosixPath,
+    expected: str,
+    source_bases: list[tuple[str, str]],
+    fetcher: Callable[[str, dict[str, str]], tuple[bytes, dict[str, Any]]] = fetch_response,
+) -> tuple[bytes | None, dict[str, Any], list[dict[str, Any]]]:
+    attempts: list[dict[str, Any]] = []
+    for source_name, base in source_bases:
+        canonical_url = encoded_url(base, relative)
+        for candidate_url, headers, method in request_candidates(canonical_url, relative.as_posix()):
+            attempt: dict[str, Any] = {
+                "source": source_name,
+                "method": method,
+                "requested_url": candidate_url,
+            }
+            try:
+                data, meta = fetcher(candidate_url, headers)
+                observed = pages_hash(data, relative.as_posix())
+                attempt.update(meta)
+                attempt["observed_pages_blake3"] = observed
+                attempt["match"] = observed == expected
+                attempts.append(attempt)
+                if observed == expected:
+                    return data, attempt, attempts
+            except (urllib.error.URLError, TimeoutError, OSError, RuntimeError) as exc:
+                attempt.update({"match": False, "error": str(exc)})
+                attempts.append(attempt)
+    return None, {}, attempts
+
+
+def verify_archive(archive: pathlib.Path, expected_by_path: dict[str, str]) -> dict[str, Any]:
+    checked = 0
+    with tarfile.open(archive, "r:gz") as tar:
+        members = {m.name: m for m in tar.getmembers() if m.isfile()}
+        for path, expected in expected_by_path.items():
+            member_name = "omega-source-capsule/files/" + path.lstrip("/")
+            member = members.get(member_name)
+            if member is None:
+                raise RuntimeError(f"Capsule is missing {member_name}")
+            stream = tar.extractfile(member)
+            if stream is None:
+                raise RuntimeError(f"Cannot read {member_name} from capsule")
+            data = stream.read()
+            observed = pages_hash(data, path.lstrip("/"))
+            if observed != expected:
+                raise RuntimeError(f"Capsule self-check failed for {path}: {observed} != {expected}")
+            checked += 1
+    return {"passed": True, "files_checked": checked}
+
+
+def write_archive(bundle: pathlib.Path, archive: pathlib.Path) -> None:
+    with tarfile.open(archive, "w:gz") as tar:
+        tar.add(bundle, arcname="omega-source-capsule")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base-url", required=True)
+    parser.add_argument("--base-url", required=True, help="Immutable Cloudflare Pages deployment URL")
+    parser.add_argument("--fallback-base-url", action="append", default=[], help="Independent read-only source URL; repeatable")
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--output-dir", required=True)
     args = parser.parse_args()
-    base_url = args.base_url.rstrip("/") + "/"
-    parsed = urllib.parse.urlparse(base_url)
-    if parsed.scheme != "https" or not parsed.netloc:
-        raise ValueError("Deployment base URL must be HTTPS")
+
+    source_bases = [("cloudflare-immutable-deployment", args.base_url)]
+    source_bases.extend((f"fallback-{i+1}", value) for i, value in enumerate(args.fallback_base_url))
+    for label, value in source_bases:
+        parsed = urllib.parse.urlparse(value)
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise ValueError(f"{label} must be an HTTPS base URL")
+
     manifest_path = pathlib.Path(args.manifest)
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
+    if not isinstance(manifest.get("files"), list) or not manifest["files"]:
+        raise ValueError("Manifest must contain a non-empty files array")
     output = pathlib.Path(args.output_dir)
     bundle = output / "bundle"
     bundle.mkdir(parents=True, exist_ok=True)
-    receipt = {
-        "schema_version":"1.0",
-        "created_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
-        "source_base_url":base_url,
-        "manifest_file":manifest_path.name,
-        "manifest_sha256":hashlib.sha256(manifest_bytes).hexdigest(),
-        "verification_method":"BLAKE3(base64(file_bytes) + UTF-8 extension without leading dot), first 32 lowercase hex",
-        "files":[],
-        "verified":False
+
+    receipt: dict[str, Any] = {
+        "schema_version": "2.0",
+        "created_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "deployment_id": manifest.get("deployment_id"),
+        "source_bases": [{"name": name, "url": url} for name, url in source_bases],
+        "manifest_file": manifest_path.name,
+        "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+        "verification_method": "BLAKE3(base64(file_bytes) + UTF-8 extension without leading dot), first 32 lowercase hex",
+        "files": [],
+        "verified": False,
+        "capsule_self_check": {"passed": False, "files_checked": 0},
     }
-    failures=[]
+    failures: list[str] = []
+    expected_by_path: dict[str, str] = {}
+    provenance: list[dict[str, Any]] = []
+
     for item in manifest["files"]:
-        relative=safe_relative_path(item["path"])
-        expected=item["pages_blake3"].lower()
-        encoded=urllib.parse.quote(relative.as_posix(),safe="/")
-        url=urllib.parse.urljoin(base_url,encoded)
-        record={"path":"/"+relative.as_posix(),"url":url,"expected_pages_blake3":expected}
-        try:
-            data,response_meta=fetch_bytes(url)
-            observed=pages_hash(data,relative.as_posix())
-            record["response"] = response_meta
-            record.update({"bytes":len(data),"observed_pages_blake3":observed,
-                "sha256":hashlib.sha256(data).hexdigest(),"match":observed==expected})
-            if observed==expected:
-                dest=bundle.joinpath(*relative.parts)
-                dest.parent.mkdir(parents=True,exist_ok=True)
-                dest.write_bytes(data)
-            else:
-                failures.append(record["path"])
-        except (urllib.error.URLError,TimeoutError,OSError,RuntimeError) as exc:
-            record.update({"match":False,"error":str(exc)})
-            failures.append(record["path"])
+        relative = safe_relative_path(item["path"])
+        path_key = "/" + relative.as_posix()
+        expected = str(item["pages_blake3"]).lower()
+        if len(expected) != 32 or any(c not in "0123456789abcdef" for c in expected):
+            raise ValueError(f"Invalid Pages BLAKE3 value for {path_key}")
+        if path_key in expected_by_path:
+            raise ValueError(f"Duplicate manifest path: {path_key}")
+        expected_by_path[path_key] = expected
+
+        data, winner, attempts = resolve_verified_bytes(relative, expected, source_bases)
+        record = {
+            "path": path_key,
+            "expected_pages_blake3": expected,
+            "verified": data is not None,
+            "winning_attempt": winner or None,
+            "attempts": attempts,
+        }
         receipt["files"].append(record)
-    receipt["verified"]=not failures and len(receipt["files"])==len(manifest["files"])
-    receipt["failed_paths"]=failures
-    output.mkdir(parents=True,exist_ok=True)
-    (output/"recovery-receipt.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+        if data is None:
+            failures.append(path_key)
+            continue
+        destination = bundle / "files" / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
+        provenance.append({
+            "path": path_key,
+            "source": winner["source"],
+            "retrieval_method": winner["method"],
+            "requested_url": winner["requested_url"],
+            "final_url": winner.get("final_url"),
+            "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        })
+
+    receipt["failed_paths"] = failures
+    receipt["verified"] = not failures and len(receipt["files"]) == len(expected_by_path)
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "recovery-receipt.json").write_text(
+        json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     if not receipt["verified"]:
-        print(json.dumps(receipt,indent=2))
+        print(json.dumps(receipt, indent=2))
         raise SystemExit(f"Verification failed for {len(failures)} path(s); no capsule archive created.")
-    (bundle/"PRODUCTION-MANIFEST.json").write_bytes(manifest_bytes)
-    (bundle/"RECOVERY-RECEIPT.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n",encoding="utf-8")
-    archive=output/"omega-source-capsule.tar.gz"
-    with tarfile.open(archive,"w:gz") as tar:
-        tar.add(bundle,arcname="omega-source-capsule")
-    print(f"VERIFIED: {len(receipt['files'])} files; capsule={archive}; bytes={archive.stat().st_size}")
+
+    (bundle / "PRODUCTION-MANIFEST.json").write_bytes(manifest_bytes)
+    (bundle / "SOURCE-PROVENANCE.json").write_text(
+        json.dumps({"deployment_id": manifest.get("deployment_id"), "files": provenance}, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    (bundle / "RECOVERY-RECEIPT.json").write_text(
+        json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    archive = output / "omega-source-capsule.tar.gz"
+    write_archive(bundle, archive)
+    receipt["capsule_self_check"] = verify_archive(archive, expected_by_path)
+    (bundle / "RECOVERY-RECEIPT.json").write_text(
+        json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    write_archive(bundle, archive)
+    receipt["capsule_self_check"] = verify_archive(archive, expected_by_path)
+    (output / "recovery-receipt.json").write_text(
+        json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    archive_sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+    (output / "omega-source-capsule.tar.gz.sha256").write_text(
+        f"{archive_sha}  omega-source-capsule.tar.gz\n", encoding="utf-8"
+    )
+    if not receipt["capsule_self_check"]["passed"]:
+        raise SystemExit("Capsule archive self-check failed.")
+    print(json.dumps({
+        "verified": True,
+        "files": len(receipt["files"]),
+        "capsule": str(archive),
+        "capsule_bytes": archive.stat().st_size,
+        "capsule_sha256": archive_sha,
+        "capsule_self_check": receipt["capsule_self_check"],
+        "source_counts": {
+            name: sum(1 for p in provenance if p["source"] == name)
+            for name, _ in source_bases
+        },
+    }, indent=2))
     return 0
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     raise SystemExit(main())
