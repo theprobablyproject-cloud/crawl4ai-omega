@@ -151,9 +151,11 @@ def resolve_verified_bytes(
                 attempt.update(response_diagnostics(expected, observed, meta, candidate_url))
                 etag = str(meta.get("etag") or "").strip().strip('"').lower()
                 etag_match = len(etag) == 32 and etag == expected
-                attempt["verification_basis"] = "cloudflare-etag" if etag_match else "local-pages-hash"
+                attempt["verification_basis"] = "local-pages-hash" if observed == expected else "unverified-response-body"
+                attempt["etag_matches_expected_pages_key"] = etag_match
                 attempt["sha256"] = hashlib.sha256(data).hexdigest()
-                attempt["match"] = etag_match or observed == expected
+                # ETag is diagnostic only. Exact response-body Pages BLAKE3 is mandatory.
+                attempt["match"] = observed == expected
                 attempts.append(attempt)
                 if attempt["match"]:
                     return data, attempt, attempts
