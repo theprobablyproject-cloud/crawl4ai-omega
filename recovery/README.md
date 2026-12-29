@@ -82,3 +82,23 @@ The diagnostic artifact now preserves mismatched response bodies with per-attemp
 
 
 The Browser Run `/script` payload uses the documented Playwright `request` context directly. It stops the batch immediately on HTTP 429 (preserving `Retry-After`), HTTP 5xx, a transport error, or a cross-host redirect. Remaining paths are left pending and are not retried in that session.
+
+## Flight 29D progress — 29 December 2026
+
+The pilot recovery has advanced from 10/16 to **11/16 exact-body verified**. Five unresolved production assets remain:
+
+1. `/image-vault.html`
+2. `/about.html`
+3. `/contact.html`
+4. `/assets/tpp-bright-editorial-image-vault.css`
+5. `/assets/tpp-bright-editorial-about-contact.css`
+
+The calendar stylesheet is now accepted using an explicit per-file `blake3_raw_bytes_legacy` mode. Its exact 5,018-byte response body produces the immutable deployment manifest key under BLAKE3(raw bytes); the ETag corroborates the key but is not used as the acceptance hash. The default Cloudflare Pages formula remains unchanged. Both the 16-path pilot and full 303-path manifest declare the same single legacy-mode exception.
+
+The complete immutable 303-path manifest is available at `production-manifest-303-2026-12-29.json`; the 16-path pilot is an exact subset. The recovery workflow now has an explicit pilot/full manifest selector. Do not launch the 303-path recovery until the five pilot failures are resolved.
+
+Browser Run /script capture is prepared for only the five unresolved paths. It uses Playwright APIRequestContext, identity encoding, same-host-only redirects, literal and percent-encoded path probes, unique probe IDs, and a fail-closed importer that stages only exact hash matches. The importer preserves each probe separately and validates probe IDs before writing candidates. The payload stops on 429/403/5xx and preserves Retry-After. **Do not invoke Browser Run before `2026-12-30T00:01:00Z`**; this is a conservative retry boundary, not a capacity guarantee.
+
+Latest bounded recovery CI run: [52617500444](https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/52617500444). The MAOS framework's 21 tests and recovery suite's 45 tests passed; the recovery stage correctly failed closed on the five unresolved assets and created no capsule. The separate three-context MAOS synthetic acceptance remains PASS on [run 52610008122](https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/52610008122), including independent artifact verification, seeded-corruption detection, and second-mission resume.
+
+**Current disposition:** 11/16 pilot files verified; five unresolved; no Cloudflare source capsule; no independent source-capsule QC; no permanent Dropbox capsule archive. No production write, merge, preview deployment, production deployment, or provider change. Spend remains **$0.00**.
