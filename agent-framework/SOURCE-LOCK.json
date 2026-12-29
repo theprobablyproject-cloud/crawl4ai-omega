@@ -3,7 +3,7 @@
   "snapshot_type": "isolated execution mirror for independent tests; canonical framework remains in source repository branch",
   "source_repository": "theprobablyproject-cloud/probably-project-website",
   "source_ref": "omega-agent-framework/reliability-build-20261229",
-  "source_commit": "abc5260a2b6c0cc08260a1c36a102ab9b2981e42",
+  "source_commit": "5b3695c882b2dc749fcde0c01c5f2054ef92cbff",
   "source_files": [
     {
       "path": "agent-framework/mission_contract.py",
@@ -27,7 +27,15 @@
     },
     {
       "path": "agent-framework/MULTI-AGENT-MISSION-OPERATIONS-v1.0.md",
-      "blob_sha": "be80d55fe978676fe0c86e2d8d4fdb55e251c431"
+      "blob_sha": "44750c74c9e68ddd3dc66edb0ca5040234bbf018"
+    },
+    {
+      "path": "agent-framework/AGENTS.md",
+      "blob_sha": "ccd1cca05961bdb4b3fe9d03d5386550881e1214"
+    },
+    {
+      "path": "agent-framework/MAOS-ACCEPTANCE-RESULTS.md",
+      "blob_sha": "e65c2bf9a071026e6ba57fe9814bb19c9c388279"
     }
   ],
   "purpose": "Keep an immutable, hash-matched copy of the private source branch in the isolated recovery repository so independent GitHub Actions jobs can execute the framework tests without cross-repository credentials.",
