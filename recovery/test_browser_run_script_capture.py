@@ -129,6 +129,35 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
         ]:
             self.assertIn(target, payload)
 
+    def test_429_stop_reason_and_retry_after_are_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps({
+                "files": [
+                    {"path": "/about.html", "pages_blake3": "0" * 32},
+                    {"path": "/contact.html", "pages_blake3": "0" * 32},
+                ]
+            }), encoding="utf-8")
+            blocked = item("/about.html", b"rate limited", status=429)
+            blocked["retryAfter"] = "7200"
+            response = {
+                "success": True,
+                "result": {
+                    "stopReason": "HTTP 429; stop all further requests and honor Retry-After: 7200",
+                    "results": [blocked],
+                },
+            }
+            result = process_script_response(
+                response, manifest_path, HOST, root / "candidates", root / "receipts"
+            )
+            self.assertEqual(result["rejected"], 1)
+            self.assertEqual(result["pending"], 1)
+            self.assertIn("HTTP 429", result["stop_reason"])
+            receipt = json.loads((root / "receipts" / "about.html.script.json").read_text())
+            self.assertEqual(receipt["retry_after"], "7200")
+            self.assertEqual(receipt["http_status"], 429)
+
     def test_response_path_outside_manifest_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
