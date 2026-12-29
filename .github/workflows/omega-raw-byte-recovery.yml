@@ -50,11 +50,13 @@ jobs:
           DEPLOYMENT_BASE_URL: ${{ inputs.deployment_base_url || 'https://aa5ab3e6.theprobablyproject.pages.dev' }}
           FALLBACK_BASE_URL: ${{ inputs.fallback_base_url || 'https://theprobablyproject-cloud.github.io' }}
           CLOUDFLARE_ALIAS_BASE_URL: https://theprobablyproject.pages.dev
+          PRIOR_PRODUCTION_BASE_URL: https://55dbf395.theprobablyproject.pages.dev
         run: |
           python recovery/raw_byte_recovery.py \
             --base-url "$DEPLOYMENT_BASE_URL" \
             --fallback-base-url "$FALLBACK_BASE_URL" \
             --fallback-base-url "$CLOUDFLARE_ALIAS_BASE_URL" \
+            --fallback-base-url "$PRIOR_PRODUCTION_BASE_URL" \
             --manifest recovery/production-manifest-2026-12-29.json \
             --candidate-dir recovery/candidates \
             --output-dir recovery-output
