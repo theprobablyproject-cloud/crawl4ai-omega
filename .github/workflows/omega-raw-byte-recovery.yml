@@ -89,7 +89,7 @@ jobs:
             --fallback-base-url "$FALLBACK_BASE_URL" \
             --fallback-base-url "$CLOUDFLARE_ALIAS_BASE_URL" \
             --fallback-base-url "$PRIOR_PRODUCTION_BASE_URL" \
-            --manifest recovery/production-manifest-2026-12-29.json \
+            --manifest "$MANIFEST_PATH" \
             --candidate-dir recovery/candidates \
             --output-dir recovery-output
       - name: Preserve failed-response diagnostics for independent inspection
@@ -138,7 +138,7 @@ jobs:
         run: |
           python recovery/independent_capsule_verify.py \
             --archive recovery-output/omega-source-capsule.tar.gz \
-            --manifest recovery/production-manifest-2026-12-29.json \
+            --manifest "$MANIFEST_PATH" \
             --checksum recovery-output/omega-source-capsule.tar.gz.sha256 \
             --output recovery-output/independent-recovery-qc.json
       - name: Preserve independent recovery-QC receipt
