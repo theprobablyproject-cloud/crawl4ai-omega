@@ -1,6 +1,6 @@
 import pathlib
 import unittest
-from raw_byte_recovery import pages_hash, safe_relative_path, encoded_url
+from raw_byte_recovery import pages_hash, safe_relative_path, encoded_url, response_diagnostics
 
 
 class RecoveryVerifierTests(unittest.TestCase):
@@ -25,6 +25,44 @@ class RecoveryVerifierTests(unittest.TestCase):
             encoded_url("https://example.pages.dev", path),
             "https://example.pages.dev/assets/a%20file.css",
         )
+
+
+    def test_etag_is_not_substituted_for_body_hash(self):
+        expected = "a" * 32
+        result = response_diagnostics(
+            expected,
+            "b" * 32,
+            {"etag": f'"{expected}"', "final_url": "https://example.test/page"},
+            "https://example.test/page",
+        )
+        self.assertTrue(result["etag_matches_expected_pages_key"])
+        self.assertFalse(result["body_hash_matches_expected_pages_key"])
+        self.assertTrue(result["etag_body_hash_disagreement"])
+
+    def test_clean_url_redirect_is_recorded(self):
+        result = response_diagnostics(
+            "a" * 32,
+            "b" * 32,
+            {"etag": None, "final_url": "https://example.test/about"},
+            "https://example.test/about.html",
+        )
+        self.assertTrue(result["redirected_path"])
+        self.assertFalse(result["etag_matches_expected_pages_key"])
+
+    def test_official_blake3_vectors(self):
+        import json
+        import urllib.request
+        from blake3 import blake3
+
+        url = "https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/master/test_vectors/test_vectors.json"
+        with urllib.request.urlopen(url, timeout=30) as response:
+            vectors = json.loads(response.read().decode("utf-8"))
+        self.assertEqual(len(vectors["cases"]), 35)
+        for case in vectors["cases"]:
+            with self.subTest(input_len=case["input_len"]):
+                source = bytes(i % 251 for i in range(case["input_len"]))
+                observed = blake3(source).digest(length=131).hex()
+                self.assertEqual(observed, case["hash"])
 
 
 if __name__ == "__main__":
