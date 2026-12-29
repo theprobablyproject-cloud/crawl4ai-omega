@@ -42,9 +42,10 @@ def verify_script_item(
     requested_path = "/" + relative.as_posix()
     clean_path = "/" + relative.with_suffix("").as_posix()
     allowed_final_paths = {requested_path, clean_path} if relative.suffix.lower() == ".html" else {requested_path}
-    if requested.path != requested_path:
+    if urllib.parse.unquote(requested.path) != requested_path:
         raise ValueError("Requested URL path does not match the manifest path")
-    if final.path not in allowed_final_paths:
+    decoded_final_path = urllib.parse.unquote(final.path)
+    if decoded_final_path not in allowed_final_paths:
         raise ValueError("Final URL path is not the requested asset or its clean-URL equivalent")
 
     encoding = item.get("contentEncoding")
@@ -98,26 +99,33 @@ def process_script_response(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     expected = {x["path"]: x["pages_blake3"] for x in manifest.get("files", [])}
     results = result["results"]
-    by_path: dict[str, dict[str, Any]] = {}
+    by_path: dict[str, list[dict[str, Any]]] = {}
+    seen_probe_ids: set[tuple[str, str]] = set()
     for item in results:
         path = item.get("path")
         if path not in expected:
             raise ValueError(f"Browser Run returned a path outside the manifest: {path!r}")
-        if path in by_path:
-            raise ValueError(f"Browser Run returned a duplicate path: {path}")
-        by_path[path] = item
+        probe_id = str(item.get("probeId") or "default")
+        identity = (path, probe_id)
+        if identity in seen_probe_ids:
+            raise ValueError(f"Browser Run returned a duplicate path/probe: {path}/{probe_id}")
+        seen_probe_ids.add(identity)
+        by_path.setdefault(path, []).append(item)
 
     candidate_dir.mkdir(parents=True, exist_ok=True)
     receipt_dir.mkdir(parents=True, exist_ok=True)
     accepted = rejected = 0
     details = []
-    for path, item in by_path.items():
+    for path, path_items in by_path.items():
+      for item in path_items:
+        probe_id = str(item.get("probeId") or "default")
         try:
             data, receipt = verify_script_item(item, path, expected[path], deployment_host)
             relative = safe_relative_path(path)
-            target = candidate_dir / relative
+            target = candidate_dir / probe_id / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
+            receipt["probe_id"] = probe_id
             receipt["accepted_candidate_path"] = target.relative_to(candidate_dir).as_posix()
             accepted += 1
             disposition = "accepted"
@@ -125,6 +133,7 @@ def process_script_response(
             receipt = {
                 "source": "cloudflare-browser-run-script-playwright-api-request",
                 "path": path,
+                "probe_id": probe_id,
                 "requested_url": item.get("requestedUrl"),
                 "final_url": item.get("finalUrl"),
                 "verified": False,
@@ -134,14 +143,14 @@ def process_script_response(
             }
             rejected += 1
             disposition = "rejected"
-        receipt_path = receipt_dir / (safe_relative_path(path).name + ".script.json")
+        receipt_path = receipt_dir / (safe_relative_path(path).name + "." + probe_id + ".script.json")
         receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        details.append({"path": path, "disposition": disposition, "receipt": receipt_path.name})
+        details.append({"path": path, "probe_id": probe_id, "disposition": disposition, "receipt": receipt_path.name})
 
     pending = len(expected) - len(by_path)
     return {
         "indexed": len(expected),
-        "returned": len(by_path),
+        "returned": len(results),
         "accepted": accepted,
         "rejected": rejected,
         "pending": pending,
