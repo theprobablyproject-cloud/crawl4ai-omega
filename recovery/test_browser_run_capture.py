@@ -55,7 +55,7 @@ class BrowserRunCaptureTests(unittest.TestCase):
         self.assertTrue(receipt["verified"])
 
     def test_css_from_browser_plain_text_viewer_is_extracted_exactly(self):
-        css = 'body{content:"A&B";}\\n'
+        css = 'body{content:"A&B";}\n'
         expected = pages_hash(css.encode("utf-8"), "site.css")
         response = {
             "success": True,
