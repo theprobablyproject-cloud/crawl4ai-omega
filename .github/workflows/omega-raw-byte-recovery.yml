@@ -52,6 +52,17 @@ jobs:
             --manifest recovery/production-manifest-2026-12-29.json \
             --candidate-dir recovery/candidates \
             --receipt-dir recovery/browser-run-receipts
+          if [ -f recovery/browser-run-inputs/script.json ]; then
+            python recovery/browser_run_script_capture.py \
+              --response-json recovery/browser-run-inputs/script.json \
+              --manifest recovery/production-manifest-2026-12-29.json \
+              --deployment-host aa5ab3e6.theprobablyproject.pages.dev \
+              --candidate-dir recovery/candidates \
+              --receipt-dir recovery/browser-run-receipts \
+              --output recovery/browser-run-receipts/script-batch.json
+          else
+            echo "No Browser Run /script raw-byte capture input yet."
+          fi
       - name: Fetch production bytes from independent sources and verify
         env:
           DEPLOYMENT_BASE_URL: ${{ inputs.deployment_base_url || 'https://aa5ab3e6.theprobablyproject.pages.dev' }}
