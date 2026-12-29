@@ -75,6 +75,7 @@ jobs:
             --fallback-base-url "$ABOUT_HISTORY_BASE_URL" \
             --fallback-base-url "$CONTACT_HISTORY_BASE_URL" \
             --manifest recovery/production-manifest-2026-12-29.json \
+            --candidate-dir recovery/candidates \
             --output-dir recovery-output
       - name: Upload verified capsule (temporary transfer only)
         uses: actions/upload-artifact@v4
