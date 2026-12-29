@@ -120,6 +120,16 @@ class MissionContractTests(unittest.TestCase):
         m["agents"][1]["write_paths"] = ["../escape.txt"]
         self.assertTrue(any("unsafe write path" in e for e in validate_mission(m)))
 
+    def test_read_path_outside_workspace_allowlist_fails(self):
+        m = valid_mission()
+        m["agents"][1]["read_paths"] = ["private-data/"]
+        self.assertTrue(any("read path" in e and "outside workspace.allowed_paths" in e for e in validate_mission(m)))
+
+    def test_path_traversal_read_path_fails(self):
+        m = valid_mission()
+        m["agents"][1]["read_paths"] = ["../private-data.json"]
+        self.assertTrue(any("unsafe read path" in e for e in validate_mission(m)))
+
     def test_duplicate_evidence_id_fails(self):
         m = valid_mission()
         m["evidence"].append(dict(m["evidence"][0]))
