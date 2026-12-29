@@ -59,7 +59,7 @@ class BrowserRunCaptureTests(unittest.TestCase):
         expected = pages_hash(css.encode("utf-8"), "site.css")
         response = {
             "success": True,
-            "result": '<html><body><pre>body{content:&quot;A&amp;B&quot;;}\\n</pre></body></html>',
+            "result": '<html><body><pre>body{content:&quot;A&amp;B&quot;;}\n</pre></body></html>',
             "meta": {
                 "status": 200,
                 "finalUrl": f"https://{HOST}/assets/site.css",
