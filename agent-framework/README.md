@@ -16,7 +16,7 @@ This directory contains the reusable, provider-neutral mission operating framewo
 ## Basic use
 
 1. Define the mission, authority, budget, workspace, agent roles, task dependencies, write-path partitions, evidence requirements, and acceptance gates in a mission JSON file.
-2. Validate the mission against the schema and `mission_contract.py` before delegation.
+2. Declare `workspace.allowed_paths`, keep every read/write path inside that allowlist, and validate the mission against the schema and `mission_contract.py` before delegation.
 3. Assign disjoint write paths to implementation agents; any overlapping write set fails closed.
 4. Require each agent to return its deliverable, evidence references, and a durable checkpoint.
 5. Transfer a manifest-bound artifact to a separate QC context. QC independently extracts and verifies it, and must detect seeded corruption.
@@ -28,7 +28,7 @@ This directory contains the reusable, provider-neutral mission operating framewo
 - No production writes, merges, deployments, permission changes, or provider changes by default.
 - Experimental work remains on an explicitly named isolated branch.
 - No self-approval: the implementation context cannot be its own independent verifier.
-- Missing evidence, unknown dependencies, permission escalation, overlapping writes, or failed integrity checks block acceptance.
+- Missing evidence, unknown dependencies, permission escalation, path traversal, out-of-allowlist reads/writes, overlapping writes, duplicate evidence/handoff IDs, or failed integrity checks block acceptance.
 - A synthetic acceptance pass is not production certification.
 
 ## Validation
