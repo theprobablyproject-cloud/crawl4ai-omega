@@ -17,11 +17,11 @@ def safe_relative_path(raw: str) -> pathlib.PurePosixPath:
     return path
 
 def fetch_bytes(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent":"Omega-ReadOnly-Recovery/1.0","Accept":"*/*"}, method="GET")
+    request = urllib.request.Request(url, headers={"User-Agent":"Omega-ReadOnly-Recovery/1.0","Accept":"*/*","Accept-Encoding":"identity","Cache-Control":"no-cache","Pragma":"no-cache"}, method="GET")
     with urllib.request.urlopen(request, timeout=45) as response:
         if response.status != 200:
             raise RuntimeError(f"Unexpected HTTP status {response.status} for {url}")
-        return response.read()
+        return response.read(), {"status": response.status, "content_type": response.headers.get("Content-Type"), "content_encoding": response.headers.get("Content-Encoding"), "etag": response.headers.get("ETag"), "last_modified": response.headers.get("Last-Modified"), "cache_control": response.headers.get("Cache-Control"), "cf_cache_status": response.headers.get("CF-Cache-Status"), "age": response.headers.get("Age")}
 
 def main() -> int:
     parser = argparse.ArgumentParser()
@@ -57,8 +57,9 @@ def main() -> int:
         url=urllib.parse.urljoin(base_url,encoded)
         record={"path":"/"+relative.as_posix(),"url":url,"expected_pages_blake3":expected}
         try:
-            data=fetch_bytes(url)
+            data,response_meta=fetch_bytes(url)
             observed=pages_hash(data,relative.as_posix())
+            record["response"] = response_meta
             record.update({"bytes":len(data),"observed_pages_blake3":observed,
                 "sha256":hashlib.sha256(data).hexdigest(),"match":observed==expected})
             if observed==expected:
