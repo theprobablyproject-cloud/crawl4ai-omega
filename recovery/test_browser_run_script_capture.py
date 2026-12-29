@@ -158,6 +158,40 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
             self.assertEqual(receipt["retry_after"], "7200")
             self.assertEqual(receipt["http_status"], 429)
 
+    def test_rate_limit_is_rejected_and_retry_after_is_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps({
+                "files": [{"path": "/about.html", "pages_blake3": "0" * 32}]
+            }), encoding="utf-8")
+            response = {
+                "success": True,
+                "result": {"results": [{
+                    "path": "/about.html",
+                    "requestedUrl": f"https://{HOST}/about.html",
+                    "finalUrl": f"https://{HOST}/about.html",
+                    "status": 429,
+                    "retryAfter": "7200",
+                    "error": "HTTP 429",
+                }]},
+            }
+            result = process_script_response(
+                response, manifest_path, HOST, root / "candidates", root / "receipts"
+            )
+            self.assertEqual(result["rejected"], 1)
+            receipt = json.loads((root / "receipts" / "about.html.script.json").read_text(encoding="utf-8"))
+            self.assertEqual(receipt["http_status"], 429)
+            self.assertEqual(receipt["retry_after"], "7200")
+            self.assertFalse((root / "candidates" / "about.html").exists())
+
+    def test_payload_stops_on_rate_limit_and_permission_error(self):
+        payload = pathlib.Path(__file__).with_name("browser_run_script_payload.js").read_text(encoding="utf-8")
+        self.assertIn("status === 429", payload)
+        self.assertIn("status === 403", payload)
+        self.assertIn("honor Retry-After", payload)
+        self.assertIn("break;", payload)
+
     def test_response_path_outside_manifest_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
