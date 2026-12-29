@@ -106,3 +106,14 @@ A later, separate workflow run re-executed the three-context acceptance after th
 - Resume receipt: `resume_result=PASS`, `budget_usd=0`.
 
 This rerun reconfirms MAOS v1.0 synthetic acceptance. It does not change the production recovery disposition: six Cloudflare paths remain unresolved, no complete source capsule exists, and permanent Dropbox archive/readback remains unperformed.
+
+
+## 9. Recovery-workflow regression checkpoint — 29 December 2026
+
+[Recovery workflow run 52615461313](https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/52615461313) also passed the framework and recovery code gates:
+- MAOS mission-contract suite: **21 tests passed**.
+- Recovery and Browser Run capture/importer suite: **33 tests passed**.
+- Browser Run raw-capture JavaScript syntax and six-path input index: PASS.
+- Browser Run input import: clean no-op because no live capture was made during the active cooldown.
+
+The production retrieval stage correctly failed closed on the six exact source paths. No source capsule was produced, so independent production-capsule QC and permanent Dropbox archive/readback remain blocked. This run is a code/test regression pass, not production recovery acceptance.
