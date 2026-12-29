@@ -5,8 +5,8 @@ on:
     branches:
       - omega/raw-byte-recovery-prototype-20261229
     paths:
+      - "agent-framework/**"
       - ".github/workflows/omega-agent-framework-acceptance.yml"
-      - "recovery/**"
   workflow_dispatch:
 
 permissions:
@@ -17,21 +17,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out recovery workspace
+      - name: Check out isolated framework and recovery branch
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate mission schema and unit tests
+      - name: Validate mission schema and contract tests
         run: |
-          python -m json.tool framework-test-snapshot/mission-contract.schema.json > /dev/null
-          python -m json.tool framework-test-snapshot/examples/source-recovery-mission.json > /dev/null
-          cd framework-test-snapshot
+          python -m json.tool agent-framework/mission-contract.schema.json > /dev/null
+          python -m json.tool agent-framework/examples/source-recovery-mission.json > /dev/null
+          cd agent-framework
           python -m unittest discover -s tests -p 'test_*.py' -v
-      - name: Produce saved handoff packet, synthetic capsule, and checkpoint
+      - name: Produce handoff packet, synthetic capsule, and checkpoint
         run: |
-          python framework-test-snapshot/acceptance_harness.py produce --output omega-producer
+          python agent-framework/acceptance_harness.py produce --output omega-producer
       - name: Transfer packet to independent QC context
         uses: actions/upload-artifact@v4
         with:
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out recovery workspace and locked framework snapshot
+      - name: Check out independent verifier
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -58,7 +58,7 @@ jobs:
           path: omega-producer
       - name: Independently inspect handoff, extract capsule, and detect seeded mismatch
         run: |
-          python framework-test-snapshot/acceptance_harness.py verify --input omega-producer --output omega-qc
+          python agent-framework/acceptance_harness.py verify --input omega-producer --output omega-qc
       - name: Return explicit handoff acceptance to resume context
         uses: actions/upload-artifact@v4
         with:
@@ -72,7 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out recovery workspace and locked framework snapshot
+      - name: Check out checkpoint resume agent
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -90,7 +90,7 @@ jobs:
           path: omega-qc
       - name: Resume a second mission from saved checkpoint only
         run: |
-          python framework-test-snapshot/acceptance_harness.py resume --input omega-producer --qc omega-qc --output omega-resume
+          python agent-framework/acceptance_harness.py resume --input omega-producer --qc omega-qc --output omega-resume
       - name: Preserve second-mission resume receipt
         uses: actions/upload-artifact@v4
         with:
