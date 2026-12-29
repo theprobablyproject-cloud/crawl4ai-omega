@@ -44,11 +44,13 @@ jobs:
           DEPLOYMENT_BASE_URL: ${{ inputs.deployment_base_url || 'https://aa5ab3e6.theprobablyproject.pages.dev' }}
           FALLBACK_BASE_URL: ${{ inputs.fallback_base_url || 'https://theprobablyproject-cloud.github.io' }}
           RAW_SOURCE_BASE_URL: https://raw.githubusercontent.com/theprobablyproject-cloud/probably-project-website/omega-agent-framework/reliability-build-20261229
+          RAW_MAIN_BASE_URL: https://raw.githubusercontent.com/theprobablyproject-cloud/probably-project-website/main
         run: |
           python recovery/raw_byte_recovery.py \
             --base-url "$DEPLOYMENT_BASE_URL" \
             --fallback-base-url "$FALLBACK_BASE_URL" \
             --fallback-base-url "$RAW_SOURCE_BASE_URL" \
+            --fallback-base-url "$RAW_MAIN_BASE_URL" \
             --manifest recovery/production-manifest-2026-12-29.json \
             --output-dir recovery-output
       - name: Upload verified capsule (temporary transfer only)
