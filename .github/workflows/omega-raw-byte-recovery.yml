@@ -67,6 +67,16 @@ jobs:
             --manifest recovery/production-manifest-2026-12-29.json \
             --candidate-dir recovery/candidates \
             --output-dir recovery-output
+      - name: Preserve failed-response diagnostics for independent inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-recovery-diagnostics-${{ github.run_id }}
+          path: |
+            recovery-output/recovery-receipt.json
+            recovery-output/rejected-responses/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Upload verified capsule (temporary transfer only)
         uses: actions/upload-artifact@v4
         with:
