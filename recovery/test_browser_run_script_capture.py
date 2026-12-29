@@ -127,6 +127,7 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
     def test_saved_playwright_payload_is_read_only_and_covers_five_unresolved_paths(self):
         payload = pathlib.Path(__file__).with_name("browser_run_script_payload.js").read_text(encoding="utf-8")
         self.assertIn("context.request.get", payload)
+        self.assertIn("await browser.close()", payload)
         self.assertIn('"Accept-Encoding": "identity"', payload)
         self.assertIn('"Cache-Control": "no-cache, no-store"', payload)
         self.assertIn('probeId: "encoded-dot"', payload)
