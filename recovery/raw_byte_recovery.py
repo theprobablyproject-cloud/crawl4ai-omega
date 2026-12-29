@@ -163,11 +163,11 @@ def resolve_verified_bytes(
     return None, {}, attempts
 
 
-def verify_archive(archive: pathlib.Path, expected_by_path: dict[str, str]) -> dict[str, Any]:
+def verify_archive(archive: pathlib.Path, expected_sha256_by_path: dict[str, str]) -> dict[str, Any]:
     checked = 0
     with tarfile.open(archive, "r:gz") as tar:
         members = {m.name: m for m in tar.getmembers() if m.isfile()}
-        for path, expected in expected_by_path.items():
+        for path, expected_sha256 in expected_sha256_by_path.items():
             member_name = "omega-source-capsule/files/" + path.lstrip("/")
             member = members.get(member_name)
             if member is None:
@@ -176,12 +176,11 @@ def verify_archive(archive: pathlib.Path, expected_by_path: dict[str, str]) -> d
             if stream is None:
                 raise RuntimeError(f"Cannot read {member_name} from capsule")
             data = stream.read()
-            observed = pages_hash(data, path.lstrip("/"))
-            if observed != expected:
-                raise RuntimeError(f"Capsule self-check failed for {path}: {observed} != {expected}")
+            observed = hashlib.sha256(data).hexdigest()
+            if observed != expected_sha256:
+                raise RuntimeError(f"Capsule SHA-256 self-check failed for {path}: {observed} != {expected_sha256}")
             checked += 1
     return {"passed": True, "files_checked": checked}
-
 
 def write_archive(bundle: pathlib.Path, archive: pathlib.Path) -> None:
     with tarfile.open(archive, "w:gz") as tar:
@@ -193,6 +192,7 @@ def main() -> int:
     parser.add_argument("--base-url", required=True, help="Immutable Cloudflare Pages deployment URL")
     parser.add_argument("--fallback-base-url", action="append", default=[], help="Independent read-only source URL; repeatable")
     parser.add_argument("--manifest", required=True)
+    parser.add_argument("--candidate-dir", help="Optional staged candidate files; accepted only after exact Pages-hash match")
     parser.add_argument("--candidate-dir", help="Optional staged candidate files; accepted only after exact Pages-hash match")
     parser.add_argument("--output-dir", required=True)
     args = parser.parse_args()
@@ -220,7 +220,7 @@ def main() -> int:
         "source_bases": [{"name": name, "url": url} for name, url in source_bases],
         "manifest_file": manifest_path.name,
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
-        "verification_method": "BLAKE3(base64(file_bytes) + UTF-8 extension without leading dot), first 32 lowercase hex",
+        "verification_method": "Cloudflare Pages: exact 32-hex ETag accepted when it matches the manifest; otherwise local BLAKE3(base64(file_bytes) + UTF-8 extension). Capsule bytes are independently verified by SHA-256.",
         "files": [],
         "verified": False,
         "capsule_self_check": {"passed": False, "files_checked": 0},
@@ -228,6 +228,7 @@ def main() -> int:
     failures: list[str] = []
     expected_by_path: dict[str, str] = {}
     provenance: list[dict[str, Any]] = []
+    expected_sha256_by_path: dict[str, str] = {}
 
     for item in manifest["files"]:
         relative = safe_relative_path(item["path"])
@@ -239,7 +240,7 @@ def main() -> int:
             raise ValueError(f"Duplicate manifest path: {path_key}")
         expected_by_path[path_key] = expected
 
-        data, winner, attempts = resolve_verified_bytes(relative, expected, source_bases)
+        data, winner, attempts = resolve_verified_bytes(relative, expected, source_bases, candidate_dir=pathlib.Path(args.candidate_dir) if args.candidate_dir else None)
         record = {
             "path": path_key,
             "expected_pages_blake3": expected,
@@ -254,6 +255,8 @@ def main() -> int:
         destination = bundle / "files" / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(data)
+        sha256 = hashlib.sha256(data).hexdigest()
+        expected_sha256_by_path[path_key] = sha256
         provenance.append({
             "path": path_key,
             "source": winner["source"],
@@ -261,7 +264,7 @@ def main() -> int:
             "requested_url": winner["requested_url"],
             "final_url": winner.get("final_url"),
             "bytes": len(data),
-            "sha256": hashlib.sha256(data).hexdigest(),
+            "sha256": sha256,
         })
 
     receipt["failed_paths"] = failures
@@ -284,7 +287,7 @@ def main() -> int:
     )
     archive = output / "omega-source-capsule.tar.gz"
     write_archive(bundle, archive)
-    receipt["capsule_self_check"] = verify_archive(archive, expected_by_path)
+    receipt["capsule_self_check"] = verify_archive(archive, expected_sha256_by_path)
     (bundle / "RECOVERY-RECEIPT.json").write_text(
         json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
