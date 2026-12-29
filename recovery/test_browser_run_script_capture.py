@@ -114,6 +114,21 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
             self.assertEqual((candidate_dir / "about.html").read_bytes(), b"good")
             self.assertFalse((candidate_dir / "assets" / "app.css").exists())
 
+    def test_saved_playwright_payload_is_read_only_and_covers_six_paths(self):
+        payload = pathlib.Path(__file__).with_name("browser_run_script_payload.js").read_text(encoding="utf-8")
+        self.assertIn("context.request.get", payload)
+        self.assertIn('"Accept-Encoding": "identity"', payload)
+        self.assertIn('"Cache-Control": "no-cache, no-store"', payload)
+        for target in [
+            "/image-vault.html",
+            "/assets/tpp-bright-editorial-image-vault.css",
+            "/about.html",
+            "/contact.html",
+            "/assets/tpp-bright-editorial-about-contact.css",
+            "/assets/tpp-bright-editorial-calendar.css",
+        ]:
+            self.assertIn(target, payload)
+
     def test_response_path_outside_manifest_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
