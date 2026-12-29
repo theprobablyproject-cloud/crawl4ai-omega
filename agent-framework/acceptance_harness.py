@@ -55,6 +55,7 @@ def validate_parallel_delegation() -> dict:
     from mission_contract import validate_mission
 
     mission = read_json(Path(__file__).parent / "examples" / "source-recovery-mission.json")
+    mission["workspace"]["allowed_paths"] = ["recovery/", "agent-framework/"]
     mission["agents"] = [
         {
             "agent_id": "implementation-agent",
