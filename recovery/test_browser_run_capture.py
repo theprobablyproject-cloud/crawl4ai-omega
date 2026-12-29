@@ -54,6 +54,25 @@ class BrowserRunCaptureTests(unittest.TestCase):
         self.assertEqual(data, css.encode("utf-8"))
         self.assertTrue(receipt["verified"])
 
+    def test_css_from_browser_plain_text_viewer_is_extracted_exactly(self):
+        css = 'body{content:"A&B";}\\n'
+        expected = pages_hash(css.encode("utf-8"), "site.css")
+        response = {
+            "success": True,
+            "result": '<html><body><pre>body{content:&quot;A&amp;B&quot;;}\\n</pre></body></html>',
+            "meta": {
+                "status": 200,
+                "finalUrl": f"https://{HOST}/assets/site.css",
+                "contentType": "text/html",
+            },
+        }
+        data, receipt = verify_browser_run_response(
+            response, "/assets/site.css", expected,
+            f"https://{HOST}/assets/site.css", HOST
+        )
+        self.assertEqual(data, css.encode("utf-8"))
+        self.assertEqual(receipt["result_representation"], "preformatted-resource-text")
+
     def test_mismatched_rendered_result_is_rejected(self):
         response = self.response(result=self.html + "<!-- wrapped -->")
         with self.assertRaisesRegex(ValueError, "not byte-identical"):
