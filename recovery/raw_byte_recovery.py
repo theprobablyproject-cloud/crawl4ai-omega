@@ -131,7 +131,9 @@ def resolve_verified_bytes(
         if candidate.is_file():
             data = candidate.read_bytes()
             observed = pages_hash(data, relative.as_posix())
-            attempt = {"source": "staged-github-transport-candidate", "method": "local-candidate", "requested_url": str(candidate), "bytes": len(data), "observed_pages_blake3": observed, "match": observed == expected, "sha256": hashlib.sha256(data).hexdigest()}
+            clean_url_path = relative.with_suffix("").as_posix()
+            clean_url_hash = pages_hash(data, clean_url_path)
+            attempt = {"source": "staged-github-transport-candidate", "method": "local-candidate", "requested_url": str(candidate), "bytes": len(data), "observed_pages_blake3": observed, "observed_clean_url_pages_blake3": clean_url_hash, "match": observed == expected, "sha256": hashlib.sha256(data).hexdigest()}
             attempts.append(attempt)
             if observed == expected:
                 return data, attempt, attempts
@@ -146,8 +148,11 @@ def resolve_verified_bytes(
             try:
                 data, meta = fetcher(candidate_url, headers)
                 observed = pages_hash(data, relative.as_posix())
+                final_path = urllib.parse.urlsplit(str(meta.get("final_url") or candidate_url)).path.lstrip("/")
+                final_route_hash = pages_hash(data, final_path) if final_path else None
                 attempt.update(meta)
                 attempt["observed_pages_blake3"] = observed
+                attempt["observed_final_route_pages_blake3"] = final_route_hash
                 attempt.update(response_diagnostics(expected, observed, meta, candidate_url))
                 etag = str(meta.get("etag") or "").strip().strip('"').lower()
                 etag_match = len(etag) == 32 and etag == expected
