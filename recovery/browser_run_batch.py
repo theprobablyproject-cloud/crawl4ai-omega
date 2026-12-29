@@ -21,7 +21,7 @@ def process_batch(
     if not index_path.is_file():
         return {"processed": 0, "accepted": 0, "rejected": 0, "status": "no-captures"}
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    expected = {x["path"]: x["pages_blake3"] for x in manifest.get("files", [])}
+    expected = {x["path"]: x for x in manifest.get("files", [])}
     index = json.loads(index_path.read_text(encoding="utf-8"))
     items = index.get("captures") if isinstance(index, dict) else None
     if not isinstance(items, list):
@@ -42,7 +42,8 @@ def process_batch(
         response = json.loads(response_file.read_text(encoding="utf-8"))
         try:
             data, receipt = verify_browser_run_response(
-                response, path, expected[path], item["requested_url"], item["deployment_host"]
+                response, path, expected[path]["pages_blake3"], item["requested_url"], item["deployment_host"],
+                str(expected[path].get("hash_mode", "cloudflare_pages_blake3"))
             )
             relative = safe_relative_path(path)
             target = candidate_dir / relative
