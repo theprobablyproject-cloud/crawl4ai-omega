@@ -21,6 +21,27 @@ def pages_hash(data: bytes, path: str) -> str:
     extension = pathlib.PurePosixPath(path).suffix.lstrip(".").encode("utf-8")
     return blake3(base64.b64encode(data) + extension).hexdigest()[:32]
 
+def hash_candidates(data: bytes, path: str) -> dict[str, str]:
+    extension = pathlib.PurePosixPath(path).suffix.lstrip(".").encode("utf-8")
+    encoded = base64.b64encode(data)
+    variants = {
+        "blake3_base64_plus_extension": encoded + extension,
+        "sha256_base64_plus_extension": encoded + extension,
+        "blake3_base64_plus_dot_extension": encoded + b"." + extension,
+        "sha256_base64_plus_dot_extension": encoded + b"." + extension,
+        "blake3_raw_plus_extension": data + extension,
+        "sha256_raw_plus_extension": data + extension,
+        "blake3_base64_only": encoded,
+        "sha256_base64_only": encoded,
+        "blake3_raw_only": data,
+        "sha256_raw_only": data,
+    }
+    out = {}
+    for name, payload in variants.items():
+        digest = blake3(payload).hexdigest() if name.startswith("blake3_") else hashlib.sha256(payload).hexdigest()
+        out[name] = digest[:32]
+    return out
+
 
 def safe_relative_path(raw: str) -> pathlib.PurePosixPath:
     value = raw.lstrip("/")
@@ -133,7 +154,7 @@ def resolve_verified_bytes(
             observed = pages_hash(data, relative.as_posix())
             clean_url_path = relative.with_suffix("").as_posix()
             clean_url_hash = pages_hash(data, clean_url_path)
-            attempt = {"source": "staged-github-transport-candidate", "method": "local-candidate", "requested_url": str(candidate), "bytes": len(data), "observed_pages_blake3": observed, "observed_clean_url_pages_blake3": clean_url_hash, "match": observed == expected, "sha256": hashlib.sha256(data).hexdigest()}
+            attempt = {"source": "staged-github-transport-candidate", "method": "local-candidate", "requested_url": str(candidate), "bytes": len(data), "observed_pages_blake3": observed, "observed_clean_url_pages_blake3": clean_url_hash, "hash_candidates": hash_candidates(data, relative.as_posix()), "match": observed == expected, "sha256": hashlib.sha256(data).hexdigest()}
             attempts.append(attempt)
             if observed == expected:
                 return data, attempt, attempts
@@ -153,6 +174,7 @@ def resolve_verified_bytes(
                 attempt.update(meta)
                 attempt["observed_pages_blake3"] = observed
                 attempt["observed_final_route_pages_blake3"] = final_route_hash
+                attempt["hash_candidates"] = hash_candidates(data, relative.as_posix())
                 attempt.update(response_diagnostics(expected, observed, meta, candidate_url))
                 etag = str(meta.get("etag") or "").strip().strip('"').lower()
                 etag_match = len(etag) == 32 and etag == expected
