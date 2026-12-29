@@ -323,7 +323,7 @@ def main() -> int:
         json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     write_archive(bundle, archive)
-    receipt["capsule_self_check"] = verify_archive(archive, expected_by_path)
+    receipt["capsule_self_check"] = verify_archive(archive, expected_sha256_by_path)
     (output / "recovery-receipt.json").write_text(
         json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
