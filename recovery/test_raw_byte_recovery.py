@@ -30,6 +30,14 @@ class RecoveryVerifierTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     safe_relative_path(value)
 
+    def test_request_candidates_include_encoded_route_probes(self):
+        html = request_candidates("https://example.test/image-vault.html", "image-vault.html")
+        methods = {x[2] for x in html}
+        self.assertIn("GET/encoded-dot-html", methods)
+        self.assertIn("GET/encoded-first-path-character", methods)
+        css = request_candidates("https://example.test/assets/site.css", "assets/site.css")
+        self.assertIn("GET/encoded-extension-character", {x[2] for x in css})
+
     def test_encoded_url_preserves_path_segments(self):
         path = pathlib.PurePosixPath("assets/a file.css")
         self.assertEqual(
