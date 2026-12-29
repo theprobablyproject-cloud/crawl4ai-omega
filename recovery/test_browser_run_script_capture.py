@@ -227,6 +227,22 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
             self.assertEqual((candidates / "encoded-dot" / "about.html").read_bytes(), good)
             self.assertFalse((candidates / "literal" / "about.html").exists())
 
+    def test_unsafe_probe_identifier_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            good = b"exact bytes"
+            manifest_path = root / "manifest.json"
+            manifest_path.write_text(json.dumps({
+                "files": [{"path": "/about.html", "pages_blake3": pages_hash(good, "about.html")}]
+            }), encoding="utf-8")
+            captured = item("/about.html", good)
+            captured["probeId"] = "../escape"
+            response = {"success": True, "result": {"results": [captured]}}
+            with self.assertRaisesRegex(ValueError, "Invalid Browser Run probe ID"):
+                process_script_response(
+                    response, manifest_path, HOST, root / "candidates", root / "receipts"
+                )
+
     def test_response_path_outside_manifest_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
