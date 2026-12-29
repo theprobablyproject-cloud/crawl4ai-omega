@@ -44,6 +44,9 @@ def request_candidates(url: str, path: str) -> list[tuple[str, dict[str, str]]]:
         "Pragma": "no-cache",
     }
     candidates = [(url, dict(base_headers), "GET/identity")]
+    no_transform_headers = dict(base_headers)
+    no_transform_headers["Cache-Control"] = "no-cache, no-transform"
+    candidates.append((url, no_transform_headers, "GET/no-transform"))
     range_headers = dict(base_headers)
     range_headers["Range"] = "bytes=0-"
     candidates.append((url, range_headers, "GET/range-full"))
