@@ -1,0 +1,46 @@
+name: Omega raw-byte production recovery
+
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_base_url:
+        description: Immutable Cloudflare Pages deployment URL
+        required: true
+        type: string
+        default: https://aa5ab3e6.theprobablyproject.pages.dev
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omega-raw-byte-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out recovery prototype
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install BLAKE3 verifier
+        run: python -m pip install --disable-pip-version-check blake3
+      - name: Fetch raw production bytes and verify
+        env:
+          DEPLOYMENT_BASE_URL: ${{ inputs.deployment_base_url }}
+        run: |
+          python recovery/raw_byte_recovery.py \
+            --base-url "$DEPLOYMENT_BASE_URL" \
+            --manifest recovery/production-manifest-2026-12-29.json \
+            --output-dir recovery-output
+      - name: Upload verified capsule (temporary transfer only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-production-source-capsule-${{ github.run_id }}
+          path: recovery-output/omega-source-capsule.tar.gz
+          if-no-files-found: error
+          retention-days: 90

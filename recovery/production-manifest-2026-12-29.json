@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "description": "Scoped 16-file prototype baseline, not the complete 303-path deployment inventory.",
+  "deployment_id": "aa5ab3e6-ebc0-415e-812d-a8c8b5706e13",
+  "immutable_deployment_url": "https://aa5ab3e6.theprobablyproject.pages.dev",
+  "generated_utc": "2026-12-29T17:15:24Z",
+  "hash_algorithm": "first 32 lowercase hex characters of BLAKE3(base64(file bytes) + UTF-8 file extension)",
+  "files": [
+    {
+      "path": "/image-vault.html",
+      "pages_blake3": "d9ff4cc58797acdf8c0e411d28a8cb93"
+    },
+    {
+      "path": "/assets/tpp-bright-editorial-image-vault.css",
+      "pages_blake3": "cf8a37bf78768503e3299d3ac59c00c6"
+    },
+    {
+      "path": "/about.html",
+      "pages_blake3": "631496e87730d3471b3cfc92c83afc0c"
+    },
+    {
+      "path": "/contact.html",
+      "pages_blake3": "0c07d7b542bb6cecbaa83da005f33011"
+    },
+    {
+      "path": "/assets/tpp-bright-editorial-about-contact.css",
+      "pages_blake3": "1b4eeac3d6bc5ed86a6d5ea9075f6389"
+    },
+    {
+      "path": "/calendar.html",
+      "pages_blake3": "e7a7f25aed22c28917b6005b3ba84936"
+    },
+    {
+      "path": "/assets/tpp-bright-editorial-calendar.css",
+      "pages_blake3": "7c2cd4c459fc2f689a910b4b3287bea2"
+    },
+    {
+      "path": "/assets/media-calendar.css",
+      "pages_blake3": "dc109f8de2b7f42ff7ba8b44aa8dd7fd"
+    },
+    {
+      "path": "/assets/media-calendar.js",
+      "pages_blake3": "5b0281a38c0abfc4b2208302146b4303"
+    },
+    {
+      "path": "/data/media-calendar/v1/manifest.json",
+      "pages_blake3": "a48420b453437bb9db7a0ec8a11bfa1d"
+    },
+    {
+      "path": "/data/media-calendar/v1/anniversaries.json",
+      "pages_blake3": "b94dc991d441d3ece3236af1e97ed284"
+    },
+    {
+      "path": "/data/media-calendar/v1/releases-01.json",
+      "pages_blake3": "5713e4b01e7155719ac9218cf848f0dc"
+    },
+    {
+      "path": "/data/media-calendar/v1/releases-02.json",
+      "pages_blake3": "28297d8c90f0e907af61ddbf9041b26e"
+    },
+    {
+      "path": "/data/media-calendar/v1/releases-03.json",
+      "pages_blake3": "b6119d16fcc129e75c59ba6ce01cd760"
+    },
+    {
+      "path": "/data/media-calendar/v1/releases-04.json",
+      "pages_blake3": "de4d63e6b3289220e25de0a6676b93f9"
+    },
+    {
+      "path": "/data/media-calendar/v1/releases-05.json",
+      "pages_blake3": "210c058821ad4648d9a51e1a216b1398"
+    }
+  ]
+}
