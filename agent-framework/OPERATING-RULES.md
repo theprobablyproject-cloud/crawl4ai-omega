@@ -22,6 +22,8 @@ Proceed only when it is free with no paid conversion, usage overage, trial, subs
 
 - Confirm repository, branch, directory, and target before writing.
 - Use a dedicated feature branch or isolated workspace.
+- Every mission must declare `workspace.allowed_paths`; each agent's `read_paths` and `write_paths` must be safe repository-relative paths contained within that allowlist. Absolute paths, `..` traversal, backslashes, and out-of-allowlist access fail closed.
+- Evidence IDs and handoff IDs must be unique within a mission. Preserve the exact path, checkpoint, and evidence reference in every handoff.
 - Inspect existing files before creating or editing.
 - Do not overwrite a path that already exists without inspecting it and receiving the required approval.
 - Do not delete files, rewrite Git history, force-push, or modify production branches.
