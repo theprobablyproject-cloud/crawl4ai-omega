@@ -168,3 +168,11 @@ This standard remains EXPERIMENTAL until all of the following are demonstrated:
 - A second mission resumes from the saved checkpoint without relying on hidden conversational context.
 
 Passing documentation or unit tests alone does not prove a separate multi-agent runtime exists. Do not promote this standard into Omega Core Final until repeatable field tests justify it.
+
+## 13. Acceptance-test checkpoint — 2026-12-29
+
+The synthetic multi-context acceptance harness passed on GitHub Actions run [52609621996](https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/52609621996). Fifteen mission-contract tests passed; parallel disjoint-write checks passed; a separate QC job accepted a saved handoff packet, independently extracted and verified a synthetic capsule, and detected a deliberately seeded byte mismatch; a third job resumed a second mission from the saved checkpoint.
+
+Full evidence and gate-by-gate disposition: [MAOS-ACCEPTANCE-RESULTS.md](./MAOS-ACCEPTANCE-RESULTS.md).
+
+**Important boundary:** these results validate the mission contract and synthetic multi-context harness only. They do not certify the Cloudflare production source. Six exact production files remain unresolved; no complete production capsule exists; Dropbox archive/readback is not run. Keep this standard **EXPERIMENTAL**. Do not promote it to Omega Core Final or claim full operational acceptance until the production capsule and independent Dropbox readback gates pass.
