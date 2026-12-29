@@ -19,12 +19,8 @@ jobs:
     steps:
       - name: Check out recovery workspace
         uses: actions/checkout@v4
-      - name: Check out isolated Omega agent framework
-        uses: actions/checkout@v4
-        with:
-          repository: theprobablyproject-cloud/probably-project-website
-          ref: omega-agent-framework/reliability-build-20261229
-          path: omega-agent-framework
+      - name: Fetch public isolated Omega agent framework branch
+        run: git clone --depth 1 --branch omega-agent-framework/reliability-build-20261229 https://github.com/theprobablyproject-cloud/probably-project-website.git omega-agent-framework
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -51,12 +47,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out isolated Omega agent framework
-        uses: actions/checkout@v4
-        with:
-          repository: theprobablyproject-cloud/probably-project-website
-          ref: omega-agent-framework/reliability-build-20261229
-          path: omega-agent-framework
+      - name: Fetch public isolated Omega agent framework branch
+        run: git clone --depth 1 --branch omega-agent-framework/reliability-build-20261229 https://github.com/theprobablyproject-cloud/probably-project-website.git omega-agent-framework
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -82,12 +74,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out isolated Omega agent framework
-        uses: actions/checkout@v4
-        with:
-          repository: theprobablyproject-cloud/probably-project-website
-          ref: omega-agent-framework/reliability-build-20261229
-          path: omega-agent-framework
+      - name: Fetch public isolated Omega agent framework branch
+        run: git clone --depth 1 --branch omega-agent-framework/reliability-build-20261229 https://github.com/theprobablyproject-cloud/probably-project-website.git omega-agent-framework
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
