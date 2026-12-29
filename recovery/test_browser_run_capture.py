@@ -1,7 +1,7 @@
 import unittest
 
 from browser_run_capture import verify_browser_run_response
-from raw_byte_recovery import pages_hash
+from raw_byte_recovery import pages_hash, verification_hash
 
 
 HOST = "aa5ab3e6.theprobablyproject.pages.dev"
@@ -53,6 +53,27 @@ class BrowserRunCaptureTests(unittest.TestCase):
         )
         self.assertEqual(data, css.encode("utf-8"))
         self.assertTrue(receipt["verified"])
+
+    def test_legacy_raw_byte_mode_is_verified_from_exact_browser_result(self):
+        css = "body{color:#123}\n"
+        data = css.encode("utf-8")
+        expected = verification_hash(data, "site.css", "blake3_raw_bytes_legacy")
+        response = {
+            "success": True,
+            "result": css,
+            "meta": {
+                "status": 200,
+                "finalUrl": f"https://{HOST}/assets/site.css",
+                "contentType": "text/css",
+            },
+        }
+        recovered, receipt = verify_browser_run_response(
+            response, "/assets/site.css", expected,
+            f"https://{HOST}/assets/site.css", HOST, "blake3_raw_bytes_legacy"
+        )
+        self.assertEqual(recovered, data)
+        self.assertTrue(receipt["verified"])
+        self.assertEqual(receipt["hash_mode"], "blake3_raw_bytes_legacy")
 
     def test_css_from_browser_plain_text_viewer_is_extracted_exactly(self):
         css = 'body{content:"A&B";}\n'
