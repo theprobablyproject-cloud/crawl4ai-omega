@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "snapshot_type": "read-only test snapshot; canonical framework remains in source repository branch",
+  "source_repository": "theprobablyproject-cloud/probably-project-website",
+  "source_ref": "omega-agent-framework/reliability-build-20261229",
+  "source_commit": "abc5260a2b6c0cc08260a1c36a102ab9b2981e42",
+  "source_files": [
+    {
+      "path": "agent-framework/mission_contract.py",
+      "blob_sha": "60df31dbb49415b5ea09f9dcbf4a4907771f1cb9"
+    },
+    {
+      "path": "agent-framework/mission-contract.schema.json",
+      "blob_sha": "b1e40f328e9d3171c4c462ec12fb5d290e572d60"
+    },
+    {
+      "path": "agent-framework/examples/source-recovery-mission.json",
+      "blob_sha": "0c2e44752186969b6dce544a8908e0acfbbb39d3"
+    },
+    {
+      "path": "agent-framework/tests/test_mission_contract.py",
+      "blob_sha": "f84f75e87a693f681de22728fa6e9e6de69e663d"
+    },
+    {
+      "path": "agent-framework/acceptance_harness.py",
+      "blob_sha": "dfad003f92c89b21d73ebca1ed4a292f963ede99"
+    },
+    {
+      "path": "agent-framework/MULTI-AGENT-MISSION-OPERATIONS-v1.0.md",
+      "blob_sha": "be80d55fe978676fe0c86e2d8d4fdb55e251c431"
+    }
+  ],
+  "purpose": "Run the private framework source's tests in an independent GitHub Actions context without cross-repository credentials.",
+  "no_production_files": true,
+  "note": "The snapshot is a test copy only; the source branch remains canonical. Do not edit this snapshot independently."
+}
