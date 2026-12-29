@@ -39,7 +39,10 @@ def main() -> int:
     cutoff = datetime.fromisoformat(manifest["generated_utc"].replace("Z", "+00:00"))
     report = {"repository": args.repository, "cutoff_utc": cutoff.isoformat(), "paths": []}
 
+    target_paths = {"/image-vault.html", "/about.html", "/contact.html", "/assets/tpp-bright-editorial-image-vault.css", "/assets/tpp-bright-editorial-about-contact.css", "/assets/tpp-bright-editorial-calendar.css"}
     for item in manifest["files"]:
+        if item["path"] not in target_paths:
+            continue
         path = item["path"]
         expected = item["pages_blake3"]
         encoded_path = urllib.parse.quote(path.lstrip("/"), safe="/")
