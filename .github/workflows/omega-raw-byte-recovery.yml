@@ -46,6 +46,9 @@ jobs:
           RAW_SOURCE_BASE_URL: https://raw.githubusercontent.com/theprobablyproject-cloud/probably-project-website/omega-agent-framework/reliability-build-20261229
           RAW_MAIN_BASE_URL: https://raw.githubusercontent.com/theprobablyproject-cloud/probably-project-website/main
           CLOUDFLARE_ALIAS_BASE_URL: https://theprobablyproject.pages.dev
+          IMAGE_VAULT_HISTORY_BASE_URL: https://raw.githubusercontent.com/theprobablyproject-cloud/probably-project-website/e8c65e9b0441019687f590fc0dbadd38fad1a1f8
+          ABOUT_HISTORY_BASE_URL: https://raw.githubusercontent.com/theprobablyproject-cloud/probably-project-website/09216e3ea07bc6637c826ed08f1439f87f6ad651
+          CONTACT_HISTORY_BASE_URL: https://raw.githubusercontent.com/theprobablyproject-cloud/probably-project-website/e975a01d0d5678ba0ee6128d1e5a8736d6df2065
         run: |
           python recovery/raw_byte_recovery.py \
             --base-url "$DEPLOYMENT_BASE_URL" \
@@ -53,6 +56,9 @@ jobs:
             --fallback-base-url "$RAW_SOURCE_BASE_URL" \
             --fallback-base-url "$RAW_MAIN_BASE_URL" \
             --fallback-base-url "$CLOUDFLARE_ALIAS_BASE_URL" \
+            --fallback-base-url "$IMAGE_VAULT_HISTORY_BASE_URL" \
+            --fallback-base-url "$ABOUT_HISTORY_BASE_URL" \
+            --fallback-base-url "$CONTACT_HISTORY_BASE_URL" \
             --manifest recovery/production-manifest-2026-12-29.json \
             --output-dir recovery-output
       - name: Upload verified capsule (temporary transfer only)
