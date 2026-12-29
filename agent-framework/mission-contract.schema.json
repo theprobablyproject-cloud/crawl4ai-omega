@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://theprobablyproject-cloud.github.io/omega/mission-contract.schema.json",
+  "title": "Omega Mission Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mission_id", "title", "owner", "objective", "status", "budget_usd", "scope", "authority", "workspace", "agents", "verification", "evidence", "handoffs", "checkpoint"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "mission_id": {"type": "string", "pattern": "^OMEGA-[A-Z0-9-]{3,80}$"},
+    "title": {"type": "string", "minLength": 1},
+    "owner": {"type": "string", "minLength": 1},
+    "objective": {"type": "string", "minLength": 1},
+    "created_utc": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["PLANNED", "AUTHORIZED", "IN_PROGRESS", "VERIFICATION", "BLOCKED", "NEEDS_OWNER_DECISION", "COMPLETE"]},
+    "budget_usd": {"const": 0},
+    "scope": {
+      "type": "object", "additionalProperties": false, "required": ["included", "excluded"],
+      "properties": {"included": {"type": "array", "items": {"type": "string"}}, "excluded": {"type": "array", "items": {"type": "string"}}}
+    },
+    "authority": {
+      "type": "object", "additionalProperties": false, "required": ["maximum_permission", "owner_approval"],
+      "properties": {
+        "maximum_permission": {"enum": ["P0", "P1", "P2", "P3"]},
+        "owner_approval": {
+          "type": ["object", "null"],
+          "properties": {"approval_id": {"type": "string"}, "approved_scope": {"type": "string"}, "approved_at": {"type": "string", "format": "date-time"}},
+          "required": ["approval_id", "approved_scope", "approved_at"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "workspace": {
+      "type": "object", "additionalProperties": false, "required": ["system", "branch", "production_write"],
+      "properties": {"system": {"type": "string"}, "repository": {"type": "string"}, "branch": {"type": "string"}, "production_write": {"type": "boolean"}, "allowed_paths": {"type": "array", "items": {"type": "string"}}}
+    },
+    "agents": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["agent_id", "role", "task_id", "task", "status", "permission", "depends_on", "write_paths", "deliverables"],
+        "properties": {
+          "agent_id": {"type": "string", "minLength": 1}, "role": {"type": "string", "minLength": 1},
+          "task_id": {"type": "string", "minLength": 1}, "task": {"type": "string", "minLength": 1},
+          "status": {"enum": ["PENDING", "READY", "IN_PROGRESS", "BLOCKED", "COMPLETE"]},
+          "permission": {"enum": ["P0", "P1", "P2", "P3"]},
+          "depends_on": {"type": "array", "items": {"type": "string"}},
+          "read_paths": {"type": "array", "items": {"type": "string"}},
+          "write_paths": {"type": "array", "items": {"type": "string"}},
+          "deliverables": {"type": "array", "items": {"type": "string"}},
+          "allowed_tools": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false, "required": ["required_checks", "independent", "verifier_agent_id", "implementation_agent_ids", "passed", "archive_readback"],
+      "properties": {
+        "required_checks": {"type": "array", "items": {"type": "string"}},
+        "independent": {"type": "boolean"}, "verifier_agent_id": {"type": "string"},
+        "implementation_agent_ids": {"type": "array", "items": {"type": "string"}},
+        "passed": {"type": "boolean"}, "archive_readback": {"type": "boolean"}
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["evidence_id", "type", "reference", "description"], "properties": {
+        "evidence_id": {"type": "string"}, "type": {"type": "string"}, "reference": {"type": "string"}, "sha256": {"type": "string"}, "description": {"type": "string"}
+      }}
+    },
+    "handoffs": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["handoff_id", "from_task_id", "to_agent_id", "checkpoint_id", "status", "evidence_refs", "next_action"], "properties": {
+        "handoff_id": {"type": "string"}, "from_task_id": {"type": "string"}, "to_agent_id": {"type": "string"}, "checkpoint_id": {"type": "string"},
+        "status": {"enum": ["READY", "ACCEPTED", "IN_PROGRESS", "BLOCKED", "COMPLETE"]}, "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "next_action": {"type": "string"}, "blockers": {"type": "array", "items": {"type": "string"}}
+      }}
+    },
+    "checkpoint": {
+      "type": "object", "additionalProperties": false, "required": ["checkpoint_id", "timestamp", "summary", "unresolved"],
+      "properties": {"checkpoint_id": {"type": "string"}, "timestamp": {"type": "string", "format": "date-time"}, "summary": {"type": "string"}, "unresolved": {"type": "array", "items": {"type": "string"}}}
+    }
+  }
+}
