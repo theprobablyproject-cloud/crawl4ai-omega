@@ -43,8 +43,11 @@ jobs:
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Install BLAKE3 verifier
         run: python -m pip install --disable-pip-version-check blake3
-      - name: Run verifier unit tests
-        run: python -m unittest discover -s recovery -p 'test_*.py' -v
+      - name: Run verifier unit tests and validate Browser Run payload
+        run: |
+          python -m unittest discover -s recovery -p 'test_*.py' -v
+          node --check recovery/browser_run_script_payload.js
+          python -m json.tool recovery/browser-run-inputs/index.json > /dev/null
       - name: Validate saved Browser Run raw-resource captures (if present)
         run: |
           python recovery/browser_run_batch.py \
