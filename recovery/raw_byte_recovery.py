@@ -98,6 +98,23 @@ def encoded_url(base_url: str, relative: pathlib.PurePosixPath) -> str:
     )
 
 
+
+def response_diagnostics(expected: str, observed: str, meta: dict[str, Any], requested_url: str) -> dict[str, Any]:
+    """Separate response-body integrity from provider asset-key metadata."""
+    etag = str(meta.get("etag") or "").strip().strip('"').lower()
+    final_url = str(meta.get("final_url") or requested_url)
+    requested_path = urllib.parse.urlsplit(requested_url).path
+    final_path = urllib.parse.urlsplit(final_url).path
+    etag_matches = bool(etag) and etag == expected
+    body_matches = observed == expected
+    return {
+        "etag_pages_key": etag or None,
+        "etag_matches_expected_pages_key": etag_matches,
+        "body_hash_matches_expected_pages_key": body_matches,
+        "etag_body_hash_disagreement": etag_matches and not body_matches,
+        "redirected_path": final_path != requested_path,
+    }
+
 def resolve_verified_bytes(
     relative: pathlib.PurePosixPath,
     expected: str,
@@ -118,6 +135,7 @@ def resolve_verified_bytes(
                 observed = pages_hash(data, relative.as_posix())
                 attempt.update(meta)
                 attempt["observed_pages_blake3"] = observed
+                attempt.update(response_diagnostics(expected, observed, meta, candidate_url))
                 attempt["match"] = observed == expected
                 attempts.append(attempt)
                 if observed == expected:
