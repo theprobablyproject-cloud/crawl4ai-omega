@@ -1,7 +1,7 @@
 // Submit this function to POST /accounts/{account_id}/browser-run/script.
 // It uses Playwright's APIRequestContext, not page JavaScript, so CORS does not
 // block raw response-body capture. It performs read-only GETs only.
-async ({ context }) => {
+async ({ context, browser }) => {
   const host = "aa5ab3e6.theprobablyproject.pages.dev";
   const paths = [
     "/image-vault.html",
@@ -116,11 +116,13 @@ async ({ context }) => {
     }
     if (stopReason) break;
   }
-  return {
+  const output = {
     source: "browser-run-script-playwright-api-request",
     deploymentHost: host,
     requestedPaths: paths,
     stopReason,
     results
   };
+  try { await browser.close(); } catch (_) {}
+  return output;
 };
