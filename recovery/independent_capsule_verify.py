@@ -143,7 +143,7 @@ def verify_capsule(
                 raise ValueError(f"Independent SHA-256 mismatch for {path}")
             if provenance_by_path[path].get("bytes") != len(data):
                 raise ValueError(f"Byte-count mismatch for {path}")
-            checked.append({"path": path, "bytes": len(data), "pages_blake3": observed_pages, "sha256": observed_sha})
+            checked.append({"path": path, "bytes": len(data), "hash_mode": expected_mode, "verified_hash": observed_pages, "sha256": observed_sha})
 
     return {
         "verified": True,
