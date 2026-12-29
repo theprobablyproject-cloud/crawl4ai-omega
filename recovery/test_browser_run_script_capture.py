@@ -158,6 +158,7 @@ class BrowserRunScriptCaptureTests(unittest.TestCase):
             response = {
                 "success": True,
                 "result": {
+                    "requestedPaths": ["/about.html", "/contact.html"],
                     "stopReason": "HTTP 429; stop all further requests and honor Retry-After: 7200",
                     "results": [blocked],
                 },
