@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Batch processor for saved Browser Run responses; only exact Pages-hash matches become candidates."""
+"""Batch processor for saved Browser Run responses; only exact per-file manifest-hash matches become candidates."""
 from __future__ import annotations
 
 import argparse
@@ -56,6 +56,7 @@ def process_batch(
             receipt = {
                 "source": "cloudflare-browser-run-content",
                 "path": path,
+                "hash_mode": str(expected[path].get("hash_mode", "cloudflare_pages_blake3")),
                 "verified": False,
                 "rejection_reason": str(exc),
                 "response_file": item["response_file"],
