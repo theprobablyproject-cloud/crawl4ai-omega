@@ -63,6 +63,26 @@ class BrowserRunBatchTests(unittest.TestCase):
             self.assertTrue((receipt_dir / "about.html.json").is_file())
             self.assertTrue((receipt_dir / "app.css.json").is_file())
 
+    def test_missing_response_file_is_pending_not_a_false_acceptance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            input_dir = root / "inputs"
+            input_dir.mkdir()
+            manifest = {"files": [{"path": "/about.html", "pages_blake3": "0" * 32}]}
+            (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (input_dir / "index.json").write_text(json.dumps({
+                "captures": [{
+                    "path": "/about.html",
+                    "response_file": "not-yet-captured.json",
+                    "requested_url": f"https://{HOST}/about.html",
+                    "deployment_host": HOST,
+                }]
+            }), encoding="utf-8")
+            result = process_batch(input_dir, root / "manifest.json", root / "candidates", root / "receipts")
+            self.assertEqual(result["pending"], 1)
+            self.assertEqual(result["processed"], 0)
+            self.assertEqual(result["accepted"], 0)
+
     def test_missing_input_index_is_a_clean_noop(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
