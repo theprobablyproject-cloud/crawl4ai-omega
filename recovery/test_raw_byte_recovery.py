@@ -10,6 +10,17 @@ class RecoveryVerifierTests(unittest.TestCase):
         self.assertEqual(value, pages_hash(b"hello omega", "file.css"))
         self.assertNotEqual(value, pages_hash(b"hello omega", "file.js"))
 
+    def test_explicit_legacy_raw_hash_mode_matches_exact_bytes(self):
+        from blake3 import blake3
+        data = b"legacy fixture bytes"
+        expected = blake3(data).hexdigest()[:32]
+        self.assertEqual(verification_hash(data, "legacy.css", "blake3_raw_bytes_legacy"), expected)
+        self.assertNotEqual(verification_hash(data, "legacy.css"), expected)
+
+    def test_unknown_hash_mode_fails_closed(self):
+        with self.assertRaises(ValueError):
+            verification_hash(b"fixture", "file.css", "unknown-mode")
+
     def test_safe_path_accepts_root_relative_manifest_path(self):
         self.assertEqual(safe_relative_path("/assets/site.css").as_posix(), "assets/site.css")
 
