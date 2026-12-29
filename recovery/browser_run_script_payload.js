@@ -119,6 +119,7 @@ async ({ context }) => {
   return {
     source: "browser-run-script-playwright-api-request",
     deploymentHost: host,
+    requestedPaths: paths,
     stopReason,
     results
   };
