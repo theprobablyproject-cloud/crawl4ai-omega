@@ -79,3 +79,12 @@ No complete production source capsule has been created. No partial capsule has b
 **Disposition:** Keep MAOS v1.0 at **EXPERIMENTAL implementation / acceptance testing**. Do not promote it to Omega Core Final or claim the full operational acceptance gate is complete until the exact production source capsule is recovered, independently verified, saved to a new Dropbox deployment-ID folder, and independently read back.
 
 No production files, production deployment, public release, merge, credentials, account settings, or provider settings were changed in this test.
+
+
+## 7. Recovery-verifier integrity regression — 29 December 2026
+
+The separate Cloudflare recovery workflow [run 52611185750](https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/52611185750) passed the verifier unit tests, including the official 35-case BLAKE3 vector check and a regression test proving that a matching ETag cannot accept a response body whose Pages hash does not match. The recovery verifier now requires exact response-body BLAKE3; ETag remains diagnostic only.
+
+The same run correctly failed the production recovery gate. Six paths remain unresolved: the three HTML pages affected by clean-URL routing and the three page-specific CSS assets whose ETags match the expected Pages keys but whose returned bodies fail the exact hash. Existing GitHub candidates and the Flight 076 archive did not supply matching bytes. The Browser Rendering cooldown remains active.
+
+No production capsule has been created, no partial set has been certified, and no Dropbox capsule upload/readback has occurred. The MAOS implementation and synthetic handoff/capsule/resume harness remain PASS, but full operational acceptance remains BLOCKED until the real production source capsule and independent Dropbox readback gates pass.
