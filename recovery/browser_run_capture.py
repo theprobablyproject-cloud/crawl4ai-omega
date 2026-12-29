@@ -13,9 +13,42 @@ import hashlib
 import json
 import pathlib
 import urllib.parse
+from html.parser import HTMLParser
 from typing import Any
 
 from raw_byte_recovery import pages_hash, safe_relative_path
+
+
+class _PreTextExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.parts: list[str] = []
+        self.count = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() == "pre":
+            self.depth += 1
+            self.count += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "pre" and self.depth:
+            self.depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self.depth:
+            self.parts.append(data)
+
+
+def extract_browser_run_payload(result: str) -> tuple[str, str]:
+    """Extract a browser's plain-text resource viewer when present; otherwise retain raw result."""
+    parser = _PreTextExtractor()
+    parser.feed(result)
+    if parser.count == 1:
+        return "".join(parser.parts), "preformatted-resource-text"
+    if parser.count > 1:
+        raise ValueError("Browser Run response contains multiple preformatted payloads")
+    return result, "raw-result-string"
 
 
 def verify_browser_run_response(
@@ -56,7 +89,8 @@ def verify_browser_run_response(
     if final.path not in allowed_final_paths:
         raise ValueError("Final URL path is not the requested asset or its clean-URL equivalent")
 
-    data = result.encode("utf-8")
+    payload_text, representation = extract_browser_run_payload(result)
+    data = payload_text.encode("utf-8")
     observed = pages_hash(data, relative.as_posix())
     expected = expected_pages_hash.lower()
     receipt = {
@@ -73,7 +107,8 @@ def verify_browser_run_response(
         "bytes": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
         "verified": observed == expected,
-        "verification_basis": "exact UTF-8 result bytes; Pages BLAKE3",
+        "result_representation": representation,
+        "verification_basis": "exact UTF-8 result or preformatted resource text; Pages BLAKE3",
     }
     if observed != expected:
         raise ValueError(
