@@ -66,3 +66,16 @@ Cloudflare's documented Browser Run `/script` endpoint supports a custom Playwri
 - the decoded response body independently reproduces the exact Pages BLAKE3 value.
 
 The recovery workflow runs this importer when `recovery/browser-run-inputs/script.json` is present. A response can be readable and still be rejected. This route is a candidate until a real response passes the manifest hash; it does not bypass the Browser Run cooldown or free-usage ceiling.
+
+
+## Flight 29C — Browser Run raw-response capture
+
+The preferred Browser Run fallback is now the documented `POST /accounts/{account_id}/browser-run/script` endpoint with Playwright `APIRequestContext`, not rendered HTML serialization. The payload in `browser_run_script_payload.js` makes one bounded session and performs read-only GETs for the six unresolved paths against the immutable deployment host. It captures the exact response body as Base64 plus requested/final URL, HTTP status, content type, content encoding, and byte length.
+
+After the cooldown expires, submit the function expression in `browser_run_script_payload.js` as the JSON `code` value with `library: "playwright"`. Save the complete JSON response as `recovery/browser-run-inputs/script.json`. The workflow will run `browser_run_script_capture.py` automatically when that file exists.
+
+The importer accepts only Base64-decoded bytes that pass the exact Pages BLAKE3 for their manifest path, with HTTP 200, identity/no content encoding, exact deployment host and allowed path, and a matching decoded byte length. ETag is diagnostic only. Accepted bytes are written to `recovery/candidates/`; rejected responses are not promoted. Synthetic tests cover HTML/CSS acceptance, hash mismatch, host/path validation, content-encoding rejection, byte-length validation, and invalid Base64.
+
+**Cooldown:** Do not invoke Browser Run before `2026-12-30T00:01:00Z`. This is a conservative retry boundary, not a capacity guarantee. Use only included free usage, one bounded session, no paid overage, and stop on any new 429. Do not switch accounts, aliases, or routes to evade a rate limit.
+
+The diagnostic artifact now preserves mismatched response bodies with per-attempt metadata for independent inspection. These rejected bytes are evidence only and are never included in the source capsule.
