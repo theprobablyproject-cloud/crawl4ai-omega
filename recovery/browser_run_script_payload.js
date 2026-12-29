@@ -29,6 +29,32 @@ async ({ context }) => {
       const status = response.status();
       const responseHeaders = response.headers();
       const retryAfter = responseHeaders["retry-after"] || null;
+      const finalUrl = response.url();
+      if (new URL(finalUrl).host.toLowerCase() !== host) {
+        results.push({path, requestedUrl, finalUrl, status, retryAfter, error: "Cross-host redirect"});
+        stopReason = "Cross-host redirect detected; stop further requests and reject this capture";
+        break;
+      }
+      if (status !== 200) {
+        results.push({
+          path,
+          requestedUrl,
+          finalUrl,
+          status,
+          retryAfter,
+          contentType: responseHeaders["content-type"] || null,
+          error: "HTTP " + status
+        });
+        if (status === 429) {
+          stopReason = "HTTP 429; stop all further requests and honor Retry-After: " + (retryAfter || "not supplied");
+          break;
+        }
+        if (status === 403 || status >= 500) {
+          stopReason = "HTTP " + status + "; stop further requests and preserve the service response";
+          break;
+        }
+        continue;
+      }
       const body = new Uint8Array(await response.body());
       let binary = "";
       for (let offset = 0; offset < body.length; offset += 0x8000) {
@@ -37,7 +63,7 @@ async ({ context }) => {
       results.push({
         path,
         requestedUrl,
-        finalUrl: response.url(),
+        finalUrl,
         status,
         contentType: responseHeaders["content-type"] || null,
         contentEncoding: responseHeaders["content-encoding"] || null,
@@ -45,18 +71,6 @@ async ({ context }) => {
         contentLength: body.length,
         bodyBase64: btoa(binary)
       });
-      if (new URL(response.url()).host.toLowerCase() !== host) {
-        stopReason = "Cross-host redirect detected; stop further requests and reject this capture";
-        break;
-      }
-      if (status === 429) {
-        stopReason = "HTTP 429; stop all further requests and honor Retry-After: " + (retryAfter || "not supplied");
-        break;
-      }
-      if (status >= 500) {
-        stopReason = "HTTP " + status + "; stop further requests and preserve the service response";
-        break;
-      }
     } catch (error) {
       results.push({
         path,
