@@ -139,12 +139,53 @@ def response_diagnostics(expected: str, observed: str, meta: dict[str, Any], req
         "redirected_path": final_path != requested_path,
     }
 
+def persist_rejected_body(
+    rejected_dir: pathlib.Path | None,
+    relative: pathlib.PurePosixPath,
+    source: str,
+    method: str,
+    data: bytes,
+    metadata: dict[str, Any],
+    observed_pages_hash: str,
+    expected_pages_hash: str,
+) -> str | None:
+    """Preserve rejected bytes as diagnostics only; never promote them to the capsule."""
+    if rejected_dir is None:
+        return None
+    safe_source = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in source)
+    safe_method = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in method)
+    destination = rejected_dir / safe_source / relative.parent / f"{relative.name}.{safe_method}.rejected.bin"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(data)
+    receipt = {
+        "path": "/" + relative.as_posix(),
+        "source": source,
+        "method": method,
+        "requested_url": metadata.get("requested_url"),
+        "final_url": metadata.get("final_url"),
+        "status": metadata.get("status"),
+        "content_type": metadata.get("content_type"),
+        "content_encoding": metadata.get("content_encoding"),
+        "bytes": len(data),
+        "expected_pages_blake3": expected_pages_hash,
+        "observed_pages_blake3": observed_pages_hash,
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "accepted": False,
+        "purpose": "diagnostic-only rejected response; not source-capsule content",
+    }
+    destination.with_suffix(destination.suffix + ".json").write_text(
+        json.dumps(receipt, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+    )
+    return destination.as_posix()
+
+
 def resolve_verified_bytes(
     relative: pathlib.PurePosixPath,
     expected: str,
     source_bases: list[tuple[str, str]],
     fetcher: Callable[[str, dict[str, str]], tuple[bytes, dict[str, Any]]] = fetch_response,
     candidate_dir: pathlib.Path | None = None,
+    rejected_dir: pathlib.Path | None = None,
 ) -> tuple[bytes | None, dict[str, Any], list[dict[str, Any]]]:
     attempts: list[dict[str, Any]] = []
     if candidate_dir is not None:
@@ -158,6 +199,11 @@ def resolve_verified_bytes(
             clean_url_path = relative.with_suffix("").as_posix()
             clean_url_hash = pages_hash(data, clean_url_path)
             attempt = {"source": "staged-github-transport-candidate", "method": "local-candidate", "candidate_path": candidate.relative_to(candidate_dir).as_posix(), "requested_url": str(candidate), "bytes": len(data), "observed_pages_blake3": observed, "observed_clean_url_pages_blake3": clean_url_hash, "hash_candidates": hash_candidates(data, relative.as_posix()), "match": observed == expected, "sha256": hashlib.sha256(data).hexdigest()}
+            if observed != expected:
+                attempt["diagnostic_body_path"] = persist_rejected_body(
+                    rejected_dir, relative, "staged-github-transport-candidate", "local-candidate",
+                    data, {"requested_url": str(candidate)}, observed, expected
+                )
             attempts.append(attempt)
             if observed == expected:
                 return data, attempt, attempts
@@ -186,6 +232,10 @@ def resolve_verified_bytes(
                 attempt["sha256"] = hashlib.sha256(data).hexdigest()
                 # ETag is diagnostic only. Exact response-body Pages BLAKE3 is mandatory.
                 attempt["match"] = observed == expected
+                if not attempt["match"]:
+                    attempt["diagnostic_body_path"] = persist_rejected_body(
+                        rejected_dir, relative, source_name, method, data, meta, observed, expected
+                    )
                 attempts.append(attempt)
                 if attempt["match"]:
                     return data, attempt, attempts
@@ -243,6 +293,7 @@ def main() -> int:
     output = pathlib.Path(args.output_dir)
     bundle = output / "bundle"
     bundle.mkdir(parents=True, exist_ok=True)
+    rejected_dir = output / "rejected-responses"
 
     receipt: dict[str, Any] = {
         "schema_version": "2.0",
@@ -271,7 +322,11 @@ def main() -> int:
             raise ValueError(f"Duplicate manifest path: {path_key}")
         expected_by_path[path_key] = expected
 
-        data, winner, attempts = resolve_verified_bytes(relative, expected, source_bases, candidate_dir=pathlib.Path(args.candidate_dir) if args.candidate_dir else None)
+        data, winner, attempts = resolve_verified_bytes(
+            relative, expected, source_bases,
+            candidate_dir=pathlib.Path(args.candidate_dir) if args.candidate_dir else None,
+            rejected_dir=rejected_dir,
+        )
         record = {
             "path": path_key,
             "expected_pages_blake3": expected,
