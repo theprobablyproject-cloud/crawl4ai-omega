@@ -36,6 +36,9 @@ def process_batch(
         if path not in expected:
             raise ValueError(f"Browser Run input path is not in the manifest: {path}")
         response_file = input_dir / safe_relative_path(item["response_file"])
+        if not response_file.is_file():
+            results.append({"path": path, "disposition": "pending-input", "response_file": item["response_file"]})
+            continue
         response = json.loads(response_file.read_text(encoding="utf-8"))
         try:
             data, receipt = verify_browser_run_response(
@@ -63,7 +66,8 @@ def process_batch(
         receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         results.append({"path": path, "disposition": disposition, "receipt": receipt_path.name})
 
-    return {"processed": len(items), "accepted": accepted, "rejected": rejected, "results": results}
+    processed = accepted + rejected
+    return {"indexed": len(items), "processed": processed, "accepted": accepted, "rejected": rejected, "pending": len(items) - processed, "results": results}
 
 
 def relative_name(path: str) -> str:
