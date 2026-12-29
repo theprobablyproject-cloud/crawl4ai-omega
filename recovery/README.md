@@ -102,3 +102,9 @@ Browser Run /script capture is prepared for only the five unresolved paths. It u
 Latest bounded recovery CI run: [52617500444](https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/52617500444). The MAOS framework's 21 tests and recovery suite's 45 tests passed; the recovery stage correctly failed closed on the five unresolved assets and created no capsule. The separate three-context MAOS synthetic acceptance remains PASS on [run 52610008122](https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/52610008122), including independent artifact verification, seeded-corruption detection, and second-mission resume.
 
 **Current disposition:** 11/16 pilot files verified; five unresolved; no Cloudflare source capsule; no independent source-capsule QC; no permanent Dropbox capsule archive. No production write, merge, preview deployment, production deployment, or provider change. Spend remains **$0.00**.
+
+## Flight 29E test confirmation — 29 December 2026
+
+[Recovery run 52618301979](https://github.com/theprobablyproject-cloud/crawl4ai-omega/actions/runs/52618301979) passed 21 MAOS framework tests and 46 recovery tests. The pilot remains 11/16 exact-body verified and correctly fails closed on the five unresolved assets. No source capsule or independent recovery QC artifact was created.
+
+The Browser Run content batch verifier now honors the per-file hash mode declared in the manifest, including the legacy raw-byte mode. The script-capture path is restricted to the five unresolved files, probes literal and percent-encoded routes separately, validates probe identifiers, preserves individual candidate receipts, and closes its browser session. The Browser Run request remains on cooldown until the previously recorded retry boundary; no request has been made early.
