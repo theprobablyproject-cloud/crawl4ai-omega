@@ -6,7 +6,7 @@ import urllib.error, urllib.parse, urllib.request
 from blake3 import blake3
 
 def pages_hash(data: bytes, path: str) -> str:
-    extension = pathlib.PurePosixPath(path).suffix.encode("utf-8")
+    extension = pathlib.PurePosixPath(path).suffix.lstrip(".").encode("utf-8")
     return blake3(base64.b64encode(data) + extension).hexdigest()[:32]
 
 def safe_relative_path(raw: str) -> pathlib.PurePosixPath:
@@ -45,7 +45,7 @@ def main() -> int:
         "source_base_url":base_url,
         "manifest_file":manifest_path.name,
         "manifest_sha256":hashlib.sha256(manifest_bytes).hexdigest(),
-        "verification_method":"BLAKE3(base64(file_bytes) + UTF-8 file extension), first 32 lowercase hex",
+        "verification_method":"BLAKE3(base64(file_bytes) + UTF-8 extension without leading dot), first 32 lowercase hex",
         "files":[],
         "verified":False
     }
