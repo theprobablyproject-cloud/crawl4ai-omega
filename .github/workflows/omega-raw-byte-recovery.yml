@@ -35,6 +35,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate and independently test Omega multi-agent framework
+        run: |
+          python -m json.tool agent-framework/mission-contract.schema.json > /dev/null
+          python -m json.tool agent-framework/examples/source-recovery-mission.json > /dev/null
+          cd agent-framework
+          python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Install BLAKE3 verifier
         run: python -m pip install --disable-pip-version-check blake3
       - name: Search default-branch history for exact production bytes
