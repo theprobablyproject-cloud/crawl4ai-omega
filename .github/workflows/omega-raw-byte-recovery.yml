@@ -36,6 +36,8 @@ jobs:
   recover:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      MANIFEST_PATH: ${{ inputs.manifest_path || 'recovery/production-manifest-2026-12-29.json' }}
     steps:
       - name: Check out recovery prototype
         uses: actions/checkout@v4
@@ -66,7 +68,7 @@ jobs:
           if [ -f recovery/browser-run-inputs/script.json ]; then
             python recovery/browser_run_script_capture.py \
               --response-json recovery/browser-run-inputs/script.json \
-              --manifest recovery/production-manifest-2026-12-29.json \
+              --manifest "$MANIFEST_PATH" \
               --deployment-host aa5ab3e6.theprobablyproject.pages.dev \
               --candidate-dir recovery/candidates \
               --receipt-dir recovery/browser-run-receipts \
