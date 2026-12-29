@@ -16,7 +16,7 @@ import urllib.parse
 from html.parser import HTMLParser
 from typing import Any
 
-from raw_byte_recovery import pages_hash, safe_relative_path
+from raw_byte_recovery import verification_hash, safe_relative_path
 
 
 class _PreTextExtractor(HTMLParser):
@@ -57,6 +57,7 @@ def verify_browser_run_response(
     expected_pages_hash: str,
     requested_url: str,
     deployment_host: str,
+    hash_mode: str = "cloudflare_pages_blake3",
 ) -> tuple[bytes, dict[str, Any]]:
     relative = safe_relative_path(path)
     if response.get("success") is not True:
@@ -91,7 +92,7 @@ def verify_browser_run_response(
 
     payload_text, representation = extract_browser_run_payload(result)
     data = payload_text.encode("utf-8")
-    observed = pages_hash(data, relative.as_posix())
+    observed = verification_hash(data, relative.as_posix(), hash_mode)
     expected = expected_pages_hash.lower()
     receipt = {
         "schema_version": "1.0",
@@ -103,12 +104,13 @@ def verify_browser_run_response(
         "content_type": meta.get("contentType"),
         "path": "/" + relative.as_posix(),
         "expected_pages_blake3": expected,
+        "hash_mode": hash_mode,
         "observed_pages_blake3": observed,
         "bytes": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
         "verified": observed == expected,
         "result_representation": representation,
-        "verification_basis": "exact UTF-8 result or preformatted resource text; Pages BLAKE3",
+        "verification_basis": "exact UTF-8 result or preformatted resource text; " + hash_mode,
     }
     if observed != expected:
         raise ValueError(
@@ -136,7 +138,8 @@ def main() -> int:
 
     try:
         data, receipt = verify_browser_run_response(
-            response, args.path, entry["pages_blake3"], args.requested_url, args.deployment_host
+            response, args.path, entry["pages_blake3"], args.requested_url, args.deployment_host,
+            str(entry.get("hash_mode", "cloudflare_pages_blake3"))
         )
     except (ValueError, KeyError, TypeError) as exc:
         receipt = {
