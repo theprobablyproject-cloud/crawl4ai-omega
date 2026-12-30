@@ -1,0 +1,21 @@
+{
+  "mission": "Flight 36 Image Vault Explore the Collection copy correction",
+  "source_deployment": "a7918ca7-d42d-4bb9-9e45-b35f236c9f01",
+  "source_type": "deployment-specific current-production HTTP response; reconstruction, not exact original source",
+  "exact_source_recovery": false,
+  "source_response_sha256": "6b31490dc8f0ef83f63011f09e5118b6bc4c82d899b88c3640d3017612fd54d6",
+  "original_pages_blake3": "d9ff4cc58797acdf8c0e411d28a8cb93",
+  "original_words": 90,
+  "replacement_words": 19,
+  "reduction_percent": 78.8889,
+  "target_path": "/image-vault.html",
+  "target_heading": "Explore the collection",
+  "replacement": "Browse TPP artwork, published Node visuals, Constellation images and brand assets. Each entry retains its credits, rights and provenance.",
+  "change_scope": "Replace exactly one paragraph under the existing heading; preserve all surrounding page HTML, search/filter controls, entries, galleries, image URLs, attribution, rights notes, provenance notes, routes and IDs.",
+  "no_other_paths_changed": true,
+  "branch": "omega/flight36-image-vault-shortcopy-20261230",
+  "prior_blob_sha": "4dc9f2b6612a18c26fae62dbe3e4678c13344c69",
+  "updated_commit": "ef1c963477f665114be186d7877b31efb4361f89",
+  "updated_blob_sha": "17106ed64074010e19d6b1bc404bdb729c6d6163",
+  "actual_spend_usd": 0
+}
