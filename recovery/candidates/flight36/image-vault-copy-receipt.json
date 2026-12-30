@@ -17,5 +17,15 @@
   "prior_blob_sha": "4dc9f2b6612a18c26fae62dbe3e4678c13344c69",
   "updated_commit": "ef1c963477f665114be186d7877b31efb4361f89",
   "updated_blob_sha": "17106ed64074010e19d6b1bc404bdb729c6d6163",
-  "actual_spend_usd": 0
+  "actual_spend_usd": 0,
+  "candidate_bytes": 150552,
+  "candidate_sha256": "f819b68c83d84eb073ca666037aa5432eb0c701ad915612c50048cdefd010b31",
+  "candidate_pages_blake3": "dc8ddddcb099ee47046753dcd9f1f01c",
+  "previous_pages_blake3": "d9ff4cc58797acdf8c0e411d28a8cb93",
+  "manifest_path_count": 303,
+  "manifest_unique_hashes": 302,
+  "manifest_changed_paths": [
+    "/image-vault.html"
+  ],
+  "preview_ready": true
 }
