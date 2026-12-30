@@ -1,0 +1,17 @@
+{
+  "mission": "Flight 36 Image Vault concise-copy correction",
+  "source_type": "deployment-specific current-production HTTP response",
+  "exact_source_recovery": false,
+  "source_deployment": "a7918ca7-d42d-4bb9-9e45-b35f236c9f01",
+  "requested_url": "https://a7918ca7.theprobablyproject.pages.dev/image-vault.html",
+  "final_url": "https://a7918ca7.theprobablyproject.pages.dev/image-vault",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "content_encoding": "identity",
+  "response_bytes": 151083,
+  "response_sha256": "6b31490dc8f0ef83f63011f09e5118b6bc4c82d899b88c3640d3017612fd54d6",
+  "expected_pages_blake3": "d9ff4cc58797acdf8c0e411d28a8cb93",
+  "response_pages_blake3": "09de80ead07983c7e9498ae7f2c27f34",
+  "pages_hash_match": false,
+  "classification": "approved page reconstruction from current production HTTP response"
+}
