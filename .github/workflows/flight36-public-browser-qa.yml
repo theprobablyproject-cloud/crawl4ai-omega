@@ -96,7 +96,7 @@ jobs:
                 const beforeSubmit = await page.locator('#archive-search-results').evaluate(el => el.hidden);
                 if (!beforeSubmit) throw new Error('Results appeared before submit at ' + viewport.name);
                 const requestsBefore = new Set();
-                page.on('request', req => requestsBefore.add(req.url()));
+                page.on('request', req => requestsBefore.add({ url: req.url(), type: req.resourceType() }));
                 await page.locator('#archive-search-form button[type="submit"]').click();
                 await page.waitForFunction(() => {
                   const el = document.querySelector('#archive-search-results');
@@ -110,22 +110,44 @@ jobs:
                   hidden: document.querySelector('#archive-search-results').hidden
                 }));
                 if (clearState.value !== '') throw new Error('Clear did not empty the input at ' + viewport.name);
+                if (!clearState.hidden) throw new Error('Clear did not return results to the hidden state at ' + viewport.name);
                 const afterRequests = [...requestsBefore];
-                if (afterRequests.length) report.requests_during_interaction.push({ viewport: viewport.name, urls: afterRequests });
-                report.archive.push({ viewport: viewport.name, status: response.status(), ...initial, beforeSubmitHidden: beforeSubmit, resultFound: true, clearState });
+                const xhrFetchRequests = afterRequests.filter(x => x.type === 'xhr' || x.type === 'fetch');
+                if (xhrFetchRequests.length) throw new Error('Search/Clear triggered unexpected fetch/XHR requests at ' + viewport.name + ': ' + JSON.stringify(xhrFetchRequests));
+                report.archive.push({ viewport: viewport.name, status: response.status(), ...initial, beforeSubmitHidden: beforeSubmit, resultFound: true, clearState, xhrFetchRequests });
                 page.removeAllListeners('request');
               }
 
               await page.setViewportSize({ width: 1440, height: 900 });
               const er = await page.goto(base + '/editorial-web.html', { waitUntil: 'domcontentloaded' });
               if (!er || er.status() !== 200) throw new Error('Editorial Web HTTP failure');
-              await page.waitForSelector('main');
-              const editorialText = await page.locator('main').innerText();
-              if (editorialText.includes('MARVEL 2027–2029 COVERAGE')) throw new Error('Marvel coverage notice still appears on Editorial Web landing page');
+              await page.waitForSelector('#editorial-search');
+              const editorialInitial = await page.evaluate(() => ({
+                noticePresent: document.querySelector('.editorial-note') !== null || document.querySelector('main')?.innerText.includes('MARVEL 2027–2029 COVERAGE'),
+                gridHidden: document.querySelector('#editorial-grid')?.hidden,
+                entryCountLabel: document.querySelector('#editorial-results')?.innerText || ''
+              }));
+              if (editorialInitial.noticePresent) throw new Error('Marvel coverage notice still appears on Editorial Web landing page');
+              if (!editorialInitial.gridHidden) throw new Error('Editorial results are no longer hidden on initial load');
+              await page.locator('#editorial-search').fill('Avengers: Secret Wars');
+              await page.waitForFunction(() => {
+                const grid = document.querySelector('#editorial-grid');
+                return grid && !grid.hidden;
+              }, null, { timeout: 5000 });
+              const searchHeadings = await page.locator('#editorial-grid h2').allTextContents();
+              if (!searchHeadings.some(x => x.trim() === 'Avengers: Secret Wars')) throw new Error('Editorial Web search did not find Avengers: Secret Wars');
+              await page.locator('#editorial-search').fill('');
+              await page.locator('#editorial-category').selectOption('marvel-projects');
+              await page.waitForFunction(() => {
+                const grid = document.querySelector('#editorial-grid');
+                return grid && !grid.hidden && grid.querySelectorAll('article.path-card').length >= 13;
+              }, null, { timeout: 5000 });
               const found = [];
               for (const [name, path] of marvel) {
-                const heading = await page.getByRole('heading', { name, exact: true }).count();
-                if (!heading) throw new Error('Protected Marvel node card missing: ' + name);
+                const heading = await page.locator('#editorial-grid h2').filter({ hasText: name }).count();
+                if (!heading) throw new Error('Protected Marvel node card missing from Marvel category: ' + name);
+                const link = await page.locator('#editorial-grid a[href="' + path + '"]').count();
+                if (!link) throw new Error('Protected Marvel node link missing: ' + path);
                 const response = await page.request.get(base + path);
                 if (response.status() !== 200) throw new Error('Marvel node route failed: ' + path + ' status=' + response.status());
                 found.push({ name, path, status: response.status() });
@@ -143,10 +165,14 @@ jobs:
               report.editorial = {
                 status: er.status(),
                 noticeAbsent: true,
-                publishedEntryCountLabelPresent: editorialText.includes('72 published research entries'),
+                initialGridHidden: editorialInitial.gridHidden,
+                publishedEntryCountLabelPresent: editorialInitial.entryCountLabel.includes('72 published research entries'),
+                searchFoundAvengers: true,
                 preservedMarvelCards: found,
                 protectedDataRoutes: dataPaths
               };
+              console.log('ARCHIVE_BROWSER_QA', JSON.stringify(report.archive));
+              console.log('EDITORIAL_BROWSER_QA', JSON.stringify(report.editorial));
 
               for (const [path, label] of protectedRoutes) {
                 const response = await page.request.get(base + path);
