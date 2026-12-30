@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "scope": "Flight 36 exact current-production source retrieval; two approved page files only",
+  "scope": "Flight 36 exact current-production source retrieval; two approved page files plus all three directly referenced stylesheets",
   "deployment_id": "0a063ff8-9caf-42d3-9fdc-edc93348bdd1",
   "deployment_url": "https://0a063ff8.theprobablyproject.pages.dev",
   "environment": "production",
   "uses_functions": false,
-  "generated_utc": "2026-12-30T14:40:00Z",
+  "generated_utc": "2026-12-30T14:57:17.197Z",
   "hash_algorithm": "first 32 lowercase hex characters of BLAKE3(base64(file bytes) + UTF-8 file extension)",
   "files": [
     {
@@ -15,6 +15,18 @@
     {
       "path": "/editorial-web.html",
       "pages_blake3": "1d37730285aed7d04ff06ab453abd1dd"
+    },
+    {
+      "path": "/assets/tpp-bright-editorial-shell.css",
+      "pages_blake3": "ece8a5e485508d48bd6dfa62a159a786"
+    },
+    {
+      "path": "/assets/tpp-bright-editorial-pages.css",
+      "pages_blake3": "81d5704e306fe387b0f44a1fdcddb11d"
+    },
+    {
+      "path": "/assets/tpp-bright-editorial-editorial-web.css",
+      "pages_blake3": "893e599cf0995d290c6ee2bb08fd369c"
     }
   ]
 }
