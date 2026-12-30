@@ -18,9 +18,9 @@
       "response_bytes": 28721,
       "response_sha256": "d710f4d554ca2c2641216c4f1e1b3353c69213b8eb7f1e887c0d04b4fb6d16f2"
     },
-    "candidate_bytes": 29010,
-    "pages_blake3": "82b93494f9e0c169ba4657d8ab3a34d1",
-    "sha256": "63523e86b2b0b41ae27bb39aade2b30109455e5b64a683a555a7a620e0daba62",
+    "candidate_bytes": 29009,
+    "pages_blake3": "afb8be455555076a89f136cdc81a0ace",
+    "sha256": "863800bc54c1d9572ab7603dd33e15cff61d5a9e96f58c1eb79acc486092fce9",
     "change": "one page-scoped inline search-width style block; existing form, filter controls, empty initial results and script preserved"
   },
   "editorial_web": {
@@ -348,7 +348,7 @@
     "/about.html": "4ae8ab7cee07e05ea00304ab81ed6588",
     "/alpha-clash-tcg-atlas.html": "bcd0c24312901391fb1dd691daba4d9b",
     "/archive-redesign-preview.html": "a83c2b67447a2aaba2787b4897c146ea",
-    "/archive.html": "82b93494f9e0c169ba4657d8ab3a34d1",
+    "/archive.html": "afb8be455555076a89f136cdc81a0ace",
     "/assets/constellation.js": "dddfd19a575ff87554a14480e86e15b6",
     "/assets/editorial-web-theme.css": "181f0e406cebb91e8acdb5d790d10999",
     "/assets/editorial-web/zorro-annual-1/zorro-annual-1-cover-a-gianenrico-bonacorsi.jpg": "de5dc81ea7c4f1098590932f32905888",
