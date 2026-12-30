@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page.on("requestfailed",lambda r:out["failed_requests"].append({"url":r.url,"failure":r.failure}))
     page.on("console",lambda m:out["console_errors"].append(m.text) if m.type=="error" else None)
     resp=page.goto(base+"/image-vault",wait_until="domcontentloaded",timeout=60000)
-    check("Image Vault preview returns HTTP 200",resp is not None and resp.status==200,{"status":resp.status if resp else None})
+    check("Live production Image Vault returns HTTP 200",resp is not None and resp.status==200,{"status":resp.status if resp else None})
     check("existing Explore the collection heading retained",page.locator("#vault-heading").inner_text()=="Explore the collection")
     copy=page.locator("#vault-heading").locator("xpath=following-sibling::p[1]").inner_text()
     check("new concise copy is exact",copy==cfg["expected_copy"],{"actual":copy,"words":len(copy.split())})
