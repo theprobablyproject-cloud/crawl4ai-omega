@@ -47,7 +47,10 @@ with sync_playwright() as p:
     page.screenshot(path=str(shot_dir/"archive-tablet.png"),full_page=False)
 
     page.set_viewport_size({"width":1440,"height":900})
-    origin=urlparse(base).netloc\n    known_external={"https://res.cloudinary.com/c0ovhqie/image/upload/v1797459572/omega-noir-raven-library-01.png"}\n    external_before={u for u in requests if urlparse(u).scheme in ("http","https") and urlparse(u).netloc!=origin}\n    page.locator("#archive-search").fill("Wonders of the Sea")
+    origin=urlparse(base).netloc
+    known_external={"https://res.cloudinary.com/c0ovhqie/image/upload/v1797459572/omega-noir-raven-library-01.png"}
+    external_before={u for u in requests if urlparse(u).scheme in ("http","https") and urlparse(u).netloc!=origin}
+    page.locator("#archive-search").fill("Wonders of the Sea")
     page.locator("#archive-search-form button[type='submit']").click()
     try:
         page.wait_for_function("document.querySelector('#archive-search-results') && document.querySelector('#archive-search-results').children.length > 0",timeout=30000)
@@ -56,7 +59,9 @@ with sync_playwright() as p:
     except Exception as e:
         check("archive Search reveals matching results",False,{"error":str(e),"status":page.locator("#archive-search-status").inner_text()})
 
-    external_after={u for u in requests if urlparse(u).scheme in ("http","https") and urlparse(u).netloc!=origin}\n    new_external=sorted(external_after-external_before)\n    check("archive search introduces no external requests",not new_external,{"new_external_requests":new_external})\n    page.locator("#archive-clear").click()
+    external_after={u for u in requests if urlparse(u).scheme in ("http","https") and urlparse(u).netloc!=origin}
+    new_external=sorted(external_after-external_before)\n    check("archive search introduces no external requests",not new_external,{"new_external_requests":new_external})
+    page.locator("#archive-clear").click()
     try:
         page.wait_for_function("document.querySelector('#archive-search-results').hidden",timeout=10000)
     except Exception as e:
