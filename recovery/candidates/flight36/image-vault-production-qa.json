@@ -4,7 +4,7 @@
   "versioned_url": "https://c775def4.theprobablyproject.pages.dev",
   "checks": [
     {
-      "name": "Image Vault preview returns HTTP 200",
+      "name": "Live production Image Vault returns HTTP 200",
       "status": "PASS",
       "details": {
         "status": 200
