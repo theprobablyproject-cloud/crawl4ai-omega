@@ -1,0 +1,37 @@
+name: Flight 36 reconstruction candidate build
+
+on:
+  push:
+    branches:
+      - omega/flight36-reconstruction-fix-20261230
+
+permissions:
+  contents: write
+
+concurrency:
+  group: omega-flight36-reconstruction-candidate
+  cancel-in-progress: false
+
+jobs:
+  build-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out isolated reconstruction branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install BLAKE3 verifier
+        run: python -m pip install --disable-pip-version-check blake3
+      - name: Build current-response reconstruction candidates
+        run: python recovery/flight36_reconstruct.py
+      - name: Upload reconstruction candidate capsule
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flight36-reconstruction-candidate-${{ github.run_id }}
+          path: recovery/candidates/flight36/
+          if-no-files-found: error
+          retention-days: 30
