@@ -1,0 +1,77 @@
+name: Flight 36 protected-page regression smoke
+
+on:
+  push:
+    branches:
+      - omega/flight36-public-browser-qa-20261230
+
+permissions:
+  contents: read
+
+jobs:
+  protected-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install browser runtime
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Smoke-test protected pages without changing them
+        env:
+          BASE_URL: https://51df5793.theprobablyproject.pages.dev
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const routes = [
+            ['Homepage','/'],
+            ['Portfolio','/portfolio/corbin-shanklin/'],
+            ['Throne Room','/throne-room.html'],
+            ['Media Calendar','/calendar.html'],
+            ['About','/about.html'],
+            ['Contact','/contact.html'],
+            ['Atlas Directory','/atlas.html'],
+            ['Constellation Registry','/constellation.html'],
+            ['Image Vault','/image-vault.html']
+          ];
+          const viewports = [
+            ['desktop',1440,900],
+            ['tablet',768,1024],
+            ['mobile',390,844]
+          ];
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const results=[], errors=[];
+            try {
+              for(const [label,path] of routes){
+                for(const [viewport,width,height] of viewports){
+                  const page=await browser.newPage({viewport:{width,height}});
+                  const pageErrors=[];
+                  page.on('pageerror',e=>pageErrors.push(String(e)));
+                  page.on('console',m=>{if(m.type()==='error')pageErrors.push(m.text());});
+                  const response=await page.goto(process.env.BASE_URL+path,{waitUntil:'domcontentloaded'});
+                  await page.waitForTimeout(350);
+                  const state=await page.evaluate(()=>({
+                    title:document.title,
+                    bodyVisible:!!document.body&&getComputedStyle(document.body).display!=='none',
+                    bodyTextLength:(document.body?.innerText||'').trim().length,
+                    scrollWidth:document.documentElement.scrollWidth,
+                    clientWidth:document.documentElement.clientWidth,
+                    mainCount:document.querySelectorAll('main').length,
+                    horizontalOverflow:document.documentElement.scrollWidth>document.documentElement.clientWidth+1
+                  }));
+                  const item={page:label,path,viewport,status:response?.status()??null,...state,errors:pageErrors};
+                  results.push(item);
+                  if(!response||response.status()!==200) errors.push(label+' '+viewport+' HTTP '+(response?.status()??'no response'));
+                  if(!state.title||!state.bodyVisible||state.bodyTextLength<20) errors.push(label+' '+viewport+' rendered body/title missing');
+                  if(state.horizontalOverflow) errors.push(label+' '+viewport+' horizontal overflow');
+                  if(pageErrors.length) errors.push(label+' '+viewport+' browser errors: '+JSON.stringify(pageErrors));
+                  await page.close();
+                }
+              }
+              console.log(JSON.stringify({status:errors.length?'FAIL':'PASS',count:results.length,results,errors},null,2));
+              if(errors.length) process.exit(1);
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exit(1);});
+          NODE
