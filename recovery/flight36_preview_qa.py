@@ -52,7 +52,8 @@ with sync_playwright() as p:
     try:
         page.wait_for_function("document.querySelector('#archive-search-results') && document.querySelector('#archive-search-results').children.length > 0",timeout=30000)
         count=page.locator("#archive-search-results").locator("*").count()
-        check("archive Search reveals matching results",count>0,{"result_descendant_count":count,"status":page.locator("#archive-search-status").inner_text()})
+        result_text=page.locator("#archive-search-results").inner_text()
+        check("archive Search reveals the known story",count>0 and "Wonders of the Sea" in result_text,{"result_descendant_count":count,"result_text":result_text[:1200],"status":page.locator("#archive-search-status").inner_text()})
     except Exception as e:
         check("archive Search reveals matching results",False,{"error":str(e),"status":page.locator("#archive-search-status").inner_text()})
 
@@ -102,7 +103,7 @@ with sync_playwright() as p:
 
 results["route_count"]=len(results["route_statuses"])
 results["passed"]=all(x["status"]=="PASS" for x in results["checks"])
-(ROOT/"recovery/flight36-preview-qa.json").write_text(json.dumps(results,indent=2)+"\\n")
+(ROOT/"recovery/flight36-preview-qa.json").write_text(json.dumps(results,indent=2)+"\n")
 print(json.dumps(results,indent=2))
 if not results["passed"]:
     raise AssertionError("Flight 36 preview QA failed; inspect recovery/flight36-preview-qa.json and screenshots")
