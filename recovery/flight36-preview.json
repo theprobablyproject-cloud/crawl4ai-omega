@@ -1,6 +1,6 @@
 {
-  "preview_id": "5b8d9f97-0821-49ba-be6e-925c04093975",
-  "preview_url": "https://5b8d9f97.theprobablyproject.pages.dev",
+  "preview_id": "881c64a4-ec65-4dbf-9d7d-bca50e83814f",
+  "preview_url": "https://881c64a4.theprobablyproject.pages.dev",
   "production_id": "0a063ff8-9caf-42d3-9fdc-edc93348bdd1",
   "changed_paths": [
     "/archive.html",
@@ -50,5 +50,9 @@
     "/atlas.html",
     "/constellation.html",
     "/image-vault.html"
-  ]
+  ],
+  "baseline_deployment_id": "0a063ff8-9caf-42d3-9fdc-edc93348bdd1",
+  "source_type": "owner-authorized reconstruction from current Cloudflare production HTTP responses; exact source recovery not achieved",
+  "archive_hash": "afb8be455555076a89f136cdc81a0ace",
+  "editorial_web_hash": "9e422d65cfecbe3764b8a73035b6adf8"
 }
