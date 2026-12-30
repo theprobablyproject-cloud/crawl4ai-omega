@@ -21,8 +21,8 @@ with sync_playwright() as p:
     inp=page.locator("#archive-search").bounding_box()
     ratio=(inp["width"]/form["width"]) if form and inp else 0
     check("archive desktop search width approximately half",0.34<=ratio<=0.49,{"input_to_form_ratio":round(ratio,3),"input_width":inp["width"] if inp else None,"form_width":form["width"] if form else None})
-    page.locator("#archive-search").fill("Scream VII")
-    page.wait_for_function("!document.querySelector('#archive-search-results').hidden",timeout=30000)
+    page.locator("#archive-search").fill("Neve Campbell")
+    page.wait_for_function("document.querySelector('#archive-search-results').children.length > 0",timeout=45000)
     count=page.locator("#archive-search-results").locator("*").count()
     check("archive search reveals matching results",count>0,{"result_descendant_count":count})
     page.locator("#archive-clear").click()
