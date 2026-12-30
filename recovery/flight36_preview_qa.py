@@ -5,10 +5,12 @@ from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 cfg=json.loads((ROOT/"recovery/flight36-preview.json").read_text())
-base=cfg["preview_url"].rstrip("/")
+deployment_id=cfg.get("deployment_id",cfg.get("preview_id"))
+target_url=cfg.get("target_url",cfg.get("preview_url"))
+base=target_url.rstrip("/")
 shot_dir=ROOT/"recovery/flight36-preview-qa"
 shot_dir.mkdir(parents=True,exist_ok=True)
-results={"preview_id":cfg["preview_id"],"source_type":cfg.get("source_type"),"checks":[],"route_statuses":{}}
+results={"deployment_id":deployment_id,"target_type":cfg.get("target_type","preview"),"target_url":base,"source_type":cfg.get("source_type"),"checks":[],"route_statuses":{}}
 
 def check(name,ok,details=None):
     results["checks"].append({"name":name,"status":"PASS" if ok else "FAIL","details":details})
