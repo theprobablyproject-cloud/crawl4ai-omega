@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - omega/raw-byte-recovery-prototype-20261229
+      - omega/flight36-exact-source-recovery-20261230
 
 permissions:
   contents: read
