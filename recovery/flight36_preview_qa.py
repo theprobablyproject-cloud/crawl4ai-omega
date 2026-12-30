@@ -4,11 +4,11 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-cfg=json.loads((ROOT/"recovery/flight36-preview.json").read_text())
-base=cfg["preview_url"].rstrip("/")
-shot_dir=ROOT/"recovery/flight36-preview-qa"
+cfg=json.loads((ROOT/"recovery/flight36-production.json").read_text())
+base=cfg["deployment_url"].rstrip("/")
+shot_dir=ROOT/"recovery/flight36-production-qa"
 shot_dir.mkdir(parents=True,exist_ok=True)
-results={"preview_id":cfg["preview_id"],"checks":[],"route_statuses":{}}
+results={"deployment_id":cfg["deployment_id"],"checks":[],"route_statuses":{}}
 
 def check(name,ok,details=None):
     results["checks"].append({"name":name,"status":"PASS" if ok else "FAIL","details":details})
@@ -47,7 +47,7 @@ with sync_playwright() as p:
     page.screenshot(path=str(shot_dir/"archive-tablet.png"),full_page=False)
 
     page.set_viewport_size({"width":1440,"height":900})
-    page.locator("#archive-search").fill("Wonders of the Sea")
+    origin=urlparse(base).netloc\n    known_external={"https://res.cloudinary.com/c0ovhqie/image/upload/v1797459572/omega-noir-raven-library-01.png"}\n    external_before={u for u in requests if urlparse(u).scheme in ("http","https") and urlparse(u).netloc!=origin}\n    page.locator("#archive-search").fill("Wonders of the Sea")
     page.locator("#archive-search-form button[type='submit']").click()
     try:
         page.wait_for_function("document.querySelector('#archive-search-results') && document.querySelector('#archive-search-results').children.length > 0",timeout=30000)
@@ -56,7 +56,7 @@ with sync_playwright() as p:
     except Exception as e:
         check("archive Search reveals matching results",False,{"error":str(e),"status":page.locator("#archive-search-status").inner_text()})
 
-    page.locator("#archive-clear").click()
+    external_after={u for u in requests if urlparse(u).scheme in ("http","https") and urlparse(u).netloc!=origin}\n    new_external=sorted(external_after-external_before)\n    check("archive search introduces no external requests",not new_external,{"new_external_requests":new_external})\n    page.locator("#archive-clear").click()
     try:
         page.wait_for_function("document.querySelector('#archive-search-results').hidden",timeout=10000)
     except Exception as e:
@@ -102,7 +102,7 @@ with sync_playwright() as p:
 
 results["route_count"]=len(results["route_statuses"])
 results["passed"]=all(x["status"]=="PASS" for x in results["checks"])
-(ROOT/"recovery/flight36-preview-qa.json").write_text(json.dumps(results,indent=2)+"\\n")
+(ROOT/"recovery/flight36-production-qa.json").write_text(json.dumps(results,indent=2)+"\\n")
 print(json.dumps(results,indent=2))
 if not results["passed"]:
-    raise AssertionError("Flight 36 preview QA failed; inspect recovery/flight36-preview-qa.json and screenshots")
+    raise AssertionError("Flight 36 production QA failed; inspect recovery/flight36-production-qa.json and screenshots")
