@@ -1,4 +1,4 @@
-name: Flight 36 preview QA
+name: Flight 36 browser QA
 
 on:
   push:
@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       target_ref:
-        description: "Branch containing the Flight 36 preview QA script and configuration"
+        description: "Branch containing the Flight 36 browser QA script and target configuration"
         required: true
-        default: "omega/flight36-preview-qa-final-20261230"
+        default: "omega/flight36-production-qa-20261230"
         type: string
 
 permissions:
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   preview-qa:
-    name: Independent browser verification of Flight 36 preview
+    name: Independent browser verification of configured Flight 36 target
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -38,7 +38,7 @@ jobs:
           set -euo pipefail
           python -m pip install --disable-pip-version-check -r requirements.txt
           python -m playwright install --with-deps chromium
-      - name: Run independent preview browser QA
+      - name: Run independent browser QA on configured target
         run: |
           set -euo pipefail
           python recovery/flight36_preview_qa.py
@@ -46,7 +46,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: flight36-preview-browser-qa-${{ github.run_id }}
+          name: flight36-browser-qa-${{ github.run_id }}
           path: |
             recovery/flight36-preview-qa.json
             recovery/flight36-preview-qa/
@@ -54,3 +54,5 @@ jobs:
           retention-days: 30
 
 # Flight 36 owner-authorized preview verification; production is never deployed by this workflow.
+
+# The target_ref selects a preview branch or a production-alias verification branch; this workflow never deploys.
