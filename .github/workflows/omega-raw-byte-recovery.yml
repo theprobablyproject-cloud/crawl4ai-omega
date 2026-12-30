@@ -1,44 +1,6 @@
-name: Flight 36 page reconstruction and preview QA
+name: Flight 36 production verification
 
-on:
-  push:
-    branches:
-      - omega/raw-byte-recovery-prototype-20261229
-
-permissions:
-  contents: write
-
-concurrency:
-  group: omega-flight36-reconstruction
-  cancel-in-progress: false
-
-jobs:
-  reconstruct:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Check out isolated recovery branch
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install BLAKE3
-        run: python -m pip install --disable-pip-version-check blake3
-      - name: Build two page-scoped reconstructions and preserve candidate receipt
-        run: python recovery/flight36_reconstruct.py
-      - name: Upload reconstruction candidates for independent inspection
-        uses: actions/upload-artifact@v4
-        with:
-          name: flight36-reconstruction-candidates-${{ github.run_id }}
-          path: recovery/candidates/flight36/
-          if-no-files-found: error
-          retention-days: 30
-
-  preview-qa:
-    needs: reconstruct
+  production-qa:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -52,13 +14,13 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check playwright
           python -m playwright install --with-deps chromium
-      - name: Verify Flight 36 preview in a real browser
+      - name: Verify Flight 36 production in a real browser
         run: python recovery/flight36_preview_qa.py
       - name: Upload independent browser QA receipt
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: flight36-preview-browser-qa-${{ github.run_id }}
-          path: recovery/flight36-preview-qa.json
+          name: flight36-production-browser-qa-${{ github.run_id }}
+          path: recovery/flight36-production-qa.json
           if-no-files-found: warn
           retention-days: 30

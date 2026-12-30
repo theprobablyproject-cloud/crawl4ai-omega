@@ -1,0 +1,54 @@
+{
+  "deployment_id": "51df5793-ff3f-4f7f-8fa9-d40be26cece4",
+  "deployment_url": "https://51df5793.theprobablyproject.pages.dev",
+  "production_id": "51df5793-ff3f-4f7f-8fa9-d40be26cece4",
+  "changed_paths": [
+    "/archive.html",
+    "/editorial-web.html"
+  ],
+  "baseline_path_count": 303,
+  "rollback_target": "0a063ff8-9caf-42d3-9fdc-edc93348bdd1",
+  "flight131_routes": [
+    "/stories/the-butcher-of-nazareth-david-scott-hay.html",
+    "/nodes/the-butcher-of-nazareth.html",
+    "/nodes/david-scott-hay.html",
+    "/nodes/saga-press.html",
+    "/nodes/whiskey-tit.html",
+    "/nodes/headless.html"
+  ],
+  "marvel_related_node_routes": [
+    "/nodes/daredevil-born-again-season-3.html",
+    "/nodes/daredevil-born-again-series.html",
+    "/nodes/david-scott-hay.html",
+    "/nodes/ghost-rider-2028.html",
+    "/nodes/headless.html",
+    "/nodes/marvel-cinematic-universe.html",
+    "/nodes/marvel-zombies-fist-of-khonshu.html",
+    "/nodes/marvel-zombies-series.html",
+    "/nodes/marvel-zombies-the-last-guardian.html",
+    "/nodes/marvel-zombies-winter-soldier.html",
+    "/nodes/saga-press.html",
+    "/nodes/spider-man-beyond-the-spider-verse.html",
+    "/nodes/spider-verse-film-series.html",
+    "/nodes/the-butcher-of-nazareth.html",
+    "/nodes/untitled-x-men-film-2028.html",
+    "/nodes/whiskey-tit.html",
+    "/nodes/x-men-97-season-3.html",
+    "/nodes/x-men-97-season-4.html",
+    "/nodes/x-men-97-series.html",
+    "/nodes/your-friendly-neighborhood-spider-man-season-2.html",
+    "/nodes/your-friendly-neighborhood-spider-man-series.html",
+    "/nodes/zodiac.html"
+  ],
+  "regression_routes": [
+    "/",
+    "/portfolio/corbin-shanklin/",
+    "/throne-room.html",
+    "/calendar.html",
+    "/about.html",
+    "/contact.html",
+    "/atlas.html",
+    "/constellation.html",
+    "/image-vault.html"
+  ]
+}

@@ -4,9 +4,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-cfg=json.loads((ROOT/"recovery/flight36-preview.json").read_text())
-base=cfg["preview_url"].rstrip("/")
-results={"preview_id":cfg["preview_id"],"checks":[],"route_statuses":{}}
+cfg=json.loads((ROOT/"recovery/flight36-production.json").read_text())
+base=cfg["deployment_url"].rstrip("/")
+results={"deployment_id":cfg["deployment_id"],"checks":[],"route_statuses":{}}
 def check(name,ok,details=None):
     results["checks"].append({"name":name,"status":"PASS" if ok else "FAIL","details":details})
     if not ok: raise AssertionError(f"{name}: {details}")
@@ -55,4 +55,5 @@ with sync_playwright() as p:
     check("protected and connected routes remain HTTP 200",not failed,{"tested":len(routes),"failed":failed})
     browser.close()
 results["route_count"]=len(results["route_statuses"])
+(ROOT/"recovery/flight36-production-qa.json").write_text(json.dumps(results,indent=2)+"\\n")
 print(json.dumps(results,indent=2))
