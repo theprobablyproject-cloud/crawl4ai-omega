@@ -56,7 +56,7 @@ style = """<style id="flight36-archive-search-sizing">
 }
 </style>"""
 assert archive.count("</head>") == 1
-archive_candidate = archive.replace("</head>", style + "\\n</head>", 1)
+archive_candidate = archive.replace("</head>", style + "\n</head>", 1)
 assert archive_candidate.count('id="archive-search-form"') == 1
 assert archive_candidate.count('id="archive-search"') == 1
 assert 'id="archive-search-results" hidden' in archive_candidate
