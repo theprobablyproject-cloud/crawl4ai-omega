@@ -6,7 +6,7 @@ on:
       - omega/flight36-image-vault-shortcopy-20261230
     paths:
       - ".github/workflows/flight36-image-vault-candidate-hash.yml"
-      - "recovery/candidates/flight36/image-vault.html"
+      - "recovery/candidates/flight36/image-vault.html"\n      - "recovery/flight36_image_vault_manifest.py"
 
 permissions:
   contents: write
