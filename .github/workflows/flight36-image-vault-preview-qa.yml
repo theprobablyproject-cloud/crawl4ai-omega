@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/flight36-image-vault-preview-qa.yml"
       - "recovery/flight36-image-vault-preview.json"
+      - "recovery/flight36_image_vault_preview_qa.py"
 
 permissions:
   contents: write
