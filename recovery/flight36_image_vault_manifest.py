@@ -17,12 +17,12 @@ def pages_key(content,path):
     return blake3((base64.b64encode(content).decode("ascii")+ext).encode("ascii")).hexdigest()[:32]
 key=pages_key(data,"/image-vault.html")
 manifest=json.loads(manifest_path.read_text())
-files=manifest["files"]
+files=manifest["files"]\nbaseline_files=dict(files)
 assert manifest["deployment_id"]=="a7918ca7-d42d-4bb9-9e45-b35f236c9f01"
 assert manifest["path_count"]==303 and len(files)==303
 old_key=files["/image-vault.html"]
 files["/image-vault.html"]=key
-changed=[p for p in files if files[p]!=manifest["files"].get(p)]
+changed=[p for p in files if files[p]!=baseline_files.get(p)]
 assert changed==["/image-vault.html"],changed
 out={**manifest,"record_type":"complete candidate manifest for one-path Image Vault copy correction","base_deployment_id":manifest["deployment_id"],"changed_paths":["/image-vault.html"],"files":files}
 out_path=ROOT/"recovery/candidates/flight36/image-vault-copy-manifest.json"
