@@ -46,7 +46,7 @@ with sync_playwright() as p:
 out["passed"]=all(x["status"]=="PASS" for x in out["checks"])
 out["check_count"]=len(out["checks"])
 path=ROOT/"recovery/candidates/flight36/image-vault-preview-qa.json"
-path.write_text(json.dumps(out,indent=2)+"\\n")
+path.write_text(json.dumps(out,indent=2)+"\n")
 subprocess.run(["git","config","user.name","Project Omega QA"],cwd=ROOT,check=True)
 subprocess.run(["git","config","user.email","theprobablyproject@gmail.com"],cwd=ROOT,check=True)
 subprocess.run(["git","add",str(path.relative_to(ROOT))],cwd=ROOT,check=True)
