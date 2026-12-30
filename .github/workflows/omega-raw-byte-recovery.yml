@@ -10,26 +10,25 @@ on:
         description: Immutable Cloudflare Pages deployment URL
         required: true
         type: string
-        default: https://aa5ab3e6.theprobablyproject.pages.dev
+        default: https://0a063ff8.theprobablyproject.pages.dev
       fallback_base_url:
         description: Independent public peer used only when bytes hash exactly
         required: true
         type: string
         default: https://theprobablyproject-cloud.github.io
       manifest_path:
-        description: Select the 16-path pilot or complete immutable 303-path manifest
+        description: Flight 36 exact-source scope: Story Archive and Editorial Web landing page
         required: true
         type: choice
         options:
-          - recovery/production-manifest-2026-12-29.json
-          - recovery/production-manifest-303-2026-12-29.json
-        default: recovery/production-manifest-2026-12-29.json
+          - recovery/flight36-source-manifest-20261230.json
+        default: recovery/flight36-source-manifest-20261230.json
 
 permissions:
   contents: read
 
 concurrency:
-  group: omega-raw-byte-recovery
+  group: omega-flight36-source-recovery
   cancel-in-progress: false
 
 jobs:
@@ -37,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      MANIFEST_PATH: ${{ inputs.manifest_path || 'recovery/production-manifest-2026-12-29.json' }}
+      MANIFEST_PATH: ${{ inputs.manifest_path || 'recovery/flight36-source-manifest-20261230.json' }}
     steps:
       - name: Check out recovery prototype
         uses: actions/checkout@v4
@@ -58,37 +57,19 @@ jobs:
           python -m unittest discover -s recovery -p 'test_*.py' -v
           node --check recovery/browser_run_script_payload.js
           python -m json.tool recovery/browser-run-inputs/index.json > /dev/null
-      - name: Validate saved Browser Run raw-resource captures (if present)
-        run: |
-          python recovery/browser_run_batch.py \
-            --input-dir recovery/browser-run-inputs \
-            --manifest "$MANIFEST_PATH" \
-            --candidate-dir recovery/candidates \
-            --receipt-dir recovery/browser-run-receipts
-          if [ -f recovery/browser-run-inputs/script.json ]; then
-            python recovery/browser_run_script_capture.py \
-              --response-json recovery/browser-run-inputs/script.json \
-              --manifest "$MANIFEST_PATH" \
-              --deployment-host aa5ab3e6.theprobablyproject.pages.dev \
-              --candidate-dir recovery/candidates \
-              --receipt-dir recovery/browser-run-receipts \
-              --output recovery/browser-run-receipts/script-batch.json
-          else
-            echo "No Browser Run /script raw-byte capture input yet."
-          fi
+      - name: Keep Flight 36 on the independent raw-HTTP recovery route
+        run: echo "Browser Rendering is not invoked; use bounded direct HTTPS GET recovery with exact Pages BLAKE3 verification."
       - name: Fetch production bytes from independent sources and verify
         env:
-          DEPLOYMENT_BASE_URL: ${{ inputs.deployment_base_url || 'https://aa5ab3e6.theprobablyproject.pages.dev' }}
+          DEPLOYMENT_BASE_URL: ${{ inputs.deployment_base_url || 'https://0a063ff8.theprobablyproject.pages.dev' }}
           FALLBACK_BASE_URL: ${{ inputs.fallback_base_url || 'https://theprobablyproject-cloud.github.io' }}
           CLOUDFLARE_ALIAS_BASE_URL: https://theprobablyproject.pages.dev
-          PRIOR_PRODUCTION_BASE_URL: https://55dbf395.theprobablyproject.pages.dev
-          MANIFEST_PATH: ${{ inputs.manifest_path || 'recovery/production-manifest-2026-12-29.json' }}
+          MANIFEST_PATH: ${{ inputs.manifest_path || 'recovery/flight36-source-manifest-20261230.json' }}
         run: |
           python recovery/raw_byte_recovery.py \
             --base-url "$DEPLOYMENT_BASE_URL" \
             --fallback-base-url "$FALLBACK_BASE_URL" \
             --fallback-base-url "$CLOUDFLARE_ALIAS_BASE_URL" \
-            --fallback-base-url "$PRIOR_PRODUCTION_BASE_URL" \
             --manifest "$MANIFEST_PATH" \
             --candidate-dir recovery/candidates \
             --output-dir recovery-output
@@ -119,7 +100,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      MANIFEST_PATH: ${{ inputs.manifest_path || 'recovery/production-manifest-2026-12-29.json' }}
+      MANIFEST_PATH: ${{ inputs.manifest_path || 'recovery/flight36-source-manifest-20261230.json' }}
     steps:
       - name: Check out immutable manifest and independent verifier
         uses: actions/checkout@v4
