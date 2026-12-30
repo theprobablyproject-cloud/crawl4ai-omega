@@ -1,4 +1,4 @@
-name: Flight 36 page reconstruction candidates
+name: Flight 36 page reconstruction and preview QA
 
 on:
   push:
@@ -35,4 +35,30 @@ jobs:
           name: flight36-reconstruction-candidates-${{ github.run_id }}
           path: recovery/candidates/flight36/
           if-no-files-found: error
+          retention-days: 30
+
+  preview-qa:
+    needs: reconstruct
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out isolated recovery branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify Flight 36 preview in a real browser
+        run: python recovery/flight36_preview_qa.py
+      - name: Upload independent browser QA receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flight36-preview-browser-qa-${{ github.run_id }}
+          path: recovery/flight36-preview-qa.json
+          if-no-files-found: warn
           retention-days: 30

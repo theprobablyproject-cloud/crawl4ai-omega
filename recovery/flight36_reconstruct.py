@@ -110,11 +110,17 @@ receipt = {
   "protected_data_hashes_unchanged":True,
   "full_manifest":full
 }
-(OUT / "flight36-reconstruction-receipt.json").write_text(json.dumps(receipt, indent=2) + "\\n")
+(OUT / "flight36-reconstruction-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
 # Preserve the reconstruction candidates and receipt in the isolated recovery branch as a transfer checkpoint.
 subprocess.run(["git","config","user.name","Project Omega Recovery"],cwd=ROOT,check=True)
 subprocess.run(["git","config","user.email","theprobablyproject@gmail.com"],cwd=ROOT,check=True)
 subprocess.run(["git","add",str(OUT.relative_to(ROOT))],cwd=ROOT,check=True)
-subprocess.run(["git","commit","-m","Flight 36 reconstructed page candidates [skip ci]"],cwd=ROOT,check=True)
-subprocess.run(["git","push","origin", "HEAD:" + os.environ["GITHUB_REF_NAME"]],cwd=ROOT,check=True)
+diff = subprocess.run(["git","diff","--cached","--quiet"], cwd=ROOT, check=False)
+if diff.returncode == 1:
+    subprocess.run(["git","commit","-m","Flight 36 reconstructed page candidates [skip ci]"],cwd=ROOT,check=True)
+    subprocess.run(["git","push","origin", "HEAD:" + os.environ["GITHUB_REF_NAME"]],cwd=ROOT,check=True)
+elif diff.returncode == 0:
+    print("Candidate files are unchanged; no recovery-branch commit required.")
+else:
+    raise RuntimeError("Unable to inspect staged candidate changes")
 print(json.dumps({"candidate_files":[str(OUT/"archive.html"),str(OUT/"editorial-web.html")],"receipt":str(OUT/"flight36-reconstruction-receipt.json"),"archive_key":a_key,"editorial_key":e_key,"manifest_count":len(full),"exact_source_recovery":False},indent=2))
