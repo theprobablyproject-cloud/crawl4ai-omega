@@ -1,0 +1,54 @@
+name: Flight 36 preview QA
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      target_ref:
+        description: "Branch containing the Flight 36 preview QA script and configuration"
+        required: true
+        default: "omega/flight36-preview-qa-final-20261230"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flight36-preview-qa
+  cancel-in-progress: false
+
+jobs:
+  preview-qa:
+    name: Independent browser verification of Flight 36 preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out Flight 36 QA branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_ref || 'omega/flight36-preview-qa-final-20261230' }}
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned crawler and browser dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Run independent preview browser QA
+        run: |
+          set -euo pipefail
+          python recovery/flight36_preview_qa.py
+      - name: Upload preview QA receipt and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flight36-preview-browser-qa-${{ github.run_id }}
+          path: |
+            recovery/flight36-preview-qa.json
+            recovery/flight36-preview-qa/
+          if-no-files-found: error
+          retention-days: 30
