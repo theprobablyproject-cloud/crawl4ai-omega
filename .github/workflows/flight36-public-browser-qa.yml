@@ -153,7 +153,7 @@ jobs:
                 if (!link) throw new Error('Protected Marvel node link missing: ' + path);
                 const response = await page.request.get(base + path);
                 if (response.status() !== 200) throw new Error('Marvel node route failed: ' + path + ' status=' + response.status());
-                found.push({ name, path, status: response.status() });
+                found.push({ name, path, id: card.id, status: response.status() });
               }
               const dataPaths = [
                 '/data/editorial-web/v1/nodes.json',
@@ -184,6 +184,7 @@ jobs:
               }
 
               if (errors.length) throw new Error('Browser errors: ' + JSON.stringify(errors));
+              if (report.requests_during_interaction.length) throw new Error('Unexpected network requests during local search interaction: ' + JSON.stringify(report.requests_during_interaction));
               console.log(JSON.stringify({ status: 'PASS', ...report, browserErrors: errors }, null, 2));
             } finally {
               await browser.close();
