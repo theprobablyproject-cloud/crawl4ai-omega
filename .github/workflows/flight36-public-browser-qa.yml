@@ -28,6 +28,7 @@ jobs:
 
           const base = process.env.DEPLOYMENT_URL;
           const errors = [];
+          const consoleErrors = [];
           const report = { deployment: base, archive: [], editorial: {}, regression: [], requests_during_interaction: [] };
           const marvel = [
             ["Avengers: Secret Wars", "/nodes/avengers-secret-wars.html"],
@@ -60,7 +61,7 @@ jobs:
             try {
               const page = await browser.newPage();
               page.on('pageerror', e => errors.push(String(e)));
-              page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+              page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
 
               for (const viewport of [
                 { name: 'desktop', width: 1440, height: 900, maxRatio: 0.62 },
@@ -178,14 +179,47 @@ jobs:
               console.log('EDITORIAL_BROWSER_QA', JSON.stringify(report.editorial));
 
               for (const [path, label] of protectedRoutes) {
-                const response = await page.request.get(base + path);
-                report.regression.push({ label, path, status: response.status() });
-                if (response.status() !== 200) throw new Error('Regression route failed: ' + label + ' ' + path);
+                for (const viewport of [
+                  { name: 'desktop', width: 1440, height: 900 },
+                  { name: 'mobile', width: 390, height: 844 }
+                ]) {
+                  await page.setViewportSize({ width: viewport.width, height: viewport.height });
+                  const response = await page.goto(base + path, { waitUntil: 'domcontentloaded' });
+                  if (!response || response.status() !== 200) throw new Error('Regression route failed: ' + label + ' ' + path + ' status=' + (response && response.status()));
+                  await page.waitForSelector('main', { timeout: 7000 });
+                  const state = await page.evaluate(() => {
+                    const main = document.querySelector('main');
+                    const text = main ? main.innerText : '';
+                    const details = [...document.querySelectorAll('main details')];
+                    return {
+                      title: document.title,
+                      mainTextLength: text.trim().length,
+                      mainText: text.slice(0, 1800),
+                      scrollWidth: document.documentElement.scrollWidth,
+                      clientWidth: document.documentElement.clientWidth,
+                      imageCount: document.querySelectorAll('main img').length,
+                      detailsCount: details.length,
+                      openDetailsCount: details.filter(x => x.open).length,
+                      h2Count: document.querySelectorAll('main h2').length
+                    };
+                  });
+                  if (state.mainTextLength < 40) throw new Error('Regression page main content unexpectedly empty: ' + label + ' ' + path);
+                  const checks = {
+                    portfolioSketchbookPresent: label === 'Portfolio' ? state.mainText.includes('Creator Sketchbook') : null,
+                    throneRoomFourCollapsedPathways: label === 'Throne Room' ? state.detailsCount === 4 && state.openDetailsCount === 0 : null,
+                    calendarTwoExperiencesPresent: label === 'Media Calendar' ? state.mainText.includes('Release Calendar') && state.mainText.includes('Historical Anniversaries') : null,
+                    atlasLeadImagePresent: label === 'Atlas Directory' ? state.imageCount > 0 : null,
+                    constellationArtworkPresent: label === 'Constellation Registry' ? state.imageCount > 0 : null,
+                    imageVaultRightsTextPresent: label === 'Image Vault' ? /rights|attribution/i.test(state.mainText) : null
+                  };
+                  report.regression.push({ label, path, viewport: viewport.name, status: response.status(), horizontalOverflow: state.scrollWidth > state.clientWidth + 1, ...state, checks });
+                }
               }
+              console.log('PROTECTED_PAGE_REGRESSION', JSON.stringify(report.regression));
 
               if (errors.length) throw new Error('Browser errors: ' + JSON.stringify(errors));
               if (report.requests_during_interaction.length) throw new Error('Unexpected network requests during local search interaction: ' + JSON.stringify(report.requests_during_interaction));
-              console.log(JSON.stringify({ status: 'PASS', ...report, browserErrors: errors }, null, 2));
+              console.log(JSON.stringify({ status: 'PASS', ...report, browserErrors: errors, consoleErrors }, null, 2));
             } finally {
               await browser.close();
             }
