@@ -1,13 +1,12 @@
 {
-  "preview_id": "881c64a4-ec65-4dbf-9d7d-bca50e83814f",
-  "preview_url": "https://881c64a4.theprobablyproject.pages.dev",
+  "preview_id": "a7918ca7-d42d-4bb9-9e45-b35f236c9f01",
+  "preview_url": "https://theprobablyproject.pages.dev",
   "production_id": "0a063ff8-9caf-42d3-9fdc-edc93348bdd1",
   "changed_paths": [
-    "/archive.html",
-    "/editorial-web.html"
+    "/archive.html"
   ],
   "baseline_path_count": 303,
-  "rollback_target": "0a063ff8-9caf-42d3-9fdc-edc93348bdd1",
+  "rollback_target": "51df5793-ff3f-4f7f-8fa9-d40be26cece4",
   "flight131_routes": [
     "/stories/the-butcher-of-nazareth-david-scott-hay.html",
     "/nodes/the-butcher-of-nazareth.html",
@@ -51,8 +50,12 @@
     "/constellation.html",
     "/image-vault.html"
   ],
-  "baseline_deployment_id": "0a063ff8-9caf-42d3-9fdc-edc93348bdd1",
-  "source_type": "owner-authorized reconstruction from current Cloudflare production HTTP responses; exact source recovery not achieved",
+  "baseline_deployment_id": "51df5793-ff3f-4f7f-8fa9-d40be26cece4",
+  "source_type": "direct production-alias browser verification after corrected Flight 36 deployment; original pre-repair source bytes remain unrecovered",
   "archive_hash": "afb8be455555076a89f136cdc81a0ace",
-  "editorial_web_hash": "9e422d65cfecbe3764b8a73035b6adf8"
+  "editorial_web_hash": "9e422d65cfecbe3764b8a73035b6adf8",
+  "deployment_id": "a7918ca7-d42d-4bb9-9e45-b35f236c9f01",
+  "target_url": "https://theprobablyproject.pages.dev",
+  "target_type": "production alias",
+  "secondary_rollback": "0a063ff8-9caf-42d3-9fdc-edc93348bdd1"
 }
