@@ -1,0 +1,45 @@
+name: Flight 36 Image Vault production browser QA
+
+on:
+  push:
+    branches:
+      - omega/flight36-image-vault-shortcopy-20261230
+    paths:
+      - ".github/workflows/flight36-image-vault-production-qa.yml"
+      - "recovery/flight36-image-vault-production.json"
+      - "recovery/flight36_image_vault_production_qa.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: omega-flight36-image-vault-production-qa
+  cancel-in-progress: false
+
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify live production Image Vault in desktop, tablet and mobile
+        run: python recovery/flight36_image_vault_production_qa.py
+      - name: Upload production QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flight36-image-vault-production-qa-${{ github.run_id }}
+          path: |
+            recovery/image-vault-production-desktop.png
+            recovery/image-vault-production-tablet.png
+            recovery/image-vault-production-mobile.png
+            recovery/candidates/flight36/image-vault-production-qa.json
+          if-no-files-found: warn
+          retention-days: 30
