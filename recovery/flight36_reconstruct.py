@@ -18,7 +18,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 def get_live(path: str, expected_final: str) -> tuple[str, dict]:
     url = BASE + path
-    req = Request(url, headers={"Accept": "text/html", "Accept-Encoding": "identity", "Cache-Control": "no-cache"})
+    req = Request(url, headers={"User-Agent": "Omega-ReadOnly-Recovery/2.0", "Accept": "*/*", "Accept-Encoding": "identity", "Cache-Control": "no-cache", "Pragma": "no-cache"})
     with urlopen(req, timeout=30) as response:
         body = response.read()
         final = response.geturl()
