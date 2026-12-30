@@ -56,3 +56,5 @@ jobs:
 # Flight 36 owner-authorized browser verification; this workflow never deploys.
 
 # The target_ref selects a preview branch or a production-alias verification branch; this workflow never deploys.
+
+# Final production-alias verification for deployment a7918ca7-d42d-4bb9-9e45-b35f236c9f01; this job performs tests only.
