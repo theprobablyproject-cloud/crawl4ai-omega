@@ -22,6 +22,7 @@ on:
         type: choice
         options:
           - recovery/flight36-source-manifest-20261230.json
+          - recovery/flight36-archive-only-manifest-20261230.json
         default: recovery/flight36-source-manifest-20261230.json
 
 permissions:
