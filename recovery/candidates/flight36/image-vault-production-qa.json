@@ -1,0 +1,125 @@
+{
+  "production_deployment_id": "c775def4-d205-4bc8-a108-a750775d2671",
+  "production_url": "https://theprobablyproject.pages.dev",
+  "versioned_url": "https://c775def4.theprobablyproject.pages.dev",
+  "checks": [
+    {
+      "name": "Image Vault preview returns HTTP 200",
+      "status": "PASS",
+      "details": {
+        "status": 200
+      }
+    },
+    {
+      "name": "existing Explore the collection heading retained",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "new concise copy is exact",
+      "status": "PASS",
+      "details": {
+        "actual": "Browse TPP artwork, published Node visuals, Constellation images and brand assets. Each entry retains its credits, rights and provenance.",
+        "words": 19
+      }
+    },
+    {
+      "name": "original long paragraph removed",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "item-specific rights disclosure retained",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "search and category controls retained",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "catalogue entries retained",
+      "status": "PASS",
+      "details": {
+        "count": 79
+      }
+    },
+    {
+      "name": "curated galleries retained",
+      "status": "PASS",
+      "details": {
+        "count": 2
+      }
+    },
+    {
+      "name": "initial catalogue and gallery states remain hidden",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "all existing DOM IDs are unique",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "desktop no horizontal overflow",
+      "status": "PASS",
+      "details": {
+        "width": 1440,
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "name": "tablet no horizontal overflow",
+      "status": "PASS",
+      "details": {
+        "width": 768,
+        "scrollWidth": 768
+      }
+    },
+    {
+      "name": "mobile no horizontal overflow",
+      "status": "PASS",
+      "details": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "no unapproved external origins",
+      "status": "PASS",
+      "details": {
+        "external_origins": []
+      }
+    },
+    {
+      "name": "no failed network requests",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "name": "no browser console errors",
+      "status": "PASS",
+      "details": []
+    }
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    "tablet": {
+      "width": 768,
+      "scrollWidth": 768
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390
+    }
+  },
+  "failed_requests": [],
+  "console_errors": [],
+  "passed": true,
+  "check_count": 16
+}
