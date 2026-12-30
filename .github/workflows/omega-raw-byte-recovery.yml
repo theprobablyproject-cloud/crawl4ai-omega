@@ -3,13 +3,13 @@ name: Flight 36 preview QA
 on:
   push:
     branches:
-      - omega/flight36-preview-qa-20261230
+      - omega/flight36-preview-qa-final-20261230
 
 permissions:
   contents: read
 
 concurrency:
-  group: omega-flight36-preview-qa
+  group: omega-flight36-preview-qa-final
   cancel-in-progress: false
 
 jobs:
