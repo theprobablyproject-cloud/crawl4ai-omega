@@ -28,7 +28,7 @@ jobs:
       - name: Check out Flight 36 QA branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.target_ref || 'omega/flight36-preview-qa-final-20261230' }}
+          ref: ${{ inputs.target_ref || 'omega/flight36-production-qa-20261230' }}
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           python recovery/flight36_preview_qa.py
-      - name: Upload preview QA receipt and screenshots
+      - name: Upload browser QA receipt and screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -53,6 +53,6 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-# Flight 36 owner-authorized preview verification; production is never deployed by this workflow.
+# Flight 36 owner-authorized browser verification; this workflow never deploys.
 
 # The target_ref selects a preview branch or a production-alias verification branch; this workflow never deploys.
