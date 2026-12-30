@@ -52,3 +52,5 @@ jobs:
             recovery/flight36-preview-qa/
           if-no-files-found: error
           retention-days: 30
+
+# Flight 36 owner-authorized preview verification; production is never deployed by this workflow.
