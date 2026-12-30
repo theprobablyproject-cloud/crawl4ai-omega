@@ -1,0 +1,163 @@
+name: Flight 36 public browser QA
+
+on:
+  push:
+    branches:
+      - omega/flight36-public-browser-qa-20261230
+
+permissions:
+  contents: read
+
+jobs:
+  visitor-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install free browser test runtime
+        run: |
+          node --version
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Verify Flight 36 production pages and protected routes
+        env:
+          DEPLOYMENT_URL: https://51df5793.theprobablyproject.pages.dev
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+
+          const base = process.env.DEPLOYMENT_URL;
+          const errors = [];
+          const report = { deployment: base, archive: [], editorial: {}, regression: [], requests_during_interaction: [] };
+          const marvel = [
+            ["Avengers: Secret Wars", "/nodes/avengers-secret-wars.html"],
+            ["Spider-Man: Beyond the Spider-Verse", "/nodes/spider-man-beyond-the-spider-verse.html"],
+            ["Your Friendly Neighborhood Spider-Man — Season 2", "/nodes/your-friendly-neighborhood-spider-man-season-2.html"],
+            ["Daredevil: Born Again — Season 3", "/nodes/daredevil-born-again-season-3.html"],
+            ["X-Men '97 — Season 3", "/nodes/x-men-97-season-3.html"],
+            ["Marvel Zombies: The Winter Soldier", "/nodes/marvel-zombies-winter-soldier.html"],
+            ["Untitled X-Men film (2028)", "/nodes/untitled-x-men-film-2028.html"],
+            ["Ghost Rider (2028 film)", "/nodes/ghost-rider-2028.html"],
+            ["Black Panther 3 (working title)", "/nodes/black-panther-3.html"],
+            ["Zodiac", "/nodes/zodiac.html"],
+            ["Marvel Zombies: The Fist of Khonshu", "/nodes/marvel-zombies-fist-of-khonshu.html"],
+            ["Marvel Zombies: The Last Guardian", "/nodes/marvel-zombies-the-last-guardian.html"],
+            ["X-Men '97 — Season 4", "/nodes/x-men-97-season-4.html"]
+          ];
+          const protectedRoutes = [
+            ["/", "Homepage"],
+            ["/portfolio/corbin-shanklin/", "Portfolio"],
+            ["/throne-room.html", "Throne Room"],
+            ["/calendar.html", "Media Calendar"],
+            ["/about.html", "About"],
+            ["/contact.html", "Contact"],
+            ["/atlas.html", "Atlas Directory"],
+            ["/constellation.html", "Constellation Registry"],
+            ["/image-vault.html", "Image Vault"]
+          ];
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            try {
+              const page = await browser.newPage();
+              page.on('pageerror', e => errors.push(String(e)));
+              page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+
+              for (const viewport of [
+                { name: 'desktop', width: 1440, height: 900, maxRatio: 0.62 },
+                { name: 'tablet', width: 768, height: 1024, maxRatio: 0.68 },
+                { name: 'mobile', width: 390, height: 844, maxRatio: 0.68 }
+              ]) {
+                await page.setViewportSize({ width: viewport.width, height: viewport.height });
+                const response = await page.goto(base + '/archive.html', { waitUntil: 'domcontentloaded' });
+                if (!response || response.status() !== 200) throw new Error('Archive HTTP failure at ' + viewport.name + ': ' + (response && response.status()));
+                await page.waitForSelector('#archive-search-form');
+                const initial = await page.evaluate(() => {
+                  const form = document.querySelector('#archive-search-form');
+                  const input = document.querySelector('#archive-search');
+                  const results = document.querySelector('#archive-search-results');
+                  return {
+                    formWidth: form.getBoundingClientRect().width,
+                    inputWidth: input.getBoundingClientRect().width,
+                    ratio: input.getBoundingClientRect().width / form.getBoundingClientRect().width,
+                    hiddenInitially: results ? results.hidden : null,
+                    scrollWidth: document.documentElement.scrollWidth,
+                    clientWidth: document.documentElement.clientWidth,
+                    hasSearch: !!form.querySelector('button[type="submit"]'),
+                    hasClear: !!document.querySelector('#archive-clear'),
+                    filterCount: document.querySelectorAll('.directory-filter').length
+                  };
+                });
+                if (!initial.hiddenInitially) throw new Error('Archive results are not hidden on initial load at ' + viewport.name);
+                if (initial.ratio > viewport.maxRatio || initial.ratio < 0.25) throw new Error('Archive search width outside expected range at ' + viewport.name + ': ' + initial.ratio);
+                if (initial.scrollWidth > initial.clientWidth + 1) throw new Error('Horizontal overflow at ' + viewport.name);
+                if (!initial.hasSearch || !initial.hasClear || initial.filterCount < 1) throw new Error('Search/Clear/filter controls missing at ' + viewport.name);
+
+                await page.locator('#archive-search').fill('Wonders of the Sea Review');
+                const beforeSubmit = await page.locator('#archive-search-results').evaluate(el => el.hidden);
+                if (!beforeSubmit) throw new Error('Results appeared before submit at ' + viewport.name);
+                const requestsBefore = new Set();
+                page.on('request', req => requestsBefore.add(req.url()));
+                await page.locator('#archive-search-form button[type="submit"]').click();
+                await page.waitForFunction(() => {
+                  const el = document.querySelector('#archive-search-results');
+                  return el && !el.hidden;
+                }, null, { timeout: 5000 });
+                const resultText = await page.locator('#archive-search-results').innerText();
+                if (!/Wonders of the Sea Review/i.test(resultText)) throw new Error('Expected story not found in search results at ' + viewport.name);
+                await page.locator('#archive-clear').click();
+                const clearState = await page.evaluate(() => ({
+                  value: document.querySelector('#archive-search').value,
+                  hidden: document.querySelector('#archive-search-results').hidden
+                }));
+                if (clearState.value !== '') throw new Error('Clear did not empty the input at ' + viewport.name);
+                const afterRequests = [...requestsBefore];
+                if (afterRequests.length) report.requests_during_interaction.push({ viewport: viewport.name, urls: afterRequests });
+                report.archive.push({ viewport: viewport.name, status: response.status(), ...initial, beforeSubmitHidden: beforeSubmit, resultFound: true, clearState });
+                page.removeAllListeners('request');
+              }
+
+              await page.setViewportSize({ width: 1440, height: 900 });
+              const er = await page.goto(base + '/editorial-web.html', { waitUntil: 'domcontentloaded' });
+              if (!er || er.status() !== 200) throw new Error('Editorial Web HTTP failure');
+              await page.waitForSelector('main');
+              const editorialText = await page.locator('main').innerText();
+              if (editorialText.includes('MARVEL 2027–2029 COVERAGE')) throw new Error('Marvel coverage notice still appears on Editorial Web landing page');
+              const found = [];
+              for (const [name, path] of marvel) {
+                const heading = await page.getByRole('heading', { name, exact: true }).count();
+                if (!heading) throw new Error('Protected Marvel node card missing: ' + name);
+                const response = await page.request.get(base + path);
+                if (response.status() !== 200) throw new Error('Marvel node route failed: ' + path + ' status=' + response.status());
+                found.push({ name, path, status: response.status() });
+              }
+              const dataPaths = [
+                '/data/editorial-web/v1/nodes.json',
+                '/data/editorial-web/v1/aliases.json',
+                '/data/editorial-web/v1/connections.json',
+                '/data/editorial-web/v1/evidence.json'
+              ];
+              for (const path of dataPaths) {
+                const response = await page.request.get(base + path);
+                if (response.status() !== 200) throw new Error('Protected Editorial Web data route failed: ' + path);
+              }
+              report.editorial = {
+                status: er.status(),
+                noticeAbsent: true,
+                publishedEntryCountLabelPresent: editorialText.includes('72 published research entries'),
+                preservedMarvelCards: found,
+                protectedDataRoutes: dataPaths
+              };
+
+              for (const [path, label] of protectedRoutes) {
+                const response = await page.request.get(base + path);
+                report.regression.push({ label, path, status: response.status() });
+                if (response.status() !== 200) throw new Error('Regression route failed: ' + label + ' ' + path);
+              }
+
+              if (errors.length) throw new Error('Browser errors: ' + JSON.stringify(errors));
+              console.log(JSON.stringify({ status: 'PASS', ...report, browserErrors: errors }, null, 2));
+            } finally {
+              await browser.close();
+            }
+          })().catch(e => { console.error(e); process.exit(1); });
+          NODE
