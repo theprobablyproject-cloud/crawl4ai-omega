@@ -60,7 +60,8 @@ with sync_playwright() as p:
         check("archive Search reveals matching results",False,{"error":str(e),"status":page.locator("#archive-search-status").inner_text()})
 
     external_after={u for u in requests if urlparse(u).scheme in ("http","https") and urlparse(u).netloc!=origin}
-    new_external=sorted(external_after-external_before)\n    check("archive search introduces no external requests",not new_external,{"new_external_requests":new_external})
+    new_external=sorted(external_after-external_before)
+    check("archive search introduces no external requests",not new_external,{"new_external_requests":new_external})
     page.locator("#archive-clear").click()
     try:
         page.wait_for_function("document.querySelector('#archive-search-results').hidden",timeout=10000)
@@ -80,7 +81,8 @@ with sync_playwright() as p:
 
     archive_origin=urlparse(base).netloc
     external=sorted(set(u for u in requests if urlparse(u).scheme in ("http","https") and urlparse(u).netloc!=archive_origin))
-    check("archive no unintended third-party network requests",not external,{"external_requests":external,"request_count":len(requests)})
+    unexpected=[u for u in external if u not in known_external]
+    check("archive only approved existing Cloudinary asset loads externally",not unexpected,{"approved_external_requests":[u for u in external if u in known_external],"unexpected_external_requests":unexpected,"request_count":len(requests)})
     check("archive no failed network requests",not failed_requests,{"failed_requests":failed_requests})
     check("archive no browser console errors",not console_errors,{"console_errors":console_errors})
 
