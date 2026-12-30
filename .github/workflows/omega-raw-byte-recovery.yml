@@ -1,5 +1,18 @@
 name: Flight 36 production verification
 
+on:
+  push:
+    branches:
+      - omega/raw-byte-recovery-prototype-20261229
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omega-flight36-production-qa
+  cancel-in-progress: false
+
+jobs:
   production-qa:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -16,7 +29,7 @@ name: Flight 36 production verification
           python -m playwright install --with-deps chromium
       - name: Verify Flight 36 production in a real browser
         run: python recovery/flight36_preview_qa.py
-      - name: Upload independent browser QA receipt
+      - name: Upload independent production browser QA receipt
         if: always()
         uses: actions/upload-artifact@v4
         with:
