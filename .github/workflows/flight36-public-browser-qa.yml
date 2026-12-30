@@ -205,13 +205,58 @@ jobs:
                   });
                   if (state.mainTextLength < 40) throw new Error('Regression page main content unexpectedly empty: ' + label + ' ' + path);
                   const checks = {
-                    portfolioSketchbookPresent: label === 'Portfolio' ? state.mainText.includes('Creator Sketchbook') : null,
+                    portfolioSketchbookPresent: null,
+                    portfolioDisclosurePresent: null,
+                    portfolioEmptyUntilSubmit: null,
+                    portfolioSearchAndClear: null,
                     throneRoomFourCollapsedPathways: label === 'Throne Room' ? state.detailsCount === 4 && state.openDetailsCount === 0 : null,
-                    calendarTwoExperiencesPresent: label === 'Media Calendar' ? state.mainText.includes('Release Calendar') && state.mainText.includes('Historical Anniversaries') : null,
+                    calendarTwoExperiencesPresent: null,
+                    calendarTabSwitching: null,
+                    calendarMonthBrowse: null,
+                    calendarNoRedundantCountPrompt: label === 'Media Calendar' ? !/how many releases|release count/i.test(state.mainText) : null,
                     atlasLeadImagePresent: label === 'Atlas Directory' ? state.imageCount > 0 : null,
                     constellationArtworkPresent: label === 'Constellation Registry' ? state.imageCount > 0 : null,
                     imageVaultRightsTextPresent: label === 'Image Vault' ? /rights|attribution/i.test(state.mainText) : null
                   };
+                  if (label === 'Portfolio' && viewport.name === 'desktop') {
+                    const alt = await page.locator('.preview-art img').getAttribute('alt');
+                    const caption = await page.locator('.preview-art figcaption').innerText();
+                    checks.portfolioSketchbookPresent = /creator sketchbook/i.test(alt || '');
+                    checks.portfolioDisclosurePresent = /AI-created visual asset by The Probably Project/i.test(caption);
+                    checks.portfolioEmptyUntilSubmit = await page.locator('#portfolio-results').evaluate(el => el.hidden);
+                    await page.locator('#portfolio-query').fill('Scream VII');
+                    await page.locator('#portfolio-search button[type="submit"]').click();
+                    await page.waitForFunction(() => {
+                      const el = document.querySelector('#portfolio-results');
+                      return el && !el.hidden;
+                    }, null, { timeout: 5000 });
+                    const results = await page.locator('#portfolio-grid').innerText();
+                    if (!results.includes('Scream VII')) throw new Error('Portfolio search failed to find Scream VII');
+                    await page.locator('#portfolio-clear').click();
+                    checks.portfolioSearchAndClear = await page.locator('#portfolio-results').evaluate(el => el.hidden) &&
+                      (await page.locator('#portfolio-query').inputValue()) === '';
+                    if (!checks.portfolioSketchbookPresent || !checks.portfolioDisclosurePresent || !checks.portfolioEmptyUntilSubmit || !checks.portfolioSearchAndClear) throw new Error('Portfolio preservation check failed');
+                  }
+                  if (label === 'Media Calendar' && viewport.name === 'desktop') {
+                    checks.calendarTwoExperiencesPresent =
+                      await page.locator('#releases-tab').count() === 1 &&
+                      await page.locator('#anniversaries-tab').count() === 1 &&
+                      await page.locator('#release-panel').count() === 1 &&
+                      await page.locator('#anniversary-panel').count() === 1;
+                    await page.locator('#anniversaries-tab').click();
+                    checks.calendarTabSwitching = await page.locator('#anniversaries-tab').getAttribute('aria-selected') === 'true' &&
+                      await page.locator('#anniversary-panel').isVisible() &&
+                      await page.locator('#release-panel').isHidden();
+                    await page.locator('#releases-tab').click();
+                    checks.calendarTabSwitching = checks.calendarTabSwitching &&
+                      await page.locator('#releases-tab').getAttribute('aria-selected') === 'true' &&
+                      await page.locator('#release-panel').isVisible();
+                    await page.locator('#calendar-date').fill('2027-01-01');
+                    await page.locator('#calendar-view').selectOption('month');
+                    await page.locator('#calendar-next').click();
+                    checks.calendarMonthBrowse = (await page.locator('#calendar-range-label').innerText()).trim() !== 'Choose a date';
+                    if (!checks.calendarTwoExperiencesPresent || !checks.calendarTabSwitching || !checks.calendarMonthBrowse || !checks.calendarNoRedundantCountPrompt) throw new Error('Media Calendar regression check failed');
+                  }
                   report.regression.push({ label, path, viewport: viewport.name, status: response.status(), horizontalOverflow: state.scrollWidth > state.clientWidth + 1, ...state, checks });
                 }
               }
