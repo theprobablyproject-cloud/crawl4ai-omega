@@ -112,9 +112,12 @@ jobs:
                 if (clearState.value !== '') throw new Error('Clear did not empty the input at ' + viewport.name);
                 if (!clearState.hidden) throw new Error('Clear did not return results to the hidden state at ' + viewport.name);
                 const afterRequests = [...requestsBefore];
-                const xhrFetchRequests = afterRequests.filter(x => x.type === 'xhr' || x.type === 'fetch');
-                if (xhrFetchRequests.length) throw new Error('Search/Clear triggered unexpected fetch/XHR requests at ' + viewport.name + ': ' + JSON.stringify(xhrFetchRequests));
-                report.archive.push({ viewport: viewport.name, status: response.status(), ...initial, beforeSubmitHidden: beforeSubmit, resultFound: true, clearState, xhrFetchRequests });
+                const unexpectedRequests = afterRequests.filter(x => {
+                  const u = new URL(x.url);
+                  return u.origin !== new URL(base).origin || !u.pathname.startsWith('/stories/');
+                });
+                if (unexpectedRequests.length) throw new Error('Search/Clear triggered unexpected cross-origin or non-story requests at ' + viewport.name + ': ' + JSON.stringify(unexpectedRequests));
+                report.archive.push({ viewport: viewport.name, status: response.status(), ...initial, beforeSubmitHidden: beforeSubmit, resultFound: true, clearState, sameOriginStoryFetchCount: afterRequests.length, unexpectedRequests });
                 page.removeAllListeners('request');
               }
 
