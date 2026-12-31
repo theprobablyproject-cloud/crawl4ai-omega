@@ -1,0 +1,30 @@
+{
+  "mission_id": "PBX-Y-20261230-038",
+  "defect_id": "D03",
+  "source_file": "recovery/candidates/flight36/image-vault.html",
+  "source_branch": "omega/flight36-image-vault-shortcopy-20261230",
+  "source_commit": "465d13c4ec8f68890f654b16841ad242a2f72ec4",
+  "source_blob_sha": "17106ed64074010e19d6b1bc404bdb729c6d6163",
+  "source_classification": "owner-approved reconstruction from Flight 36 current-production HTTP response; not exact original source",
+  "previous_preview_id": "4e97bd49-957d-4f69-895a-8dcc018d46ed",
+  "previous_preview_pages_key": "dc8ddddcb099ee47046753dcd9f1f01c",
+  "previous_candidate_sha256": "f819b68c83d84eb073ca666037aa5432eb0c701ad915612c50048cdefd010b31",
+  "previous_qa_run_id": 52782460293,
+  "previous_qa_artifact_id": 18254825673,
+  "previous_verified_invariants": {
+    "catalogue_entries": 79,
+    "galleries": 2,
+    "search_and_category_controls": true,
+    "rights_disclosure": true,
+    "unique_dom_ids": true,
+    "initial_hidden_states": true,
+    "responsive_widths": [
+      1440,
+      768,
+      390
+    ],
+    "failed_requests": 0,
+    "console_errors": 0
+  },
+  "scope": "Use only as an additive, traceable starting point for Flight 38 D03. Preserve prior branch and receipt. No production changes."
+}
