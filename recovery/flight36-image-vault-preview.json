@@ -1,11 +1,16 @@
 {
-  "preview_id": "fb913036-d962-4ea0-a617-6245086baabc",
-  "preview_url": "https://theprobablyproject.pages.dev",
-  "production_base": "https://theprobablyproject.pages.dev",
+  "mission_id": "PBX-Y-20261230-038 / D03",
+  "preview_id": "2913d104-aa35-49db-ba89-25c6f5bf801b",
+  "preview_url": "https://2913d104.theprobablyproject.pages.dev",
+  "page_paths": [
+    "/image-vault.html",
+    "/image-vault-redesign-preview.html"
+  ],
+  "screenshot_path": "/image-vault-redesign-preview.html",
   "expected_copy": "Browse TPP artwork, published Node visuals, Constellation images and brand assets. Each entry retains its credits, rights and provenance.",
-  "old_copy": "Browse 79 individual image entries, including original project artwork, published node visuals and official TPP brand materials. Development variants and prototypes remain clearly labeled; original Dropbox masters are preserved. Search by title, subject, creator or descriptive text, or filter the artwork by one of five subcategories. The artwork collection brings original TPP creations, published Node visuals and Constellation Registry artwork together. Official logos and business materials remain in a separate Brand &amp; Business collection. Original Dropbox masters remain preserved; this page uses Cloudinary and Cloudflare Pages delivery copies for display.",
   "expected_entry_count": 79,
   "expected_gallery_count": 2,
-  "production_deployment_id": "fb913036-d962-4ea0-a617-6245086baabc",
-  "production_alias": "https://theprobablyproject.pages.dev"
+  "expected_manifest_path_count": 313,
+  "capture_raw_html": true,
+  "capture_linked_css": true
 }
