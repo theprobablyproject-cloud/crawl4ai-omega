@@ -4,13 +4,33 @@
   "preview_url": "https://2913d104.theprobablyproject.pages.dev",
   "page_paths": [
     "/image-vault.html",
+    "/image-vault-redesign-preview.html",
+    "/archive.html",
+    "/research.html",
+    "/editorial-web.html",
+    "/services.html",
+    "/index.html"
+  ],
+  "metadata_paths": [
+    "/image-vault.html",
+    "/image-vault-redesign-preview.html",
+    "/archive.html",
+    "/research.html",
+    "/editorial-web.html",
+    "/services.html",
+    "/index.html"
+  ],
+  "capture_html_paths": [
+    "/image-vault.html",
     "/image-vault-redesign-preview.html"
   ],
-  "screenshot_path": "/image-vault-redesign-preview.html",
+  "capture_css_paths": [
+    "/image-vault.html",
+    "/image-vault-redesign-preview.html"
+  ],
+  "screenshot_path": "/image-vault.html",
   "expected_copy": "Browse TPP artwork, published Node visuals, Constellation images and brand assets. Each entry retains its credits, rights and provenance.",
   "expected_entry_count": 79,
   "expected_gallery_count": 2,
-  "expected_manifest_path_count": 313,
-  "capture_raw_html": true,
-  "capture_linked_css": true
+  "expected_manifest_path_count": 313
 }
