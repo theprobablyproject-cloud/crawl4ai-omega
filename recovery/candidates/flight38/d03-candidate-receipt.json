@@ -1,0 +1,37 @@
+{
+  "mission_id": "PBX-Y-20261230-038",
+  "defect_id": "D03",
+  "date": "2026-12-31",
+  "source_path": "recovery/candidates/flight38/image-vault-base-flight36.html",
+  "source_blob_sha": "17106ed64074010e19d6b1bc404bdb729c6d6163",
+  "source_classification": "owner-approved Flight 36 reconstruction from production HTTP response; not exact original source",
+  "modifications": [
+    "Breadcrumb corrected to Home / Image Vault.",
+    "Deprecated hero eyebrow changed to IMAGE ARCHIVE."
+  ],
+  "preserved_invariants": {
+    "catalogue_entries": 79,
+    "galleries": 2,
+    "search_and_category_controls": true,
+    "rights_disclosure": true,
+    "unique_dom_ids": true,
+    "initial_hidden_states": true,
+    "shared_header_and_footer_match_current_reference_pages": true
+  },
+  "dependencies": {
+    "/assets/tpp-bright-editorial-shell.css": "ece8a5e485508d48bd6dfa62a159a786",
+    "/assets/tpp-bright-editorial-image-vault.css": "cf8a37bf78768503e3299d3ac59c00c6"
+  },
+  "current_production": {
+    "id": "c7b5f6ef-2f92-4e59-9fcf-387b4590922c",
+    "path_count": 313,
+    "image_vault_key": "d0c842f2b195f2f844b6c7d9e94984da"
+  },
+  "previous_accepted_candidate_key": "dc8ddddcb099ee47046753dcd9f1f01c",
+  "new_candidate_key": "92a1419429429cf7fc2280c90761f558",
+  "manifest_path_count": 313,
+  "changed_paths": [
+    "/image-vault.html"
+  ],
+  "scope": "Preview only. No production write, merge or public release."
+}
