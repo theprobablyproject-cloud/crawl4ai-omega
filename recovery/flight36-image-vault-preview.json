@@ -1,36 +1,84 @@
 {
   "mission_id": "PBX-Y-20261230-038 / D03",
-  "preview_id": "2913d104-aa35-49db-ba89-25c6f5bf801b",
-  "preview_url": "https://2913d104.theprobablyproject.pages.dev",
+  "preview_id": "dfbf4668-06f9-403a-b237-d45cafe000df",
+  "preview_url": "https://dfbf4668.theprobablyproject.pages.dev",
   "page_paths": [
     "/image-vault.html",
-    "/image-vault-redesign-preview.html",
     "/archive.html",
     "/research.html",
     "/editorial-web.html",
-    "/services.html",
-    "/index.html"
+    "/services.html"
   ],
   "metadata_paths": [
     "/image-vault.html",
-    "/image-vault-redesign-preview.html",
     "/archive.html",
     "/research.html",
     "/editorial-web.html",
-    "/services.html",
-    "/index.html"
+    "/services.html"
   ],
   "capture_html_paths": [
-    "/image-vault.html",
-    "/image-vault-redesign-preview.html"
+    "/image-vault.html"
   ],
   "capture_css_paths": [
     "/image-vault.html",
-    "/image-vault-redesign-preview.html"
+    "/archive.html"
   ],
   "screenshot_path": "/image-vault.html",
+  "expected_header_links": [
+    "Home",
+    "Story Archive",
+    "Atlas Directory",
+    "Constellation Registry",
+    "Editorial Web",
+    "Image Vault",
+    "TPP Studios",
+    "About & Contact",
+    "Media Calendar",
+    "Throne Room",
+    "Services",
+    "Portfolio"
+  ],
+  "expected_footer_links": [
+    "Home",
+    "Story Archive",
+    "Atlas Directory",
+    "Constellation Registry",
+    "Editorial Web",
+    "Image Vault",
+    "TPP Studios",
+    "About & Contact",
+    "Media Calendar",
+    "Throne Room",
+    "Services",
+    "Portfolio"
+  ],
+  "expected_breadcrumb": [
+    "Home",
+    "Image Vault"
+  ],
+  "expected_body_classes": [
+    "tpp-bright-shell",
+    "tpp-image-vault"
+  ],
+  "expected_eyebrow": "IMAGE ARCHIVE",
   "expected_copy": "Browse TPP artwork, published Node visuals, Constellation images and brand assets. Each entry retains its credits, rights and provenance.",
+  "old_copy": "Browse 78 individual image entries, including original project artwork, published node visuals and official TPP brand materials. Development variants and prototypes remain clearly labeled; original Dropbox masters are preserved. Search by title, subject, creator or descriptive text, or filter the artwork by one of five subcategories. The artwork collection brings original TPP creations, published Node visuals and Constellation Registry artwork together. Official logos and business materials remain in a separate Brand & Business collection. Original Dropbox masters remain preserved; this page uses Cloudinary and GitHub Pages delivery copies for display.",
+  "expected_stylesheet_paths": [
+    "/assets/tpp-bright-editorial-shell.css",
+    "/assets/tpp-bright-editorial-image-vault.css"
+  ],
+  "expected_body_background": "rgb(244, 235, 221)",
+  "expected_header_background": "rgb(255, 253, 248)",
   "expected_entry_count": 79,
   "expected_gallery_count": 2,
-  "expected_manifest_path_count": 313
+  "expected_rights_phrase": "Use rights are item-specific",
+  "allowed_external_origins": [
+    "res.cloudinary.com"
+  ],
+  "reference_paths": [
+    "/archive.html",
+    "/research.html",
+    "/editorial-web.html",
+    "/services.html"
+  ]
 }
