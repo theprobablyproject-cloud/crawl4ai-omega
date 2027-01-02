@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "mission": "Illuminerdi Flight 05.1 — Three-Article Recovery Operation",
+  "recorded_at": "2026-12-15",
+  "repository": "https://github.com/theprobablyproject-cloud/crawl4ai-omega",
+  "branch": "omega/illuminerdy-recovery-engine-v1",
+  "parent_commit": "fbcb28de6b5e444c56ce3fc9c16a9de09b73fd28",
+  "pr": 13,
+  "additive_only": true,
+  "production_changes": false,
+  "pr_merged": false,
+  "paid_services_used": false,
+  "recovery_summary": {
+    "complete_bodies_newly_recovered": 0,
+    "partial_article_bodies_newly_recovered": 0,
+    "records_audited": 3,
+    "note": "This flight did not obtain new article-body bytes. Muck Rack listing excerpts are descriptive metadata, not article bodies. Prior Shazam 2 recovery metadata is retained but its actual extracted text is not present in the inspected repository, Dropbox Paper snapshots, or listed workflow artifacts."
+  },
+  "records": [
+    {
+      "record_id": "ILLUM-2020-08-11-SHAZAM2",
+      "title": "Shazam 2 Looks To Start Filming Spring 2021: Exclusive",
+      "publication_date": "2020-08-11",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "original_publisher": "The Illuminerdi",
+      "historical_source_url": "https://theilluminerdi.com/2020/08/11/shazam-2-filming-spring-2021/",
+      "status": "UNVERIFIED",
+      "body_retrieved_in_this_flight": false,
+      "body_completeness": "NOT VERIFIED — prior recovery claim exists, but the actual text bytes were not available to re-read or hash",
+      "previously_reported_word_count": 408,
+      "verified_word_count": null,
+      "previously_reported_character_count": 2312,
+      "previously_reported_body_sha256": "e88d5e1fd76e2d1ca245aa3efd2b88085899bdce0f87c7a77e7469bc7fabcee6",
+      "verified_body_sha256": null,
+      "recovery_evidence": {
+        "prior_method": "Common Crawl WARC range retrieval and indexed-page extraction",
+        "collection": "CC-MAIN-2020-50",
+        "capture_timestamp": "20201129013114",
+        "warc_filename": "crawl-data/CC-MAIN-2020-50/segments/1606141195967.34/warc/CC-MAIN-20201129004335-20201129034335-00386.warc.gz",
+        "offset": 874361737,
+        "length": 23037,
+        "prior_range_http_status": 206,
+        "prior_warc_response_status": "HTTP/1.1 200 OK",
+        "prior_warc_payload_digest": "QOUBG7LYSEQZUD6YYMZ5FSKRSKNSCV5S",
+        "archived_byline": "Corbin Shanklin",
+        "body_text_in_inspected_repository": false,
+        "workflow_artifacts_available_for_body": false,
+        "current_retrieval_attempt": "Common Crawl WARC object could not be opened by the available web retrieval route; direct range retrieval from the execution container failed at DNS resolution. No new WARC bytes were obtained."
+      },
+      "rights_republication_status": "NOT CLEARED — internal preservation only; no public full-text use",
+      "confidence": "High for bibliographic metadata and prior WARC provenance; body completeness/hash not independently reverified in this flight",
+      "outstanding_questions": [
+        "Recover the exact WARC byte range using an accessible free HTTP Range route or obtain the original extraction artifact.",
+        "Recompute word count, character count and SHA-256 from the recovered bytes.",
+        "Compare body ending and page structure against any independent capture."
+      ]
+    },
+    {
+      "record_id": "ILLUM-2022-11-15-WELCOME-DERRY",
+      "title": "Welcome To Derry: Exclusive Look At Casting & Shooting Of Pennywise Prequel",
+      "publication_date": "2022-11-15",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "original_publisher": "The Illuminerdi",
+      "historical_source_url": "https://theilluminerdi.com/2022/11/15/welcome-to-derry-details/",
+      "status": "METADATA ONLY",
+      "body_retrieved_in_this_flight": false,
+      "body_completeness": "No article body obtained; public Muck Rack listing summary only",
+      "verified_word_count": null,
+      "verified_body_sha256": null,
+      "recovery_evidence": {
+        "source": "Muck Rack public author portfolio, page 2",
+        "source_url": "https://muckrack.com/corbin-shanklin/articles?page=2",
+        "retrieved_at": "2026-12-15",
+        "observed_byline": "Corbin Shanklin",
+        "observed_date": "Nov 15, 2022",
+        "excerpt_classification": "Listing description/summary; not article body",
+        "summary": "Exclusive report about casting and production preparations for the Pennywise prequel, including reported creative-team and pilot-director details.",
+        "full_body_source_found": false,
+        "common_crawl_prior_test": "One tested collection returned no capture; another request timed out. Inconclusive."
+      },
+      "rights_republication_status": "NOT CLEARED — internal metadata only",
+      "confidence": "High for title/date/byline based on public portfolio listing; no body confidence assigned",
+      "outstanding_questions": [
+        "Locate a free full-text indexed extraction or archive capture.",
+        "Verify all co-author credits and original publication date against an independent publisher/archive source."
+      ]
+    },
+    {
+      "record_id": "ILLUM-2024-03-13-HALLOWEEN1978",
+      "title": "HALLOWEEN: 1978 Film Is The Foundation For Exciting New Horror TV Series",
+      "publication_date": "2024-03-13",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "original_publisher": "The Illuminerdi",
+      "historical_source_url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+      "status": "METADATA ONLY",
+      "body_retrieved_in_this_flight": false,
+      "body_completeness": "No article body obtained; public Muck Rack listing summary only",
+      "verified_word_count": null,
+      "verified_body_sha256": null,
+      "recovery_evidence": {
+        "source": "Muck Rack public author portfolio, page 1",
+        "source_url": "https://muckrack.com/corbin-shanklin/articles",
+        "retrieved_at": "2026-12-15",
+        "observed_byline": "Corbin Shanklin",
+        "observed_date": "Mar 13, 2024",
+        "excerpt_classification": "Listing description/summary; not article body",
+        "summary": "Report about an upcoming Halloween television series and its connection to the original 1978 film, based on details attributed to Deadline.",
+        "full_body_source_found": false,
+        "common_crawl_prior_test": "No capture in one tested collection; www-host variant returned a gateway timeout. Inconclusive."
+      },
+      "rights_republication_status": "NOT CLEARED — internal metadata only",
+      "confidence": "High for title/date/byline based on public portfolio listing; no body confidence assigned",
+      "outstanding_questions": [
+        "Locate a free full-text indexed extraction or archive capture.",
+        "Check additional Common Crawl collections and exact www/non-www URL variants.",
+        "Verify whether any co-author credit exists in the original article."
+      ]
+    }
+  ],
+  "source_checks": [
+    {
+      "source": "Muck Rack author portfolio page 1",
+      "url": "https://muckrack.com/corbin-shanklin/articles",
+      "result": "Readable; Halloween article title/date/byline/description present; no full article body.",
+      "evidence_lines": "27-34 of web retrieval turn116136view0"
+    },
+    {
+      "source": "Muck Rack author portfolio page 2",
+      "url": "https://muckrack.com/corbin-shanklin/articles?page=2",
+      "result": "Readable; Welcome To Derry title/date/byline/description present; no full article body.",
+      "evidence_lines": "312-320 of web retrieval turn725447view0"
+    },
+    {
+      "source": "The Illuminerdi original article URLs",
+      "result": "All three direct publisher URLs were inaccessible through the current web retrieval route."
+    },
+    {
+      "source": "Common Crawl WARC",
+      "result": "Known Shazam 2 WARC provenance inspected; actual range bytes not retrieved in this flight."
+    },
+    {
+      "source": "GitHub workflow artifacts",
+      "result": "No artifacts were listed for inspected run 49632474051."
+    }
+  ],
+  "verification": {
+    "article_body_completeness_checked": false,
+    "byline_metadata_checked": true,
+    "word_counts_recomputed": false,
+    "sha256_recomputed": false,
+    "duplicate_check": "No new body artifacts to deduplicate.",
+    "backup_readback": "GitHub file readback and Dropbox Paper readback pending.",
+    "publication_rights": "No full-text publication authorized."
+  },
+  "next_recovery_actions": [
+    "Obtain Common Crawl WARC range bytes for Shazam 2 through a free route that supports byte-range requests.",
+    "Search accessible indexed text and archival captures for Welcome To Derry and Halloween 1978.",
+    "Do not promote listing summaries to article text.",
+    "Recompute all metrics and hashes only from recovered body bytes.",
+    "Preserve each recovered body as a separate internal text artifact with source provenance."
+  ]
+}

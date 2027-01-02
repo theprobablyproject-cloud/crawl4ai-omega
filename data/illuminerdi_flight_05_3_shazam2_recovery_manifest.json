@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "mission": "Illuminerdi Flight 05.3 — Archive Transport & Shazam 2 Body Recovery",
+  "recorded_at": "2026-12-15",
+  "repository": "theprobablyproject-cloud/crawl4ai-omega",
+  "branch": "omega/illuminerdy-recovery-engine-v1",
+  "transport": {
+    "method": "Free anonymous HTTPS byte-range GET against data.commoncrawl.org",
+    "aws_account_required": false,
+    "paid_or_metered_services_used": false,
+    "exact_range": "bytes=874361737-874384773",
+    "response_status": 206,
+    "content_range": "bytes 874361737-874384773/939850552",
+    "bytes_received": 23037,
+    "transport_workflow_run_id": 49639588520,
+    "transport_run_head": "72dc5446b261aa3a5276c8eb84464fa27694113e",
+    "tests": "PASS — repository unit and URL safety test suite completed successfully",
+    "encrypted_artifact": {
+      "artifact_id": 16926577047,
+      "name": "illuminerdi-shazam2-encrypted-2ce05dd7dcf537288e6c97069e72bb57fc07945a",
+      "sha256": "3455c614c7182810a142b78eebef774da24a1b6ddf7c9f94ee2c19bbcb307c6b",
+      "expires_at": "2027-01-14T20:28:13Z",
+      "encrypted_payload_sha256": "40e3356995ed067e3d647539fcc31484722095190b576ac7d6d9ee5e30d94939"
+    }
+  },
+  "article": {
+    "record_id": "ILLUM-2020-08-11-SHAZAM2",
+    "title": "Shazam 2 Looks To Start Filming Spring 2021: Exclusive",
+    "publication_date": "2020-08-11",
+    "visible_byline": "Corbin Shanklin",
+    "original_url": "https://theilluminerdi.com/2020/08/11/shazam-2-filming-spring-2021/",
+    "collection": "CC-MAIN-2020-50",
+    "capture_timestamp": "20201129013114",
+    "warc_path": "crawl-data/CC-MAIN-2020-50/segments/1606141195967.34/warc/CC-MAIN-20201129004335-20201129034335-00386.warc.gz",
+    "warc_offset": 874361737,
+    "warc_length": 23037,
+    "warc_record_type": "response",
+    "archived_http_status": 200,
+    "warc_truncated": false,
+    "embedded_http_content_length_matches": true,
+    "title_verified": true,
+    "visible_byline_verified": true,
+    "article_container_verified": true,
+    "completeness": "RECOVERED — COMPLETE",
+    "article_body": {
+      "paragraphs": 5,
+      "word_count": 377,
+      "word_count_method": "Unicode word-boundary count",
+      "character_count": 2104,
+      "sha256": "48682835499828def159f24395715034f42e68318b099ae2264d6c6081e6077a"
+    },
+    "full_container_extraction": {
+      "word_count": 408,
+      "character_count": 2312,
+      "sha256": "e88d5e1fd76e2d1ca245aa3efd2b88085899bdce0f87c7a77e7469bc7fabcee6",
+      "historical_match": true,
+      "note": "This includes headline, visible byline, publisher metadata, article paragraphs and page-tail material. It matches the hash reported before Flight 05.2."
+    },
+    "source_hashes": {
+      "original_html_sha256": "20c46a726ae7ee9a33948030eb299baa25103cc453b58c902253e1a357e07a5f",
+      "decompressed_warc_record_sha256": "793e937abf6f5f538d1c750e5455c826d8be053fa7d337661397ef1543aceab0",
+      "compressed_range_sha256": "b259e1031d32d9542bce8858fff517c24e180229ea7dd5f0d4fb6a38b527b78e",
+      "common_crawl_payload_digest": "sha1:QOUBG7LYSEQZUD6YYMZ5FSKRSKNSCV5S"
+    },
+    "byline_note": "Visible publisher markup contains rel=author and the label Corbin Shanklin. A separate Open Graph article:author field contains a Facebook profile URL; it is social metadata, not evidence of a co-author."
+  },
+  "private_preservation": {
+    "actual_article_body_saved": true,
+    "original_html_and_warc_saved_in_encrypted_package": true,
+    "encrypted_package_attached_to_private_notion_record": true,
+    "private_notion_recovery_page_id": "43726e12-f4ec-8178-b154-e7c6a98c554a",
+    "private_key_custody_page_id": "43726e12-f4ec-81c8-bcb9-c141882b1105",
+    "plaintext_in_public_repository": false,
+    "plaintext_in_workflow_logs": false,
+    "public_actions_artifact_contains_only_encrypted_source": true
+  },
+  "safeguards": {
+    "full_text_republication_rights": "NOT CLEARED",
+    "public_full_text_publication": false,
+    "pr_13_merged": false,
+    "production_deployment": false,
+    "production_website_changes": false,
+    "existing_snapshots_overwritten": false,
+    "spend_usd": 0
+  },
+  "remaining_targets": {
+    "welcome_to_derry": "RECOVERED — PARTIAL (18-word fragment only)",
+    "halloween_1978": "METADATA ONLY"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "mission": "Illuminerdi Flight 05.2 — Archive Transport & Article Body Recovery",
+  "recorded_at": "2026-12-15",
+  "repository": "https://github.com/theprobablyproject-cloud/crawl4ai-omega",
+  "branch": "omega/illuminerdy-recovery-engine-v1",
+  "parent_commit": "3125584aa1d55f2d6637ccbb8375eb9112bd1408",
+  "pr_number": 13,
+  "additive_only": true,
+  "production_changes": false,
+  "pr_merged": false,
+  "paid_or_metered_services_used": false,
+  "transport_findings": {
+    "common_crawl_documentation": "https://www.commoncrawl.org/cdxj-index",
+    "free_anonymous_http_range_supported": true,
+    "no_aws_account_required": true,
+    "required_request": "GET https://data.commoncrawl.org/{filename} with Range: bytes={offset}-{offset+length-1}",
+    "shazam_known_record": {
+      "collection": "CC-MAIN-2020-50",
+      "capture_timestamp": "20201129013114",
+      "filename": "crawl-data/CC-MAIN-2020-50/segments/1606141195967.34/warc/CC-MAIN-20201129004335-20201129034335-00386.warc.gz",
+      "offset": 874361737,
+      "length": 23037
+    },
+    "flight_result": "The current web retrieval tool could not open the Common Crawl index endpoint and does not expose a custom Range-header request interface. The execution container has no outbound network access. Therefore the WARC byte range was not retrieved. No paid/metered browser or search connectors were used."
+  },
+  "records": [
+    {
+      "record_id": "ILLUM-2020-08-11-SHAZAM2",
+      "title": "Shazam 2 Looks To Start Filming Spring 2021: Exclusive",
+      "publication_date": "2020-08-11",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "original_publisher": "The Illuminerdi",
+      "historical_source_url": "https://theilluminerdi.com/2020/08/11/shazam-2-filming-spring-2021/",
+      "status": "UNVERIFIED",
+      "complete_body_recovered_this_flight": false,
+      "fragment_recovered_this_flight": false,
+      "previously_reported_body_words": 408,
+      "independently_verified_body_words": null,
+      "previously_reported_sha256": "e88d5e1fd76e2d1ca245aa3efd2b88085899bdce0f87c7a77e7469bc7fabcee6",
+      "recomputed_sha256": null,
+      "archived_warc_provenance": {
+        "collection": "CC-MAIN-2020-50",
+        "timestamp": "20201129013114",
+        "filename": "crawl-data/CC-MAIN-2020-50/segments/1606141195967.34/warc/CC-MAIN-20201129004335-20201129034335-00386.warc.gz",
+        "offset": 874361737,
+        "length": 23037,
+        "previously_reported_range_status": 206,
+        "previously_reported_http_response": "HTTP/1.1 200 OK",
+        "payload_digest": "QOUBG7LYSEQZUD6YYMZ5FSKRSKNSCV5S"
+      },
+      "new_retrieval_result": "No new WARC bytes obtained; the known record remains metadata/provenance only for this flight.",
+      "rights_status": "NOT CLEARED — internal research preservation only"
+    },
+    {
+      "record_id": "ILLUM-2022-11-15-WELCOME-DERRY",
+      "title": "Welcome To Derry: Exclusive Look At Casting & Shooting Of Pennywise Prequel",
+      "publication_date": "2022-11-15",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "original_publisher": "The Illuminerdi",
+      "historical_source_url": "https://theilluminerdi.com/2022/11/15/welcome-to-derry-details/",
+      "status": "RECOVERED — PARTIAL",
+      "completeness": "Fragment only; not a complete article body.",
+      "fragment": {
+        "path": "recovered_bodies/ILLUM-2022-11-15-WELCOME-DERRY/fragment-001.txt",
+        "exact_excerpt": "The production is searching for a Black, Male lead in their 30’s to play a patriotic Army man.",
+        "word_count": 18,
+        "character_count_excluding_final_newline": 94,
+        "sha256_file_bytes_including_final_newline": "a7916036879b01b0e0d7af671bbb2a3b2155940abf07d82a9c70ecd3418cab0b"
+      },
+      "evidence": [
+        {
+          "source": "SuperHeroHype forum reproduction",
+          "url": "https://forums.superherohype.com/threads/stephen-kings-it-part-i-and-part-ii.538783/page-86",
+          "retrieved_text_lines": "423-430",
+          "observed_date": "2022-11-15",
+          "finding": "Forum post links the original Illuminerdi headline and reproduces a longer passage from the article. This recovery artifact stores only an 18-word evidence excerpt."
+        },
+        {
+          "source": "ScreenGeek",
+          "url": "https://www.screengeek.net/2022/11/18/welcome-to-derry-series-bill-skarsgard-return/",
+          "retrieved_text_lines": "26-29",
+          "observed_date": "2022-11-18",
+          "finding": "Contemporary secondary report attributes the casting information to The Illuminerdi and independently reproduces matching phrases."
+        }
+      ],
+      "full_article_word_count": null,
+      "full_article_sha256": null,
+      "coauthor_status": "No co-author appears in the seed record; independent co-author verification remains open.",
+      "rights_status": "NOT CLEARED — fragment preserved internally; no public full-text use."
+    },
+    {
+      "record_id": "ILLUM-2024-03-13-HALLOWEEN1978",
+      "title": "HALLOWEEN: 1978 Film Is The Foundation For Exciting New Horror TV Series",
+      "publication_date": "2024-03-13",
+      "bylines": [
+        "Corbin Shanklin"
+      ],
+      "original_publisher": "The Illuminerdi",
+      "historical_source_url": "https://theilluminerdi.com/2024/03/13/halloween-1978-film-upcoming-tv-show/",
+      "status": "METADATA ONLY",
+      "complete_body_recovered_this_flight": false,
+      "fragment_recovered_this_flight": false,
+      "evidence": "Muck Rack public author portfolio listing provides title/date/byline/description; exact-title searches and tested archive routes yielded no usable article-body text in this flight.",
+      "full_article_word_count": null,
+      "full_article_sha256": null,
+      "rights_status": "NOT CLEARED — no article text preserved"
+    }
+  ],
+  "totals": {
+    "targets_audited": 3,
+    "complete_bodies_recovered_this_flight": 0,
+    "partial_article_fragments_recovered_this_flight": 1,
+    "verified_fragment_word_count": 18,
+    "metadata_only_records": 1,
+    "unverified_records": 1,
+    "complete_article_word_counts_verified": 0,
+    "complete_article_hashes_recomputed": 0
+  },
+  "safeguards": {
+    "existing_snapshots_overwritten": false,
+    "public_full_text_published": false,
+    "pr_merged": false,
+    "production_deployed": false,
+    "old_publisher_domain_modified": false
+  },
+  "next_actions": [
+    "Run the documented HTTP Range request for the Shazam 2 WARC record from an execution environment that permits outbound HTTPS and custom request headers.",
+    "Search additional Common Crawl collections and free web archives for the two unresolved complete article bodies.",
+    "Keep the Welcome To Derry fragment explicitly partial until a full body is recovered.",
+    "Recompute all full-body metrics and hashes from actual recovered bytes.",
+    "Create additive copies of each recovered body in GitHub and Dropbox and read both back."
+  ]
+}
