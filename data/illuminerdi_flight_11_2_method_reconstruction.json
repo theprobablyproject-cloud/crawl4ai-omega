@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "mission": "Illuminerdi Flight 11.2 — Recovery Method Reconstruction",
+  "recorded_at": "2026-12-21",
+  "status": "PARTIAL — historical method reconstructed; repeatability not yet proven",
+  "scope": {
+    "current_target": {
+      "title": "SCREAM VII: Neve Campbell Announces Return for Controversial Sequel",
+      "date": "2024-03-12",
+      "byline": "Corbin Shanklin",
+      "url": "https://theilluminerdi.com/2024/03/12/scream-vii-neve-campbell-returns/",
+      "current_result": "Muck Rack metadata and short listing excerpt verified; complete body not recovered; archive index probe not completed successfully."
+    },
+    "portfolio_seed": {
+      "repository": "theprobablyproject-cloud/crawl4ai-omega",
+      "branch": "omega/illuminerdy-recovery-engine-v1",
+      "path": "data/illuminerdi_article_index_seed.json",
+      "distinct_canonical_urls": 136,
+      "enumeration_status": "PARTIAL",
+      "profile_reported_total": 347,
+      "warning": "347 is not confirmed to be Illuminerdi-only and must not be used as a publication-specific denominator."
+    }
+  },
+  "historical_method_evidence": {
+    "flight_04_seed": "The discovery seed records publisher-page content indexed by Exa as a recurring source for title/byline verification and, in selected cases, full article text extraction.",
+    "common_crawl": "Shazam 2 has a documented Common Crawl WARC capture with collection, timestamp, filename, offset, length, and a previously reported extracted body of 408 words. The body bytes were not preserved in the repository and were not independently re-fetched in Flight 05.1/05.2.",
+    "secondary_reproduction": "Welcome To Derry has a documented forum reproduction and a contemporary ScreenGeek attribution; only an 18-word fragment was preserved in the Flight 05.2 recovery branch.",
+    "muck_rack": "Muck Rack was used as an author-index source for titles, dates, bylines, and outbound publisher URLs. Listing descriptions are metadata, not full article bodies."
+  },
+  "reconciliation": {
+    "december_21_inventory_claim": "A Dropbox Paper document titled 'Corbin Shanklin — Ten Recovered Articles & Editorial Expansion Plan — 2026-12-21' lists ten articles as recovered.",
+    "conflict": "The earlier Flight 05.1 and 05.2 audits and the 136-URL seed do not support treating all ten as independently preserved, complete, byte-verified article bodies.",
+    "three_centerpieces": [
+      {
+        "title": "Shazam 2 Looks To Start Filming Spring 2021: Exclusive",
+        "flight_04_claim": "FULL_BODY_RECOVERED via Exa indexed-page extraction and Common Crawl WARC; 408 words and historical SHA-256 recorded.",
+        "flight_05_1_5_2_recheck": "UNVERIFIED in later audits because body bytes were not present for readback and the WARC range could not be retrieved."
+      },
+      {
+        "title": "Welcome To Derry: Exclusive Look At Casting & Shooting Of Pennywise Prequel",
+        "flight_04_claim": "Listed as FULL_BODY_RECOVERED via Exa indexed-page extraction; no full text preserved in repository.",
+        "flight_05_2_recheck": "Only an 18-word fragment is preserved; completeness and full-body hash unavailable."
+      },
+      {
+        "title": "HALLOWEEN: 1978 Film Is The Foundation For Exciting New Horror TV Series",
+        "flight_04_claim": "Listed as FULL_BODY_RECOVERED via Exa indexed-page extraction; no full text preserved in repository.",
+        "flight_05_2_recheck": "METADATA ONLY in the later audit; no article body or fragment preserved."
+      }
+    ],
+    "seven_additional_inventory_titles": [
+      "Shepherd: Writer-Director Russell Owen on His Mind-Bending Horror Film",
+      "Daughter: Elyse Dinh on Motherhood, Religion & Vietnamese Culture",
+      "Green Lantern: Beware My Power — Jimmi Simpson on Oliver Queen",
+      "Texas Chainsaw Massacre: Sarah Yarkin on Sisterhood & Gentrification",
+      "Texas Chainsaw Massacre: Four Theories About the Rumored Sequel",
+      "The Walking Dead: Daryl Dixon Spin-Off Production Details — Exclusive",
+      "Titans: Exclusive — Lex Luthor’s Surprise Role in Season 4"
+    ],
+    "seven_additional_status": "Listed in the December 21 inventory, but their original full-text files and article-by-article provenance were not located in the records inspected for this reconstruction. Do not infer completeness from the inventory label alone."
+  },
+  "repeatable_workflow_candidate": [
+    "Use Muck Rack and the partial 136-URL seed to identify the exact article title, date, author, canonical publisher URL, and any co-byline.",
+    "Probe the exact publisher URL through ordinary free search/indexed publisher-page content; capture the actual returned body, not just snippets or listing descriptions.",
+    "Query free public web archives, especially Common Crawl CDXJ, for exact URL captures. For a positive capture, retrieve the exact WARC byte range from data.commoncrawl.org and parse the archived HTTP response.",
+    "Use secondary publications or forum reproductions only as corroborating evidence or partial fragments; do not silently merge them into the original article.",
+    "Preserve raw body text separately with source URL, retrieval method, capture timestamp, byline evidence, word/character counts, SHA-256, and completeness assessment.",
+    "Read the preserved copy back from storage and recompute the hash before marking the article FULL_BODY_VERIFIED.",
+    "Keep metadata-only, fragment-only, indexed-full-text, and archived-full-body statuses distinct."
+  ],
+  "cost_and_safety": {
+    "spend_ceiling": "$0.00",
+    "paid_or_metered_services": "Do not invoke unless it is confirmed no-charge; Exa is named in historical records but current billing status is not established.",
+    "preservation": "Additive only; do not overwrite prior snapshots or delete source records.",
+    "publication": "No publication authorized by this audit; internal recovery only."
+  },
+  "flight_11_2_findings": [
+    "The historical workflow was not a single archive-only method. It combined author-index discovery, indexed publisher-page extraction, Common Crawl WARC retrieval, and secondary reproductions.",
+    "The evidence suggests the method can recover some bodies, but a reliable repeatable workflow has not yet been proven because earlier full-text retrievals were not consistently preserved as raw files.",
+    "Scream VII remains open. The tested web retrieval paths did not yield its full text; the single Common Crawl index URL probe was inaccessible, so this is not evidence that no capture exists."
+  ],
+  "next_actions": [
+    "Reconcile the seven additional inventory titles against the complete source portfolio and locate their alleged preserved text files.",
+    "Identify a $0.00 retrieval path that can make HTTP Range requests for Common Crawl WARC records.",
+    "Run a controlled proof-of-concept on one article where the indexed publisher content or a WARC capture is demonstrably available, then preserve and independently read back the body.",
+    "Only after the proof-of-concept passes, apply the workflow to further targets in bounded batches."
+  ]
+}
